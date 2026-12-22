@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#043A3B">
+<title>السلطان للتاريخ | الدراسات الاجتماعية – الصف الثاني الإعدادي – الترم الأول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#F0EAD8',300:'#E5DBC1'},teal:{dark:'#043A3B',primary:'#075A5C',light:'#0E7070',soft:'#158B8C',accent:'#1FB5B7',bg:'#EAF4F4'},purple:{accent:'#6366F1',light:'#818CF8',soft:'#EEF2FF'},gold:{primary:'#D97706',light:'#F59E0B',bg:'#FEF3C7'}},fontFamily:{tajawal:['Tajawal','sans-serif'],outfit:['Outfit','sans-serif']}}}};
+</script>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{background:#F8F5EC;color:#1E293B;font-family:'Tajawal',sans-serif}.font-outfit{font-family:'Outfit',sans-serif}.glass{background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border:1px solid rgba(14,112,112,.13);box-shadow:0 10px 30px -5px rgba(7,90,92,.06)}.hero{background:linear-gradient(135deg,#075A5C,#043A3B)}.btn{transition:.18s}.btn:disabled{opacity:.45;cursor:not-allowed}.choice{border:1px solid #d8e5e5;background:#fff;transition:.15s}.choice:hover{border-color:#0E7070;background:#EAF4F4}.choice.selected{border-color:#075A5C;background:#EAF4F4;box-shadow:inset 0 0 0 1px #075A5C}.choice.correct{border-color:#16a34a;background:#f0fdf4}.choice.wrong{border-color:#dc2626;background:#fef2f2}.progress{height:9px;background:#e5e7eb;border-radius:99px;overflow:hidden}.progress>span{display:block;height:100%;background:linear-gradient(90deg,#0E7070,#1FB5B7);border-radius:99px}.hide{display:none!important}input,select,textarea{outline-color:#0E7070}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}.muted{color:#64748b}.tag{font-size:12px;padding:4px 9px;border-radius:999px;background:#EEF2FF;color:#4f46e5}.toast{position:fixed;bottom:20px;left:20px;z-index:100;max-width:min(92vw,440px);box-shadow:0 10px 30px #0002}.ltr{direction:ltr;unicode-bidi:plaintext}@media(max-width:640px){.hero h1{font-size:1.8rem}.mobile-stack{flex-direction:column;align-items:stretch}}
+
+.role-student .teacher-only,.role-student .t-only,.role-admin .nonadmin{display:none!important}
+#login{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 20% 10%,#0E7070,#043A3B 60%);display:flex;align-items:center;justify-content:center;padding:16px}
+#login input{width:100%;border:1px solid #cbd5e1;border-radius:14px;padding:12px 14px;margin-top:6px;font-size:16px}
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+<div id="login"><div class="glass rounded-3xl p-7 w-full max-w-sm space-y-4 text-center">
+ <span class="inline-block bg-gradient-to-tr from-purple-accent to-teal-accent text-white font-outfit font-extrabold text-3xl px-4 py-2 rounded-2xl">س</span>
+ <h1 class="font-black text-2xl text-teal-dark">السلطان للتاريخ</h1>
+ <p class="text-sm font-bold text-teal-primary">الدراسات الاجتماعية - الصف الثاني الإعدادي - الترم الأول</p>
+ <div id="lstatus" class="muted">جارٍ التحميل…</div>
+ <div id="lform" class="hide space-y-3 text-right">
+  <label class="block font-bold text-sm">اسم المستخدم<input id="lu" dir="ltr" autocomplete="username" autocapitalize="none"></label>
+  <label class="block font-bold text-sm">كلمة السر<input id="lp" type="password" dir="ltr" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></label>
+  <div id="lerr" class="text-red-600 text-sm font-bold"></div>
+  <button onclick="doLogin()" class="btn w-full bg-teal-primary hover:bg-teal-light text-white font-black py-3 rounded-2xl">دخول</button>
+ </div></div></div>
+<script>window.__ready=0;setTimeout(()=>{if(!window.__ready)document.getElementById('lstatus').textContent='تعذر التحميل. تحقق من الاتصال بالإنترنت وأعد فتح الصفحة.'},9000)</script>
+<header class="bg-teal-dark text-white sticky top-0 z-40 shadow-lg">
+ <div class="max-w-7xl mx-auto px-4 sm:px-6 h-auto min-h-20 py-3 flex flex-wrap items-center justify-between gap-3">
+  <button onclick="showView('dashboard')" class="flex items-center gap-3 text-right">
+   <span class="bg-gradient-to-tr from-purple-accent to-teal-accent font-outfit font-extrabold text-2xl px-3.5 py-1.5 rounded-2xl border border-white/20">س</span>
+   <span><span class="font-black text-xl block">السلطان للتاريخ</span><span class="text-xs text-teal-bg/80">الدراسات الاجتماعية - الصف الثاني الإعدادي - الترم الأول</span></span>
+  </button>
+  <div class="flex flex-wrap items-center gap-2">
+   <label class="teacher-only nonadmin cursor-pointer bg-amber-400 hover:bg-amber-300 text-teal-dark font-extrabold px-3 py-2 rounded-xl text-sm btn">📁 تحديث بنك Excel<input id="excelFile" type="file" accept=".xlsx,.xls,.csv" class="hidden"></label>
+   <button onclick="exportBackup()" class="teacher-only nonadmin bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">⬇ نسخة احتياطية</button>
+   <button data-cloud-only onclick="showView('people')" class="t-only bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">👥 <span id="pplLbl">الطلاب</span></button><button data-cloud-only onclick="showView('release')" class="t-only nonadmin bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">🔓 إتاحة الأسئلة</button><button onclick="showView('dashboard')" class="nonadmin bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">الرئيسية</button><span id="who" class="text-xs px-2 text-teal-bg/90"></span><button onclick="changePw()" title="تغيير كلمة السر" class="bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">🔑</button><button onclick="doLogout()" class="bg-white/10 hover:bg-white/20 px-3 py-2 rounded-xl text-sm font-bold btn">خروج</button>
+  </div>
+ </div>
+</header>
+<main class="max-w-7xl mx-auto w-full flex-1 px-4 sm:px-6 py-7">
+ <section id="dashboard" class="space-y-6">
+  <div class="hero rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden">
+   <div class="relative max-w-3xl space-y-4">
+    <span class="inline-block bg-white/10 border border-white/20 text-amber-200 px-4 py-1.5 rounded-full text-sm font-bold">✨ تدريب واختبارات ومتابعة تقدمك</span>
+    <h1 class="text-3xl sm:text-5xl font-black leading-tight">طريقك للتفوق في الدراسات الاجتماعية</h1>
+    <p class="text-teal-50 leading-8">تدرّب على أسئلة بنكك، اختبر مستواك، وتابع نقاط القوة والمهارات التي تحتاج إلى مزيد من الممارسة.</p>
+    <div class="flex flex-wrap gap-3 pt-2">
+     <button onclick="openSetup('adaptive')" class="btn bg-amber-400 hover:bg-amber-300 text-teal-dark font-black px-6 py-3 rounded-2xl">🎯 اختبار تكيفي</button>
+     <button onclick="showView('setup')" class="btn bg-white/10 hover:bg-white/20 border border-white/20 font-bold px-6 py-3 rounded-2xl">⚙️ تخصيص اختبار</button>
+    </div>
+   </div>
+  </div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+   <div class="glass rounded-2xl p-5"><div class="text-sm muted">إجمالي الأسئلة</div><div id="statQuestions" class="text-3xl font-black text-teal-dark mt-1">0</div></div>
+   <div class="glass rounded-2xl p-5"><div class="text-sm muted">الاختبارات المكتملة</div><div id="statAttempts" class="text-3xl font-black text-teal-dark mt-1">0</div></div>
+   <div class="glass rounded-2xl p-5"><div class="text-sm muted">متوسط الدرجات</div><div id="statAverage" class="text-3xl font-black text-teal-dark mt-1">—</div></div>
+   <div class="glass rounded-2xl p-5"><div class="text-sm muted">نسبة الإتقان التقريبية</div><div id="statMastery" class="text-3xl font-black text-teal-dark mt-1">—</div></div>
+  </div>
+  <div class="grid lg:grid-cols-3 gap-5">
+   <div class="glass rounded-2xl p-5 lg:col-span-2">
+    <div class="flex items-center justify-between gap-3 mb-4"><h2 class="font-black text-xl text-teal-dark">📚 بنك الأسئلة</h2><span id="bankStatus" class="tag">لم يتم تحميل بنك بعد</span></div>
+    <p class="text-sm leading-7 muted mb-4">ارفع ملف Excel لتحديث البنك. الاستيراد يستبدل البنك الحالي بالكامل بعد معاينة البيانات وتأكيدك. الوحدات الأربع والمهارات الأربع تُقرأ من ملفك مباشرة، وأسئلة الخريطة والصورة تُقرأ من عمودي «صورة السؤال» و«إجابات العناصر» أو من ورقة الخرائط المرفقة.</p>
+    <p class="text-xs leading-6 text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4">🖼 الصور تُخزَّن <b>مراجع</b> وليست ملفات مضمّنة: إما مسار نسبي داخل الموقع زي <span dir="ltr" class="font-bold">images/map-1.png</span> (الصور في مجلد images جنب index.html)، أو رابط https عام. الصور المضمّنة مرفوضة لأن بنك الأسئلة يُحفظ في مستند واحد بحد 1 ميجا.</p>
+    <div class="flex flex-wrap gap-2"><button onclick="document.getElementById('excelFile').click()" class="btn bg-teal-primary hover:bg-teal-light text-white font-bold px-4 py-2.5 rounded-xl">رفع ملف الأسئلة</button><button onclick="downloadTemplate()" class="btn border border-teal-200 text-teal-dark hover:bg-teal-bg font-bold px-4 py-2.5 rounded-xl">تنزيل قالب Excel</button><button onclick="clearBank()" class="btn border border-red-200 text-red-700 hover:bg-red-50 font-bold px-4 py-2.5 rounded-xl">حذف البنك</button></div>
+    <div id="lastImport" class="text-xs muted mt-4">لا توجد عملية استيراد مسجلة في هذا المتصفح.</div>
+   </div>
+   <div class="glass rounded-2xl p-5">
+    <h2 class="font-black text-xl text-teal-dark mb-3">🧭 ابدأ التدريب</h2>
+    <div class="space-y-2">
+     <button onclick="startQuiz({mode:'all'})" class="w-full text-right border border-slate-200 hover:bg-teal-bg rounded-xl p-3 font-bold">اختبار من البنك بالكامل</button>
+     <button onclick="startQuiz({mode:'balanced'})" class="w-full text-right border border-slate-200 hover:bg-teal-bg rounded-xl p-3 font-bold">اختبار متوازن حسب أوزان المهارات</button>
+     <button onclick="showView('setup')" class="w-full text-right border border-slate-200 hover:bg-teal-bg rounded-xl p-3 font-bold">اختبار حسب الوحدة والنوع</button>
+     <button onclick="startQuiz({mode:'weak'})" class="w-full text-right border border-slate-200 hover:bg-teal-bg rounded-xl p-3 font-bold">مراجعة الأسئلة الأضعف</button>
+     <label class="flex items-center gap-2 text-xs muted pt-1"><input type="checkbox" id="withText0" onchange="setWT(this.checked)"> تضمين الأسئلة المبنية على نص من الكتاب</label>
+    </div>
+   </div>
+  </div>
+  <div class="grid lg:grid-cols-3 gap-5">
+   <div class="glass rounded-2xl p-5 lg:col-span-2"><h2 class="font-black text-xl text-teal-dark">📉 تقدمك عبر الزمن</h2><div id="progressChart" class="mt-3"></div></div>
+   <div class="glass rounded-2xl p-5"><h2 class="font-black text-xl text-teal-dark">🎯 ركّز على</h2><div id="focusBox" class="mt-3 text-sm leading-7"></div></div>
+  </div>
+  <div class="glass rounded-2xl p-5"><h2 class="font-black text-xl text-teal-dark">🧠 الأداء حسب المهارة</h2><div id="skillProgress" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4"></div></div>
+  <div class="glass rounded-2xl p-5">
+   <h2 class="font-black text-xl text-teal-dark mb-4">📈 الأداء حسب الوحدة</h2>
+   <div id="unitProgress" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"><p class="muted text-sm">ستظهر إحصاءات الوحدات بعد حل بعض الاختبارات.</p></div>
+  </div>
+  <div class="glass rounded-2xl p-5">
+   <div class="flex flex-wrap justify-between gap-2 items-center mb-3"><h2 class="font-black text-xl text-teal-dark">📋 آخر المحاولات</h2><button onclick="clearHistory()" class="text-sm text-red-600 underline">مسح السجل</button></div>
+   <div id="history" class="text-sm muted">لا توجد محاولات حتى الآن.</div>
+  </div>
+ </section>
+
+ <section id="setup" class="hide max-w-2xl mx-auto">
+  <div class="glass rounded-3xl p-6 sm:p-8 space-y-5">
+   <div><span class="tag">إعداد الاختبار</span><h2 class="text-2xl font-black text-teal-dark mt-2">خصص تدريبك</h2></div>
+   <div class="grid sm:grid-cols-2 gap-4">
+    <div class="sm:col-span-2"><span class="font-bold text-sm">الوحدات (يمكن اختيار أكثر من وحدة)</span>
+     <div class="flex flex-wrap items-center gap-2 mt-2 text-sm"><span>من</span><select id="unitFrom" class="border border-slate-300 rounded-lg p-2 bg-white"></select><span>إلى</span><select id="unitTo" class="border border-slate-300 rounded-lg p-2 bg-white"></select><button type="button" onclick="applyUnitRange()" class="btn bg-teal-bg text-teal-dark font-bold px-3 py-2 rounded-lg">تحديد النطاق</button><button type="button" onclick="setUnitChecks(true)" class="btn border border-slate-300 px-3 py-2 rounded-lg">الكل</button><button type="button" onclick="setUnitChecks(false)" class="btn border border-slate-300 px-3 py-2 rounded-lg">مسح</button></div>
+     <div id="unitChecks" class="flex flex-wrap gap-2 mt-3"></div></div>
+    <label class="block"><span class="font-bold text-sm">نوع الاختبار</span><select id="modeFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="custom">عادي (عشوائي)</option><option value="adaptive">تكيفي (يركّز على نقاط ضعفك)</option></select></label>
+    <label class="block"><span class="font-bold text-sm">نوع الأسئلة</span><select id="typeFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="all">كل الأنواع</option><option value="mcq">اختيار من متعدد</option><option value="tf">صح أو خطأ</option><option value="cloze">إكمال بكلمات الصندوق</option><option value="rewrite">إعادة صياغة</option><option value="correction">تصحيح الكلمة</option><option value="reading">فهم مقروء</option><option value="story">أسئلة القصة</option><option value="dialogue">محادثة</option><option value="writing">كتابة</option><option value="short">إجابة قصيرة</option><option value="matching">توصيل</option><option value="ordering">ترتيب</option><option value="image">خريطة أو صورة أثر</option></select></label>
+    <label class="block"><span class="font-bold text-sm">مستوى الصعوبة</span><select id="diffFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="all">كل المستويات</option><option value="easy">سهل</option><option value="medium">متوسط</option><option value="hard">صعب</option></select></label>
+    <label class="block"><span class="font-bold text-sm">المهارة</span><select id="skillFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="all">كل المهارات</option></select></label>
+    <label class="block"><span class="font-bold text-sm">عدد الأسئلة</span><select id="countFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option>10</option><option>15</option><option>20</option><option>30</option><option value="all">كل الأسئلة المتاحة</option></select></label>
+    <label class="sm:col-span-2 flex items-center gap-2 text-sm"><input type="checkbox" id="withText" onchange="setWT(this.checked)"> تضمين الأسئلة المرتبطة بنص (سيظهر النص داخل التطبيق متى كان موجودًا في ملف البنك)</label>
+   </div>
+   <div class="flex gap-3"><button onclick="startConfigured()" class="btn flex-1 bg-teal-primary hover:bg-teal-light text-white font-black py-3 rounded-xl">ابدأ الاختبار</button><button onclick="showView('dashboard')" class="btn border border-slate-300 px-5 rounded-xl">رجوع</button></div>
+   <p id="setupHint" class="text-xs muted"></p>
+  </div>
+ </section>
+
+ <section id="quiz" class="hide max-w-3xl mx-auto space-y-4">
+  <div class="glass rounded-2xl p-4">
+   <div class="flex justify-between gap-3 items-center text-sm font-bold"><span id="quizUnit" class="tag">الوحدة</span><span>السؤال <b id="qNum">1</b> من <b id="qTotal">10</b></span><button onclick="quitQuiz()" class="text-red-600">إنهاء الاختبار</button></div>
+   <div class="progress mt-3"><span id="quizProgress" style="width:0%"></span></div>
+  </div>
+  <div class="glass rounded-3xl p-5 sm:p-8 space-y-5">
+   <div class="flex flex-wrap gap-2"><span id="qType" class="tag">اختيار من متعدد</span><span id="qDiff" class="tag">متوسط</span><span id="qSkill" class="tag"></span><span id="qPage" class="tag hide"></span></div>
+   <div id="passageBox" class="hide bg-amber-50 border border-amber-200 rounded-2xl p-4 text-sm leading-7"></div>
+   <h2 id="questionText" class="text-xl sm:text-2xl font-extrabold leading-10"></h2>
+   <div id="answerArea" class="space-y-3"></div>
+   <div id="feedback" class="hide rounded-2xl p-4 leading-8"></div>
+   <div class="flex flex-wrap gap-3 pt-2"><button id="checkBtn" onclick="checkAnswer()" class="btn flex-1 bg-teal-primary hover:bg-teal-light text-white font-black py-3 rounded-xl">تحقق من الإجابة</button><button id="nextBtn" onclick="nextQuestion()" class="hide btn flex-1 bg-amber-400 hover:bg-amber-300 text-teal-dark font-black py-3 rounded-xl">السؤال التالي ←</button></div>
+  </div>
+ </section>
+
+ <section id="result" class="hide max-w-3xl mx-auto">
+  <div class="glass rounded-3xl p-6 sm:p-8 space-y-5 text-center">
+   <div class="text-5xl">🏆</div><h2 class="text-3xl font-black text-teal-dark">انتهى الاختبار!</h2>
+   <div class="text-5xl font-black text-teal-primary"><span id="resultPercent">0</span><span class="text-2xl">%</span></div>
+   <p id="resultSummary" class="muted"></p>
+   <div class="grid grid-cols-3 gap-2 text-center">
+    <div class="bg-green-50 rounded-xl p-3"><div id="resultCorrect" class="text-2xl font-black text-green-700">0</div><div class="text-xs">صحيح</div></div>
+    <div class="bg-red-50 rounded-xl p-3"><div id="resultWrong" class="text-2xl font-black text-red-700">0</div><div class="text-xs">خطأ</div></div>
+    <div class="bg-slate-100 rounded-xl p-3"><div id="resultTotal" class="text-2xl font-black">0</div><div class="text-xs">الإجمالي</div></div>
+   </div>
+   <div id="resultReview" class="text-right space-y-2"></div>
+   <div class="flex flex-wrap gap-3"><button onclick="showView('dashboard')" class="btn flex-1 bg-teal-primary text-white font-bold p-3 rounded-xl">العودة للرئيسية</button><button onclick="startQuiz({mode:'mistakes'})" class="btn flex-1 border border-teal-300 text-teal-dark font-bold p-3 rounded-xl">تدرب على أخطاء هذا الاختبار</button></div>
+  </div>
+ </section>
+<section id="people" class="hide space-y-5">
+ <div class="glass rounded-2xl p-5"><h2 id="pTitle" class="font-black text-xl text-teal-dark mb-2">الطلاب</h2>
+  <p class="text-sm muted mb-3">أضف الحسابات، كل سطر: <b>الاسم , اسم المستخدم , كلمة السر</b> (اسم المستخدم حروف إنجليزية وأرقام من 3 إلى 20، وكلمة السر 6 أحرف أو أكثر).</p>
+  <textarea id="pBulk" rows="4" dir="auto" class="w-full border rounded-xl p-3" placeholder="Ahmed Ali, ahmed01, 123456"></textarea>
+  <button onclick="addPeople()" class="btn bg-teal-primary hover:bg-teal-light text-white font-bold px-4 py-2.5 rounded-xl mt-2">➕ إنشاء الحسابات</button><div id="pMsg" class="text-sm mt-2 leading-7"></div></div>
+ <div class="glass rounded-2xl p-5 overflow-x-auto"><table id="pTbl" class="w-full text-sm text-right"></table></div>
+</section>
+<section id="release" class="hide"><div class="glass rounded-2xl p-5"><h2 class="font-black text-xl text-teal-dark mb-1">🔓 إتاحة الأسئلة للطلاب</h2>
+ <p class="text-sm muted mb-4">الوحدات المحدّدة فقط هي التي يراها طلابك. الوحدات الجديدة تكون مغلقة افتراضيًا.</p><div id="relList" class="space-y-2"></div></div></section>
+</main>
+<footer class="text-center text-xs muted py-5">السلطان للتاريخ • الدراسات الاجتماعية - الصف الثاني الإعدادي - الترم الأول — تُحفظ البيانات محليًا في هذا المتصفح</footer>
+<div id="toast" class="toast hide bg-teal-dark text-white px-5 py-3 rounded-xl text-sm"></div>
+
+<!-- Excel preview modal -->
+<div id="previewModal" class="hide fixed inset-0 z-50 bg-slate-950/60 p-3 sm:p-8 overflow-y-auto">
+ <div class="max-w-5xl mx-auto bg-white rounded-2xl p-5 sm:p-7 space-y-4">
+  <div class="flex justify-between items-center gap-3"><h2 class="text-xl font-black text-teal-dark">معاينة بنك الأسئلة قبل التحديث</h2><button onclick="closePreview()" class="text-2xl">×</button></div>
+  <p id="previewSummary" class="text-sm leading-7"></p>
+  <div id="previewErrors" class="text-sm"></div>
+  <div class="overflow-x-auto"><table class="w-full text-sm text-right border-collapse"><thead class="bg-teal-bg"><tr><th class="p-2">#</th><th class="p-2">الوحدة</th><th class="p-2">النوع</th><th class="p-2">السؤال</th><th class="p-2">الإجابة</th></tr></thead><tbody id="previewRows"></tbody></table></div>
+  <div class="flex flex-wrap gap-3"><button id="confirmImport" onclick="confirmImport()" class="btn bg-teal-primary text-white font-bold px-5 py-3 rounded-xl">تأكيد واستبدال البنك الحالي</button><button onclick="closePreview()" class="btn border px-5 py-3 rounded-xl">إلغاء</button></div>
+  <p class="text-xs text-red-600">تنبيه: عند التأكيد سيتم استبدال بنك الأسئلة الحالي بالكامل بالأسئلة الصالحة في الملف الجديد. سجل المحاولات لا يُحذف.</p>
+ </div>
+</div>
+
+<script>
+'use strict';
+const KEYS={bank:'ss_bank_v1',history:'ss_history_v1',stats:'ss_question_stats_v1',import:'ss_last_import_v1'};
+function noBankMsg(){if(window.ROLE==='student'){notify('لا توجد أسئلة متاحة الآن. سيتيحها لك معلمك قريبًا.')}else{notify('ارفع ملف Excel أولًا لتحميل بنك الأسئلة.');document.getElementById('excelFile').click()}}
+let bank=[],history=[],qStats={},pendingImport=null,quiz=null,toastTimer=null;
+const $=id=>document.getElementById(id);
+function safeParse(s,fallback){try{return s?JSON.parse(s):fallback}catch{return fallback}}
+function save(key,value){if(window.cloudSave&&window.cloudSave(key,value))return true;try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){notify('تعذر الحفظ. قد تكون مساحة التخزين ممتلئة.');return false}}
+function notify(msg){const t=$('toast');t.textContent=msg;t.classList.remove('hide');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('hide'),3800)}
+function cellLike(row,prefix){for(const k of Object.keys(row)){if(String(k).trim().startsWith(prefix)&&String(row[k]??'').trim()!=='')return row[k]}return ''}
+function isImageRef(v){const s=String(v||'').trim();if(!s)return false;
+ if(/^https?:\/\//i.test(s))return true;
+ if(/^[a-z][a-z0-9+.-]*:/i.test(s))return false;
+ if(s.startsWith('//')||s.includes('\\'))return false;
+ if(s.split('/').includes('..'))return false;
+ return /\.(png|jpe?g|webp|gif|svg)(\?|#|$)/i.test(s)}
+function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function norm(v){return String(v??'').replace(/\u0640/g,'').replace(/[أإآ]/g,'ا').replace(/\s+/g,' ').trim().toLowerCase()}
+function showView(name){if(window.ROLE==='admin'&&['dashboard','setup','quiz','result'].includes(name))name='people';['dashboard','setup','quiz','result','people','release'].forEach(v=>$(v).classList.toggle('hide',v!==name));if(name==='people'&&window.renderPeople)renderPeople();if(name==='release'&&window.renderRelease)renderRelease();if(name==='dashboard')renderDashboard();if(name==='setup')prepareSetup();window.scrollTo({top:0,behavior:'smooth'})}
+const UNITS=[{key:'الوحدة الأولى',title:'الملامح الطبيعية لقارتي آسيا وأوروبا'},{key:'الوحدة الثانية',title:'الحضارات القديمة في قارة آسيا وعلاقتها بمصر'},{key:'الوحدة الثالثة',title:'النظم البيئية في قارتي آسيا وأوروبا'},{key:'الوحدة الرابعة',title:'الحضارات القديمة في قارة أوروبا وعلاقتها بمصر'}];
+const UNIT_KEYS=UNITS.map(x=>x.key);
+const SKILLS=['جغرافيا','تاريخ','خرائط ورسوم','فهم واستنتاج'];
+const SKILL_WEIGHTS={'جغرافيا':35,'تاريخ':35,'خرائط ورسوم':15,'فهم واستنتاج':15};
+function unitKey(u){let s=String(u??'').trim();if(!s)return UNIT_KEYS[0];
+ const n=s.replace(/[\u0660-\u0669]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).toLowerCase();
+ const m=n.match(/^(?:ال)?وحدة\s*(?:ال)?(\d+)$/)||n.match(/^u\s*(\d+)$/)||n.match(/^unit\s*(\d+)$/)||n.match(/^(\d+)$/);
+ if(m){const i=Number(m[1])-1;if(UNIT_KEYS[i])return UNIT_KEYS[i]}
+ if(/اضافي|إضافي|extra/.test(s))return 'أسئلة إضافية';return s.replace(/ Question Bank/,'')}
+function unitName(u){return unitKey(u)}
+function unitLong(u){const k=unitKey(u),x=UNITS.find(y=>y.key===k);return x?x.key+' — '+x.title:k}
+const withText=()=>localStorage.getItem('ss_withtext')==='1';
+function setWT(v){try{localStorage.setItem('ss_withtext',v?'1':'0')}catch{}['withText','withText0'].forEach(i=>{if($(i))$(i).checked=v})}
+let lastMistakes=[];
+function unitList(){return [...new Set(bank.map(q=>q.unit))]}
+function skillStats(){const o={};bank.forEach(q=>{const k=q.skill||'عام',s=qStats[q.id],x=o[k]||(o[k]={seen:0,correct:0,total:0});x.total++;if(s){x.seen+=s.seen||0;x.correct+=s.correct||0}});return o}
+function normEn(v){let s=String(v??'').toLowerCase().replace(/[’‘`]/g,"'");[["can't","cannot"],["won't","will not"],["shan't","shall not"],["n't"," not"],["'m"," am"],["'re"," are"],["'ve"," have"],["'ll"," will"],["'d"," would"],["'s"," is"]].forEach(([a,b])=>{s=s.split(a).join(b)});return s.replace(/[.,!?;:"“”()\-]/g,' ').replace(/\bcan not\b/g,'cannot').replace(/\s+/g,' ').trim()}
+function typeName(t){return ({mcq:'اختيار من متعدد',tf:'صح أو خطأ',short:'إجابة قصيرة',cloze:'إكمال بكلمات الصندوق',rewrite:'إعادة صياغة',matching:'توصيل',ordering:'ترتيب',correction:'تصحيح الكلمة',reading:'فهم مقروء',story:'أسئلة القصة',dialogue:'محادثة',writing:'تعبير وكتابة',image:'خريطة أو صورة أثر'})[t]||t}
+function diffName(d){return ({easy:'سهل',medium:'متوسط',hard:'صعب'})[d]||'متوسط'}
+function loadData(){const c=window.CS||{};bank=c.bank||[];history=c.history||[];qStats=c.stats||{}}
+function renderDashboard(){
+ $('statQuestions').textContent=bank.length;$('statAttempts').textContent=history.length;
+ $('statAverage').textContent=history.length?Math.round(history.reduce((a,x)=>a+x.percent,0)/history.length)+'%':'—';
+ const vals=Object.values(qStats),mastery=vals.length?Math.round(vals.reduce((a,x)=>a+(x.correct||0),0)/Math.max(1,vals.reduce((a,x)=>a+(x.seen||0),0))*100):null;
+ $('statMastery').textContent=mastery===null?'—':mastery+'%';
+ const nt=bank.filter(q=>q.needsText).length;
+ $('bankStatus').textContent=bank.length?`${bank.length} سؤال محفوظ${nt?' • '+nt+' مبنية على نص':''}`:'لم يتم تحميل بنك بعد';
+ const imp=safeParse(localStorage.getItem(KEYS.import),null);$('lastImport').textContent=imp?`آخر تحديث: ${imp.date} • ${imp.count} سؤال • الورقة: ${imp.sheet}`:'لا توجد عملية استيراد مسجلة في هذا المتصفح.';
+ setWT(withText());
+ const units=unitList();
+ $('unitProgress').innerHTML=units.length?units.map(u=>{const qs=bank.filter(q=>q.unit===u);let seen=0,correct=0;qs.forEach(q=>{let s=qStats[q.id];if(s){seen+=s.seen||0;correct+=s.correct||0}});let p=seen?Math.round(correct/seen*100):0;return `<div class="border border-slate-200 rounded-xl p-3"><div class="flex justify-between font-bold text-sm"><span dir="auto">${escapeHTML(unitLong(u))}</span><span>${seen?p+'%':'لم يُختبر بعد'}</span></div><div class="progress mt-2"><span style="width:${p}%"></span></div><div class="text-xs muted mt-2">${qs.length} سؤال • ${seen} إجابة مسجلة</div></div>`}).join(''):'<p class="muted text-sm">ستظهر إحصاءات الوحدات بعد تحميل البنك وحل بعض الاختبارات.</p>';
+ $('history').innerHTML=history.length?`<div class="space-y-2">${history.slice(0,8).map(h=>`<div class="flex justify-between gap-3 border-b border-slate-100 py-2"><span>${escapeHTML(h.date)} • ${h.total} سؤال</span><b class="${h.percent>=50?'text-teal-primary':'text-red-600'}">${h.percent}%</b></div>`).join('')}</div>`:'لا توجد محاولات حتى الآن.';
+ renderProgress();
+}
+function renderProgress(){
+ const rows=Object.entries(skillStats()).map(([k,x])=>({k,...x,p:x.seen?Math.round(x.correct/x.seen*100):null})).sort((a,b)=>(a.p??101)-(b.p??101));
+ $('skillProgress').innerHTML=rows.length?rows.map(r=>{const col=r.p===null?'#cbd5e1':r.p>=75?'#0E7070':r.p>=50?'#D97706':'#dc2626';return `<div class="border border-slate-200 rounded-xl p-3"><div class="flex justify-between font-bold text-sm gap-2"><span>${escapeHTML(r.k)}</span><span>${r.p===null?'لم تُختبر':r.p+'%'}</span></div><div class="progress mt-2"><span style="width:${r.p||0}%;background:${col}"></span></div>${SKILL_WEIGHTS[r.k]?`<div class="text-xs muted mt-1">الوزن المستهدف ${SKILL_WEIGHTS[r.k]}%</div>`:''}<div class="flex justify-between text-xs muted mt-2"><span>${r.total} سؤال • ${r.seen} إجابة</span><button data-skill="${escapeHTML(r.k)}" class="text-teal-primary font-bold underline">تدرّب</button></div></div>`}).join(''):'<p class="muted text-sm">حمّل بنك الأسئلة لتظهر المهارات.</p>';
+ const h=history.slice(0,20).reverse();
+ if(h.length<2)$('progressChart').innerHTML='<p class="muted text-sm">يلزم اختباران على الأقل لرسم منحنى التقدم.</p>';
+ else{const W=600,H=170,P=30,xs=i=>P+i*(W-2*P)/(h.length-1),ys=p=>H-P-(p/100)*(H-2*P);
+  $('progressChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" class="w-full ltr" role="img" aria-label="تقدم الدرجات عبر الاختبارات">${[0,50,100].map(v=>`<line x1="${P}" x2="${W-P}" y1="${ys(v)}" y2="${ys(v)}" stroke="#e5e7eb"/><text x="2" y="${ys(v)+4}" font-size="11" fill="#64748b">${v}%</text>`).join('')}<polyline points="${h.map((x,i)=>xs(i).toFixed(1)+','+ys(x.percent).toFixed(1)).join(' ')}" fill="none" stroke="#0E7070" stroke-width="3"/>${h.map((x,i)=>`<circle cx="${xs(i).toFixed(1)}" cy="${ys(x.percent).toFixed(1)}" r="4.5" fill="#F59E0B"><title>${escapeHTML(x.date)}: ${x.percent}%</title></circle>`).join('')}</svg><div class="text-xs muted">من الأقدم (يسار) إلى الأحدث (يمين)</div>`}
+ const weak=rows.filter(r=>r.seen>=3&&r.p<75).slice(0,3),unseen=rows.filter(r=>!r.seen).slice(0,3);let f='';
+ if(!history.length)f='ابدأ باختبار تكيفي، وبعده سنحدد نقاط القوة والضعف عندك.';
+ else{
+  f=weak.length?weak.map(r=>`<div class="flex items-center justify-between gap-2 border-b border-slate-100 py-2"><span><b>${escapeHTML(r.k)}</b> — ${r.p}%</span><button data-skill="${escapeHTML(r.k)}" class="btn bg-teal-primary text-white text-xs font-bold px-3 py-1.5 rounded-lg">تدرّب الآن</button></div>`).join(''):'<b class="text-green-700">أداؤك جيد في المهارات التي اختُبرت ✅</b> جرّب أسئلة «صعب» أو مهارات جديدة.';
+  if(unseen.length)f+=`<div class="text-xs muted mt-2">لم تجرّب بعد: ${unseen.map(r=>escapeHTML(r.k)).join('، ')}</div>`;
+  if(history.length>=4){const a=history.slice(0,3),b=history.slice(3,6),av=x=>x.reduce((s,y)=>s+y.percent,0)/x.length,d=Math.round(av(a)-av(b));f+=`<div class="text-xs mt-2 ${d>=0?'text-green-700':'text-red-600'}">${d>=3?'📈 تحسّن +'+d+'% عن اختباراتك السابقة':d<=-3?'📉 تراجع '+d+'% عن اختباراتك السابقة — راجع الأخطاء':'↔ مستواك مستقر'}</div>`}
+ }
+ $('focusBox').innerHTML=f;
+}
+function prepareSetup(){
+ const ul=unitList(),opt=ul.map(u=>`<option>${escapeHTML(unitName(u))}</option>`).join('');$('unitFrom').innerHTML=opt;$('unitTo').innerHTML=opt;if(ul.length)$('unitTo').selectedIndex=Math.min(2,ul.length-1);
+ $('unitChecks').innerHTML=ul.map(u=>`<label class="flex items-center gap-1 border border-slate-300 rounded-lg px-3 py-1.5 bg-white text-sm"><input type="checkbox" value="${escapeHTML(u)}" checked> <span dir="auto">${escapeHTML(unitLong(u))}</span></label>`).join('');
+ $('skillFilter').innerHTML='<option value="all">كل المهارات</option>'+Object.keys(skillStats()).map(k=>`<option value="${escapeHTML(k)}">${escapeHTML(k)}</option>`).join('');
+ $('setupHint').textContent=`المتاح حاليًا: ${bank.length} سؤال.`;setWT(withText());
+}
+function cell(row,...names){for(const n of names){if(Object.prototype.hasOwnProperty.call(row,n)&&row[n]!==undefined&&row[n]!==null&&String(row[n]).trim()!=='')return row[n]}return ''}
+function parseUnit(v){return unitKey(v)}
+function parseDiff(v){let s=norm(v);if(/سهل|easy|beginner/.test(s))return'easy';if(/صعب|متقدم|hard|advanced/.test(s))return'hard';return'medium'}
+function parseType(v,row){
+ const s=norm(v);
+ if(/خريطة|خريطه|خرائط|صورة|صوره|اثر|أثر|map|image|photo|monument/.test(s))return'image';
+ if(/محادث|dialogue|conversation/.test(s))return'dialogue';
+ if(/تعبير|كتابة|writing|essay/.test(s))return'writing';
+ if(/فهم مقروء|reading comprehension|comprehension/.test(s))return'reading';
+ if(/القصة|story/.test(s))return'story';
+ if(/تصحيح الكلمة|تصحيح|correct the word|correction/.test(s))return'correction';
+ if(/توصيل|matching|match/.test(s))return'matching';
+ if(/ترتيب|ordering|reorder/.test(s))return'ordering';
+ if(/الصندوق|بكلمات|cloze|word box/.test(s))return'cloze';
+ if(/صياغة|rewrite|reword/.test(s))return'rewrite';
+ if(/صح|خطا|true.false|true false/.test(s))return'tf';
+ if(/اجابة قصيرة|اجابه قصيره|short|fill/.test(s))return'short';
+ if(/اختيار|mcq|multiple/.test(s))return'mcq';
+ if(cell(row,'(A)','A')!==''||cell(row,'(B)','B')!=='')return'mcq';
+ return'UNKNOWN';
+}
+function parsePairs(v){if(Array.isArray(v))return v;return String(v||'').split(/\r?\n|;|؛/).map(x=>x.trim()).filter(Boolean).map(x=>{let p=x.split(/\s*(?:=|->|→|:)\s*/);return p.length>=2?{left:p[0],right:p.slice(1).join(':')}:{left:x,right:''}})}
+function parseTF(raw,txt){const t=norm(txt),r=norm(raw);
+ if(/^(true|صح)/.test(t)||/^(true|صح|صحيح|1)$/.test(r))return true;
+ if(/^(false|خطا|غلط)/.test(t)||/^(false|خطا|غلط|0)$/.test(r))return false;
+ if(r==='a')return true;if(r==='b')return false;return null}
+function splitAlternatives(v){const raw=String(v||'').trim();if(!raw)return [];let parts=raw.split(/\s*(?:\||\n|\s+or\s+)\s*/i).filter(Boolean);return parts.flatMap(p=>{const slash=p.split(/\s+\/\s+/);if(slash.length===2){const l=slash[0].trim(),r=slash[1].trim(),lw=l.split(/\s+/),rw=r.split(/\s+/);if(lw.length<=2&&rw.length>=3){const prefix=lw.slice(0,-1).join(' '),suffix=rw.slice(1).join(' ');return [p.replace(/\s*\/\s*/,' ').trim(),[prefix,lw.at(-1),suffix].filter(Boolean).join(' '),[prefix,rw[0],suffix].filter(Boolean).join(' ')]}return [l,r]}if(slash.length>1)return [slash.join(' ').trim()];return [p.trim()]})}
+function parseMarked(v){const raw=String(v||'').replace(/\r/g,'').trim(),out={};if(!raw)return out;
+ const flat=raw.replace(/\n+/g,' ');
+ const re=/\(?\s*(\d{1,2})\s*\)\s*[:.)\-\u2013]?\s*([\s\S]*?)(?=\(?\s*\d{1,2}\s*\)\s*[:.)\-\u2013]?|$)/g;
+ let m;while((m=re.exec(flat))){const n=Number(m[1]),val=m[2].replace(/\s+/g,' ').replace(/[؛;,]\s*$/,'').trim();if(!val)continue;out[n]=(out[n]||[]).concat(splitAlternatives(val))}
+ return out}
+function parseNumberedAnswers(v){const lines=String(v||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),out={};lines.forEach(line=>{const m=line.match(/^\(?\s*(\d+)\s*\)?\s*[:.)-]?\s*(.+)$/);if(m)out[Number(m[1])]=splitAlternatives(m[2])});return out}
+function parseQuestion(row,idx){
+ const rawQuestion=String(cell(row,'نص السؤال','السؤال','Question','question')).trim();
+ const type=parseType(cell(row,'نوع السؤال','Type','type'),row);
+ if(type==='UNKNOWN')return {error:'نوع السؤال غير معروف؛ لم يتم تحويله تلقائيًا إلى إجابة قصيرة'};
+ if(!rawQuestion&&type!=='image')return {error:'نص السؤال فارغ'};
+ const id=String(cell(row,'الرمز','معرف السؤال','ID','Id','Code','م')||`q_${idx}`).trim();
+ const rawAns=String(cell(row,'الإجابة (حرف)','الإجابة','الإجابة الصحيحة','Answer','answer')).trim();
+ const ansText=String(cell(row,'نص الإجابة','الإجابة النموذجية')).trim();
+ const note=String(cell(row,'ملاحظات المراجعة')),status=String(cell(row,'حالة الإجابة'));
+ const passageCol=String(cell(row,'النص المرتبط','النص','Passage','passage')).trim();
+ const skill=String(cell(row,'المهارة','Skill','skill')||'عام').trim();
+ let passage=passageCol,question=rawQuestion;
+ if((type==='reading'||type==='story')&&!passage){const m=rawQuestion.match(/\n\s*(?:Question|السؤال)\s*[:：]\s*/i);if(m){passage=rawQuestion.slice(0,m.index).trim();question=rawQuestion.slice(m.index+m[0].length).trim()}}
+ const q={id,source:String(cell(row,'المصدر','Source')).trim(),unit:parseUnit(cell(row,'الوحدة','Unit','unit')),skill,page:String(cell(row,'صفحة الكتاب','Page')).trim(),passage,diff:parseDiff(cell(row,'مستوى الصعوبة','الصعوبة','Difficulty','difficulty')),type,question,originalQuestion:rawQuestion,explanation:String(cell(row,'التفسير','الشرح','Explanation','explanation')||'').trim(),needsText:false,review:/منخفضة/.test(status)};
+ if(type==='mcq'){
+  q.options=['A','B','C','D'].map(L=>String(cell(row,'('+L+')',L,'اختيار '+L)).trim());const m=rawAns.toUpperCase().match(/^[\s(]*([ABCD])[\s).]*$/);
+  if(!m)return {error:'إجابة الاختيار من متعدد يجب أن تكون حرفًا من A إلى D'};q.answerIndex='ABCD'.indexOf(m[1]);
+  if(!q.options[q.answerIndex])return {error:`الاختيار ${m[1]} فارغ رغم أنه محدد كإجابة صحيحة`};if(q.options.filter(Boolean).length<2)return {error:'يجب توفير اختيارين على الأقل'};if(q.options.filter(Boolean).length<4)q.review=true;
+ }else if(type==='tf'){
+  const a=parseTF(rawAns,ansText);if(a===null)return {error:'إجابة الصح والخطأ غير مفهومة'};q.answer=a;
+ }else if(type==='matching'){
+  const pairs=parsePairs(cell(row,'الأزواج','عناصر التوصيل','Pairs','pairs'));if(pairs.length<2||pairs.some(p=>!p.left||!p.right))return {error:'سؤال التوصيل يحتاج عمود الأزواج'};q.pairs=pairs;
+ }else if(type==='ordering'){
+  const items=String(cell(row,'العناصر','الترتيب الصحيح','Items','items')||'').split(/\r?\n|;|؛/).map(x=>x.trim()).filter(Boolean);if(items.length<2)return {error:'سؤال الترتيب يحتاج عمود العناصر'};q.items=items;
+ }else if(type==='cloze'){
+  const words=String(cell(row,'الكلمات في الصندوق','Word Box','words')).split(/[•|،;,]/).map(x=>x.trim()).filter(Boolean);
+  const blanks=[...ansText.matchAll(/\((\d+)\)\s*([^()]+?)(?=\s*\(\d+\)|\s*$)/g)].map(m=>m[2].trim());const nb=(rawQuestion.match(/\(\d+\)\s*_+/g)||[]).length;
+  if(words.length<2||!blanks.length||nb!==blanks.length)return {error:'بيانات سؤال الصندوق غير مكتملة: يلزم كلمات الصندوق وإجابة لكل فراغ'};q.words=words;q.blanks=blanks;q.answerText=blanks.join('، ');
+ }else if(type==='dialogue'){
+  q.gapAnswers=parseNumberedAnswers(ansText);const gapNums=[...rawQuestion.matchAll(/\((\d+)\)\s*\.{2,}/g)].map(m=>Number(m[1]));
+  if(!gapNums.length)return {error:'لم يتم العثور على فجوات مرقمة في الحوار'};if(gapNums.some(n=>!q.gapAnswers[n]?.length))return {error:'إجابة فجوة أو أكثر غير موجودة في نص الإجابة'};q.gapNums=[...new Set(gapNums)].sort((a,b)=>a-b);
+ }else if(type==='image'){
+  q.image=String(cell(row,'صورة السؤال','رابط الصورة','صورة السؤال (الرابط)','Image URL','Image','image','صورة')||cellLike(row,'صورة السؤال')).trim();
+  const marksRaw=String(cell(row,'العناصر المرقّمة على الصورة','العناصر المرقّمة','عناصر الصورة','العناصر','Marks','marks')||cellLike(row,'العناصر المرقّمة')).trim();
+  const answersRaw=String(cell(row,'إجابات العناصر','إجابات العلامات','إجابات العناصر المرقّمة','Item answers','itemAnswers')||cellLike(row,'إجابات العناصر')).trim();
+  if(!q.image)return {error:'سؤال الخريطة/الصورة يحتاج رابط الصورة في عمود «صورة السؤال»'};
+  if(!isImageRef(q.image))return {error:'صورة السؤال لازم تكون رابط https أو مسارًا نسبيًا داخل الموقع زي images/map-1.png (بامتداد صورة، ومن غير ../ أو //). الصور المضمّنة مرفوضة لأن بنك الأسئلة مستند واحد بحد 1 ميجا'};
+  const prompts=parseMarked(marksRaw),answers=parseMarked(answersRaw);
+  const nums=[...new Set([...Object.keys(prompts),...Object.keys(answers)].map(Number))].filter(n=>n>0).sort((a,b)=>a-b);
+  if(nums.length<2)return {error:'سؤال الخريطة/الصورة يحتاج عنصرين مرقّمين على الأقل بصيغة (1) ... (2) ...'};
+  if(nums.length>8)return {error:'عدد العناصر المرقّمة أكثر من 8؛ راجع عمود إجابات العناصر'};
+  const missing=nums.filter(n=>!answers[n]||!answers[n].length);
+  if(missing.length)return {error:'لا توجد إجابة للعنصر رقم '+missing.join('، ')+' في عمود «إجابات العناصر»'};
+  q.marks=nums.map(n=>({n,prompt:(prompts[n]||[]).join(' / ').trim()}));
+  q.itemAnswers=answers;q.score=nums.length;
+  q.question=q.question||'اكتب اسم كل عنصر مرقّم على الصورة.';
+ }else if(type==='writing'){
+  q.answerText=ansText;if(!q.answerText)return {error:'موضوع الكتابة يحتاج نموذجًا أو عناصر إجابة مرجعية'};
+  q.rubric=[{key:'content',label:'تحقيق المطلوب والأفكار',weight:40},{key:'organization',label:'التنظيم والترابط',weight:20},{key:'grammar',label:'القواعد والدقة اللغوية',weight:25},{key:'vocabulary',label:'المفردات والتنوع',weight:15}];
+ }else{
+  q.answerText=ansText||String(cell(row,'الإجابة')).trim();if(!q.answerText)return {error:'الإجابة النموذجية فارغة'};
+  q.accepted=splitAlternatives(cell(row,'إجابات مقبولة','Accepted answers','accepted'));
+ }
+ if(type==='reading'||type==='story'){
+  q.answerText=ansText;if(!q.answerText)return {error:'الإجابة النموذجية فارغة'};q.accepted=splitAlternatives(cell(row,'إجابات مقبولة','Accepted answers','accepted'));
+ }
+ if(type==='correction'){q.answerText=ansText;q.accepted=splitAlternatives(cell(row,'إجابات مقبولة','Accepted answers','accepted'));if(!q.answerText)return {error:'إجابة التصحيح فارغة'};}
+ return {question:q};
+}
+function importExcel(event){
+ const file=event.target.files?.[0];if(!file)return;
+ const ext=file.name.split('.').pop().toLowerCase();
+ const read=async()=>{
+  try{
+   if(ext==='csv'){const txt=await file.text();if(!window.XLSX)throw Error('مكتبة Excel غير متاحة');const wb=XLSX.read(txt,{type:'string'});return processWorkbook(wb)}
+   if(!window.XLSX)throw Error('مكتبة قراءة Excel لم تُحمّل. اتصل بالإنترنت ثم أعد فتح الصفحة.');
+   const buf=await file.arrayBuffer();const wb=XLSX.read(buf,{type:'array'});processWorkbook(wb);
+  }catch(err){notify('تعذر قراءة الملف: '+err.message)}
+  finally{event.target.value=''}
+ };
+ read();
+}
+function processWorkbook(wb){
+ const sheet=wb.SheetNames.includes('بنك الأسئلة')?'بنك الأسئلة':wb.SheetNames[0];if(!sheet){notify('الملف لا يحتوي على أوراق عمل.');return}
+ const rows=XLSX.utils.sheet_to_json(wb.Sheets[sheet],{defval:'',raw:false});
+ const isMapSheet=/خرائط|صور/.test(sheet);
+ if(!rows.length&&!isMapSheet){notify('ورقة العمل المختارة فارغة.');return}
+ const valid=[],errors=[];let mapImported=0,mapSkipped=0,mapSheetName='';
+ if(!isMapSheet)rows.forEach((r,i)=>{const result=parseQuestion(r,i+2);if(result.error)errors.push({row:i+2,error:result.error});else valid.push(result.question)});
+ // ورقة الخرائط والصور (تخطيط أعمدة مستقل) تُستورد مع البنك الأساسي.
+ mapSheetName=wb.SheetNames.find(n=>/خرائط|صور/.test(n)&&n!==sheet)||(isMapSheet?sheet:'');
+ if(mapSheetName){
+  const mr=XLSX.utils.sheet_to_json(wb.Sheets[mapSheetName],{defval:'',raw:false});
+  mr.forEach((r,i)=>{
+   const img=String(cell(r,'صورة السؤال (الرابط أو اسم الملف)','صورة السؤال','رابط الصورة','Image URL','Image')||cellLike(r,'صورة السؤال')).trim();
+   const marks=String(cell(r,'العناصر المرقّمة على الصورة','العناصر المرقّمة','العناصر','Marks')||cellLike(r,'العناصر')).trim();
+   const ans=String(cell(r,'إجابات العناصر','إجابات العلامات','Item answers')||cellLike(r,'إجابات العناصر')).trim();
+   if(!marks&&!ans)return;
+   if(!isImageRef(img)){mapSkipped++;return}
+   const row={'الرمز':String(cell(r,'الرمز','ID')).trim()||`map_${i+1}`,
+    'الوحدة':String(cell(r,'الوحدة')).trim(),
+    'المهارة':String(cell(r,'المهارة')||'خرائط ورسوم').trim(),
+    'صفحة الكتاب':String(cell(r,'صفحة الكتاب')).trim(),
+    'مستوى الصعوبة':String(cell(r,'مستوى الصعوبة')||'متوسط').trim(),
+    'نوع السؤال':'خريطة',
+    'نص السؤال':String(cell(r,'نص السؤال','السؤال')||'اكتب اسم كل عنصر مرقّم على الصورة.').trim(),
+    'صورة السؤال':img,'العناصر المرقّمة على الصورة':marks,'إجابات العناصر':ans,
+    'التفسير':String(cell(r,'التفسير','ملاحظات')).trim()};
+   const res=parseQuestion(row,i+2);
+   if(res.error)errors.push({row:'«'+mapSheetName+'» صف '+(i+1),error:res.error});else{valid.push(res.question);mapImported++}
+  });
+ }
+ // Join the companion reading/dialogue sheets by stable question ID, never by row order.
+ const readSheet=wb.Sheets['فهم المقروء (Reading)'];
+ if(readSheet){
+  const rr=XLSX.utils.sheet_to_json(readSheet,{defval:'',raw:false});
+  const passageByCode=new Map();
+  rr.forEach(r=>{const code=String(cell(r,'رمز القطعة','Passage ID')).trim(),p=String(cell(r,'نص قطعة الفهم (Reading Passage)','Reading Passage','Passage')).trim();if(code&&p&&!/^\(تابع قطعة/.test(p))passageByCode.set(code,p)});
+  const byId=new Map(rr.map(r=>[String(cell(r,'رمز السؤال','Question ID')).trim(),r]));
+  valid.forEach(q=>{const r=byId.get(q.id);if(!r)return;const code=String(cell(r,'رمز القطعة','Passage ID')).trim();const p=String(cell(r,'نص قطعة الفهم (Reading Passage)','Reading Passage','Passage')).trim();q.passage=p&&!/^\(تابع قطعة/.test(p)?p:(passageByCode.get(code)||q.passage);const sub=String(cell(r,'نص السؤال','Question')).trim();if(sub)q.question=sub;if(q.type==='reading'){const a=String(cell(r,'الإجابة النموذجية','Model Answer')).trim();if(a)q.answerText=a;}});
+ }
+ const dialogueSheet=wb.Sheets['المحادثات (Dialogues)'];
+ if(dialogueSheet){const dr=XLSX.utils.sheet_to_json(dialogueSheet,{defval:'',raw:false});const byId=new Map(dr.map(r=>[String(cell(r,'الرمز','ID')).trim(),r]));valid.forEach(q=>{const r=byId.get(q.id);if(!r)return;const dialogue=String(cell(r,'نص المحادثة (Complete the following dialogue)','نص المحادثة','Dialogue')).trim();const context=String(cell(r,'الموقف التمهيدي (Context)','Context')).trim();const answers=String(cell(r,'الإجابة النموذجية (Model Answers)','الإجابة النموذجية')).trim();if(dialogue)q.question=dialogue;if(context)q.context=context;if(answers){q.gapAnswers=parseNumberedAnswers(answers);q.gapNums=[...new Set([...dialogue.matchAll(/\((\d+)\)\s*\.{2,}/g)].map(m=>Number(m[1])))].sort((a,b)=>a-b);}});
+ }
+ const ids=new Set(),dups=[];valid.forEach(q=>{if(ids.has(q.id))dups.push(q.id);ids.add(q.id)});
+ if(dups.length){notify('توجد معرفات أسئلة مكررة: '+dups.slice(0,4).join('، '));return}
+ if(!valid.length){notify('لم يتم استيراد أي سؤال صالح؛ لم يتم تغيير البنك الحالي.');return}
+ const typeCounts={};valid.forEach(q=>typeCounts[q.type]=(typeCounts[q.type]||0)+1);
+ pendingImport={valid,errors,sheet,fileName:'ملف Excel',typeCounts};
+ $('previewSummary').innerHTML=`تمت قراءة <b>${isMapSheet?0:rows.length}</b> صفًا: <b class="text-green-700">${valid.length}</b> سؤال صالح، و<b class="text-red-700">${errors.length}</b> صف غير صالح. توزيع الأنواع: ${Object.entries(typeCounts).map(([k,v])=>escapeHTML(typeName(k))+': '+v).join(' • ')}. سيتم استبدال البنك بالصفوف الصالحة فقط بعد تأكيدك.${mapSheetName?` ورقة «${escapeHTML(mapSheetName)}»: ${mapImported} سؤال خريطة/صورة مستورد${mapSkipped?` — وتم تجاهل ${mapSkipped} صفًا لعدم وجود رابط صورة عام يعمل (العمود يحتاج رابط https)`:''}.`:''}`;
+ $('previewErrors').innerHTML=errors.length?`<div class="bg-red-50 text-red-700 rounded-xl p-3 max-h-32 overflow-auto"><b>الصفوف التي تحتاج مراجعة:</b><br>${errors.slice(0,15).map(e=>`الصف ${e.row}: ${escapeHTML(e.error)}`).join('<br>')}${errors.length>15?`<br>... و${errors.length-15} أخطاء أخرى`:''}</div>`:'<div class="bg-green-50 text-green-700 rounded-xl p-3">لم يتم اكتشاف أخطاء في الصفوف.</div>';
+ $('previewRows').innerHTML=valid.slice(0,12).map((q,i)=>`<tr class="border-b"><td class="p-2">${i+1}</td><td class="p-2">${escapeHTML(unitName(q.unit))}</td><td class="p-2">${escapeHTML(typeName(q.type))}</td><td class="p-2">${escapeHTML(q.question.slice(0,90))}</td><td class="p-2">${escapeHTML(q.type==='mcq'?q.options[q.answerIndex]:q.type==='tf'?(q.answer?'صح':'خطأ'):q.type==='matching'?'توصيل محفوظ':q.type==='ordering'?'ترتيب محفوظ':q.type==='image'?((q.marks||[]).length+' عناصر • '+answerDisplay(q)):q.answerText)}</td></tr>`).join('');
+ $('confirmImport').disabled=!valid.length;$('previewModal').classList.remove('hide');
+}
+function closePreview(){$('previewModal').classList.add('hide');pendingImport=null}
+function confirmImport(){
+ if(!pendingImport||!pendingImport.valid.length)return;
+ if(!confirm(`سيتم استبدال بنك الأسئلة الحالي (${bank.length} سؤال) بـ ${pendingImport.valid.length} سؤال. هل تريد المتابعة؟`))return;
+ bank=pendingImport.valid;save(KEYS.bank,bank);save(KEYS.import,{date:new Date().toLocaleString('ar-EG'),count:bank.length,sheet:pendingImport.sheet});
+ closePreview();notify(`تم تحديث بنك الأسئلة بنجاح: ${bank.length} سؤال.`);renderDashboard();
+}
+function clearBank(){if(!bank.length){notify('لا يوجد بنك لحذفه.');return}if(confirm('هل أنت متأكد من حذف بنك الأسئلة المحفوظ؟ لن يتم حذف سجل المحاولات.')){bank=[];save(KEYS.bank,bank);renderDashboard();notify('تم حذف بنك الأسئلة.')}}
+function downloadTemplate(){
+ if(!window.XLSX){notify('يلزم الاتصال بالإنترنت لتنزيل قالب Excel.');return}
+ const data=[
+ {'الرمز':'S001','م':'1','المهارة':'جغرافيا','صفحة الكتاب':'12','الوحدة':'الوحدة الأولى','مستوى الصعوبة':'سهل','نوع السؤال':'اختيار من متعدد','نص السؤال':'البحر الذي يقع على الحدود بين قارتي آسيا وأوروبا هو:','(A)':'بحر قزوين','(B)':'البحر الأسود','(C)':'البحر الأحمر','(D)':'بحر العرب','الإجابة (حرف)':'A','التفسير':'يفصل بين القارتين جبال الأورال ونهر الأورال وبحر قزوين.'},
+ {'الرمز':'S002','م':'2','المهارة':'تاريخ','صفحة الكتاب':'36','الوحدة':'الوحدة الثانية','مستوى الصعوبة':'متوسط','نوع السؤال':'صح وخطأ','نص السؤال':'قام اقتصاد بلاد اليمن القديم على التجارة والزراعة.','الإجابة':'صح','التفسير':'اشتهرت بلاد اليمن القديم بالتجارة والزراعة وبناء السدود.'},
+ {'الرمز':'S003','م':'3','المهارة':'جغرافيا','صفحة الكتاب':'11','الوحدة':'الوحدة الأولى','مستوى الصعوبة':'متوسط','نوع السؤال':'إجابة قصيرة','نص السؤال':'اكتب اسم أعلى قمة جبلية في العالم.','الإجابة النموذجية':'قمة إفرست','إجابات مقبولة':'إفرست|إيفرست|Everest','التفسير':'قمة إفرست في سلسلة الهيمالايا هي أعلى قمة في العالم.'},
+ {'الرمز':'S004','م':'4','المهارة':'فهم واستنتاج','صفحة الكتاب':'58','الوحدة':'الوحدة الثالثة','مستوى الصعوبة':'صعب','نوع السؤال':'إكمال بكلمات الصندوق','نص السؤال':'أكمل الفقرة بكلمات الصندوق: تنتشر (1) ____ في شمال آسيا، وتكثر (2) ____ في جنوبها الشرقي.','الكلمات في الصندوق':'التندرا|الغابات الاستوائية|الصحاري','نص الإجابة':'(1) التندرا (2) الغابات الاستوائية','التفسير':'المناخ البارد في الشمال يفرض التندرا، والمناخ الحار الرطب في الجنوب الشرقي يفرض الغابات الاستوائية.'},
+ {'الرمز':'S005','م':'5','المهارة':'تاريخ','صفحة الكتاب':'72','الوحدة':'الوحدة الرابعة','مستوى الصعوبة':'سهل','نوع السؤال':'توصيل','نص السؤال':'صل بين الحضارة وأشهر أثر معماري لها.','الأزواج':'الإغريق = معبد البارثينون\nالرومان = الكولوسيوم','التفسير':'البارثينون في أثينا إغريقي، والكولوسيوم في روما روماني.'},
+ {'الرمز':'S006','م':'6','المهارة':'خرائط ورسوم','صفحة الكتاب':'8 – 23','الوحدة':'الوحدة الأولى','مستوى الصعوبة':'متوسط','نوع السؤال':'خريطة','نص السؤال':'اكتب اسم كل عنصر مرقّم على خريطة قارتي آسيا وأوروبا.','صورة السؤال':'images/map-asia-europe.png','العناصر المرقّمة على الصورة':'1) جبال تفصل بين القارتين\n2) بحر يقع على الحدود بينهما\n3) أعلى هضبة في العالم\n4) أعلى قمة جبلية في العالم\n5) أطول أنهار أوروبا','إجابات العناصر':'(1) جبال الأورال | الأورال (2) بحر قزوين | قزوين (3) هضبة التبت | التبت (4) إفرست | إيفرست (5) الفولجا | نهر الفولجا','التفسير':'العناصر المرقّمة على الخريطة من كتاب الطالب: الأورال، قزوين، التبت، إفرست، الفولجا.'}
+ ];
+ XLSX.utils.json_to_sheet(data);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'بنك الأسئلة');XLSX.writeFile(wb,'قالب_بنك_أسئلة_الدراسات_الاجتماعية.xlsx');
+}
+function exportBackup(){const payload={app:'SS',version:1,exportedAt:new Date().toISOString(),bank,history,qStats};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});downloadBlob(blob,'SS_backup_'+new Date().toISOString().slice(0,10)+'.json')}
+function downloadBlob(blob,name){const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function clearHistory(){if(confirm('مسح سجل المحاولات والإحصاءات؟')){history=[];qStats={};save(KEYS.history,history);save(KEYS.stats,qStats);renderDashboard();notify('تم مسح السجل والإحصاءات.')}}
+function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function openSetup(m){showView('setup');$('modeFilter').value=m}
+function setUnitChecks(v){document.querySelectorAll('#unitChecks input').forEach(x=>x.checked=v)}
+function applyUnitRange(){const u=unitList(),a=Math.min($('unitFrom').selectedIndex,$('unitTo').selectedIndex),b=Math.max($('unitFrom').selectedIndex,$('unitTo').selectedIndex);document.querySelectorAll('#unitChecks input').forEach((x,i)=>x.checked=i>=a&&i<=b)}
+function startConfigured(){const sel=[...document.querySelectorAll('#unitChecks input:checked')].map(x=>x.value);startQuiz({mode:$('modeFilter').value,unit:sel.length&&sel.length<unitList().length?sel:'all',type:$('typeFilter').value,diff:$('diffFilter').value,skill:$('skillFilter').value,count:$('countFilter').value})}
+function balancedPick(list,count){
+ const groups={};list.forEach(q=>{const k=SKILLS.includes(q.skill)?q.skill:'فهم واستنتاج';(groups[k]=groups[k]||[]).push(q)});
+ const keys=SKILLS.filter(k=>groups[k]&&groups[k].length);
+ if(!keys.length)return shuffle(list).slice(0,count);
+ const wsum=keys.reduce((a,k)=>a+(SKILL_WEIGHTS[k]||0),0)||keys.length;
+ const picks=[];keys.forEach(k=>{const n=Math.round(count*(SKILL_WEIGHTS[k]||0)/wsum);picks.push(...shuffle(groups[k]).slice(0,n))});
+ let out=shuffle(picks);
+ if(out.length<count){const used=new Set(out.map(q=>q.id));out=out.concat(shuffle(list.filter(q=>!used.has(q.id))).slice(0,count-out.length))}
+ return out.slice(0,count)}
+function startQuiz(opts={}){
+ if(!bank.length){noBankMsg();return}
+ let list=[...bank];
+ if(opts.mode==='mistakes'){const s=new Set(lastMistakes);list=list.filter(q=>s.has(q.id));if(!list.length){notify('لا توجد أخطاء من آخر اختبار.');return}}
+ else{
+  if(Array.isArray(opts.unit))list=list.filter(q=>opts.unit.includes(q.unit));else if(opts.unit&&opts.unit!=='all')list=list.filter(q=>q.unit===opts.unit);
+  if(opts.type&&opts.type!=='all')list=list.filter(q=>q.type===opts.type);
+  if(opts.diff&&opts.diff!=='all')list=list.filter(q=>q.diff===opts.diff);
+  if(opts.skill&&opts.skill!=='all')list=list.filter(q=>q.skill===opts.skill);
+  if(!(opts.withText??withText()))list=list.filter(q=>!q.needsText||!!q.passage||/Passage|Question:/i.test(q.originalQuestion||q.question));
+  if(opts.mode==='weak')list=list.filter(q=>{const s=qStats[q.id];return s&&s.seen>0&&(s.last===0||s.correct/s.seen<0.7)});
+ }
+ if(!list.length){notify(opts.mode==='weak'?'لا توجد أسئلة ضعيفة مسجلة بعد.':'لا توجد أسئلة تطابق الفلاتر المختارة (جرّب تضمين الأسئلة المبنية على نص).');return}
+ list=shuffle(list);
+ const acc=x=>x?.seen?x.correct/x.seen:null;
+ if(opts.mode==='weak')list.sort((a,b)=>(acc(qStats[a.id])??1)-(acc(qStats[b.id])??1));
+ else if(opts.mode==='adaptive'){
+  const ss=skillStats(),sk=q=>{const x=ss[q.skill];return x&&x.seen>=3?1-x.correct/x.seen:0.35};
+  const score=q=>{const s=qStats[q.id];return (s?.seen?(1-s.correct/s.seen)+(s.last===0?0.2:0):0.65)+0.4*sk(q)};
+  list.sort((a,b)=>score(b)-score(a));
+ }
+ const count=opts.count==='all'?list.length:(Number(opts.count)||10);
+ if(opts.mode==='balanced')list=balancedPick(list,count);else list=list.slice(0,count);
+ quiz={questions:list,index:0,answers:[],locked:false,pending:false,mode:opts.mode||'custom',started:Date.now()};
+ showView('quiz');renderQuestion();
+}
+function renderQuestion(){
+ const q=quiz.questions[quiz.index];quiz.locked=false;quiz.pending=false;
+ $('quizUnit').textContent=unitName(q.unit);$('qNum').textContent=quiz.index+1;$('qTotal').textContent=quiz.questions.length;
+ $('quizProgress').style.width=(quiz.index/quiz.questions.length*100)+'%';$('qType').textContent=typeName(q.type);$('qDiff').textContent=diffName(q.diff);$('qSkill').textContent=q.skill;
+ const pg=$('qPage');if(q.page){pg.textContent='📖 صفحة '+q.page+' بالكتاب';pg.classList.remove('hide')}else pg.classList.add('hide');
+ const pb=$('passageBox');
+ if(q.passage||q.context){pb.innerHTML=(q.context?'<b>الموقف:</b><div dir="auto" class="mt-1 text-base leading-7">'+escapeHTML(q.context)+'</div>':'')+(q.passage?'<b>النص المرتبط بالسؤال:</b><div dir="auto" class="mt-1 text-base leading-8 whitespace-pre-wrap">'+escapeHTML(q.passage)+'</div>':'');pb.classList.remove('hide')}
+ else if(q.needsText){pb.innerHTML='📖 هذا السؤال مبني على نص من الكتاب'+(q.page?` — افتح صفحة <b>${escapeHTML(q.page)}</b> واقرأ النص قبل الإجابة.`:'.');pb.classList.remove('hide')}
+ else pb.classList.add('hide');
+ $('questionText').textContent=q.type==='cloze'?'أكمل الفقرة باختيار الكلمة المناسبة لكل فراغ:':q.question;
+ $('feedback').className='hide rounded-2xl p-4 leading-8';$('checkBtn').classList.remove('hide');$('nextBtn').classList.add('hide');
+ const area=$('answerArea');
+ if(q.type==='mcq'||q.type==='tf'){
+  const opts=q.type==='mcq'?q.options.map((v,i)=>({v,idx:i})).filter(x=>x.v):[{v:'صح (True)',idx:true},{v:'خطأ (False)',idx:false}];
+  area.innerHTML=opts.map((o,i)=>`<button type="button" data-value="${String(o.idx)}" class="choice w-full text-right rounded-xl p-4 flex gap-3 items-center"><span class="w-8 h-8 shrink-0 rounded-lg bg-teal-bg text-teal-dark font-bold flex items-center justify-center">${q.type==='mcq'?'ABCD'[o.idx]:i+1}</span><span dir="auto">${escapeHTML(o.v)}</span></button>`).join('');
+  area.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if(quiz.locked)return;area.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');quiz.currentAnswer=q.type==='mcq'?Number(b.dataset.value):b.dataset.value==='true'}));
+ }else if(q.type==='short'||q.type==='correction'||q.type==='reading'||q.type==='story'){
+  area.innerHTML=`<label class="block font-bold text-sm mb-2">${q.type==='correction'?'اكتب الكلمة أو الصيغة الصحيحة':q.type==='reading'?'أجب اعتمادًا على النص':q.type==='story'?'أجب عن سؤال القصة':'اكتب إجابتك'}</label><textarea id="shortAnswer" dir="auto" rows="${q.type==='reading'||q.type==='story'?3:1}" class="w-full border border-slate-300 rounded-xl p-4 text-lg" placeholder="اكتب الإجابة هنا..."></textarea>`;
+ }else if(q.type==='dialogue'){
+  const filled=q.question.split(/(\(\d+\)\s*\.{2,})/g).map(part=>{const m=part.match(/^\((\d+)\)\s*\.{2,}$/);return m?`<span class="inline-flex items-center gap-1 mx-1"><b>(${m[1]})</b><input data-dialogue="${m[1]}" dir="ltr" class="border border-teal-300 rounded-lg p-2 w-full min-w-40" placeholder="Answer ${m[1]}"></span>`:escapeHTML(part)}).join('');
+  area.innerHTML=`<div dir="auto" class="leading-10 whitespace-pre-wrap text-base">${filled}</div><p class="text-xs muted">أجب عن كل فجوة على حدة. تُقبل البدائل المسجلة لكل فجوة.</p>`;
+ }else if(q.type==='writing'){
+  area.innerHTML=`<label class="block font-bold text-sm mb-2">اكتب موضوعك</label><textarea id="shortAnswer" dir="auto" rows="7" class="w-full border border-slate-300 rounded-xl p-4 text-lg" placeholder="Write your paragraph here..."></textarea><div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-sm leading-7"><b>معايير التقييم (100 درجة)</b><p>المحتوى وتحقيق المطلوب 40 • التنظيم والترابط 20 • القواعد 25 • المفردات 15</p><p class="text-xs mt-1">بعد كتابة الإجابة ستراجعها وفق كل معيار وتمنح نفسك درجة من الوزن المحدد. التطبيق لا يدّعي تصحيح المقال آليًا.</p></div><div class="grid sm:grid-cols-2 gap-3">${q.rubric.map(r=>`<label class="text-sm font-bold">${r.label} (${r.weight})<input type="number" min="0" max="${r.weight}" step="1" data-rubric="${r.key}" class="block w-full border rounded-lg p-2 mt-1" placeholder="0 إلى ${r.weight}"></label>`).join('')}</div>`;
+ }else if(q.type==='rewrite'){
+  area.innerHTML=`<label class="block font-bold text-sm mb-2">اكتب إجابتك (الجملة كاملة)</label><textarea id="shortAnswer" dir="ltr" rows="2" class="w-full border border-slate-300 rounded-xl p-4 text-lg" placeholder="Type your answer here..."></textarea><p class="text-xs muted">التصحيح يتجاهل علامات الترقيم والحروف الكبيرة والاختصارات (isn't = is not). لو اختلفت صياغتك ستقارنها بالنموذج وتقيّم نفسك.</p>`;
+ }else if(q.type==='cloze'){
+  const html=escapeHTML(q.question).replace(/\((\d+)\)\s*_+/g,(m,n)=>`<b class="text-teal-primary">(${n})</b> <select data-blank="${n}" class="border border-slate-300 rounded-lg px-2 py-1 bg-white mx-1"><option value="">— اختر —</option>${q.words.map(w=>`<option>${escapeHTML(w)}</option>`).join('')}</select>`);
+  area.innerHTML=`<div class="bg-amber-50 border border-amber-200 rounded-xl p-3"><b class="text-sm">📦 كلمات الصندوق:</b><div class="flex flex-wrap gap-2 mt-2 ltr">${q.words.map(w=>`<span class="tag" style="background:#FEF3C7;color:#92400E">${escapeHTML(w)}</span>`).join('')}</div></div><div dir="auto" class="text-lg leading-[2.8rem] mt-3">${html}</div>`;
+ }else if(q.type==='image'){
+  const rows=(q.marks||[]).map(m=>`<div class="grid grid-cols-[46px_1fr] gap-3 items-start"><span class="w-11 h-11 shrink-0 rounded-xl bg-teal-dark text-white font-black flex items-center justify-center">${m.n}</span><div><div class="font-bold text-sm leading-6">${escapeHTML(m.prompt||('العنصر رقم '+m.n))}</div><input data-mark="${m.n}" dir="auto" class="mt-1 w-full border border-slate-300 rounded-xl p-3 text-lg" placeholder="${m.prompt?'اكتب الإجابة':'اكتب اسم العنصر '+m.n}"></div></div>`).join('');
+  area.innerHTML=`<figure class="bg-slate-50 border border-slate-200 rounded-2xl p-2"><img src="${escapeHTML(q.image)}" alt="صورة السؤال" class="w-full max-h-[620px] object-contain rounded-xl bg-white"><figcaption class="text-xs muted p-2 text-center">صورة السؤال • ${q.marks.length} عناصر مرقّمة • لو لم تظهر الصورة تحقق من أن الرابط عام ويعمل</figcaption></figure><p class="text-xs muted">أجب عن كل رقم على حدة. لكل عنصر درجته وتُقبل بدائله المسجلة.</p><div class="space-y-3">${rows}</div>`;
+ }else if(q.type==='matching'){
+  area.innerHTML=shuffle(q.pairs).map((p,i)=>`<div class="grid grid-cols-2 gap-3 items-center"><div class="bg-teal-bg rounded-xl p-3 font-bold">${escapeHTML(p.left)}</div><select data-match="${i}" data-left="${escapeHTML(p.left)}" class="border border-slate-300 rounded-xl p-3 bg-white"><option value="">اختر المطابقة</option>${shuffle(q.pairs.map(x=>x.right)).map(v=>`<option value="${escapeHTML(v)}">${escapeHTML(v)}</option>`).join('')}</select></div>`).join('');
+ }else if(q.type==='ordering'){
+  area.innerHTML=`<p class="text-sm muted">رتّب العناصر باستخدام الأرقام من 1 إلى ${q.items.length}.</p>`+shuffle(q.items.map((v,i)=>({v,original:i}))).map(x=>`<div class="grid grid-cols-[1fr_90px] gap-3 items-center"><div class="border rounded-xl p-3">${escapeHTML(x.v)}</div><input type="number" min="1" max="${q.items.length}" data-order="${x.original}" class="border rounded-xl p-3" placeholder="الترتيب"></div>`).join('');
+ }
+ delete quiz.currentAnswer;
+}
+function getCurrentAnswer(q){
+ if(q.type==='mcq'||q.type==='tf')return quiz.currentAnswer;
+ if(['short','rewrite','correction','reading','story','writing'].includes(q.type))return $('shortAnswer')?.value.trim()||'';
+ if(q.type==='dialogue')return [...$('answerArea').querySelectorAll('[data-dialogue]')].map(x=>({n:Number(x.dataset.dialogue),v:x.value.trim()}));
+ if(q.type==='cloze')return [...$('answerArea').querySelectorAll('[data-blank]')].sort((a,b)=>a.dataset.blank-b.dataset.blank).map(x=>x.value);
+ if(q.type==='image')return [...$('answerArea').querySelectorAll('[data-mark]')].map(x=>({n:Number(x.dataset.mark),v:x.value.trim()}));
+ if(q.type==='matching')return [...$('answerArea').querySelectorAll('[data-match]')].map(x=>({left:x.dataset.left,right:x.value}));
+ if(q.type==='ordering'){const inputs=[...$('answerArea').querySelectorAll('[data-order]')];const arr=[];inputs.forEach(x=>arr[Number(x.dataset.order)]=Number(x.value));return arr}
+}
+function flexibleTextMatch(answer,accepted,user){const n=x=>normEn(x).replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();const u=n(user);const choices=[answer,...(accepted||[])].flatMap(x=>splitAlternatives(x)).map(n).filter(Boolean);if(choices.some(x=>x===u))return true;const target=n(answer);const stop=new Set(['the','and','for','with','that','this','from','they','them','their','there','what','when','where','which','who','how','why','are','was','were','is','am','be','been','being','have','has','had','does','did','do','can','could','should','would','will','to','of','in','on','at','by','as','it','its','a','an','or','but','if','because']);const words=[...new Set(target.split(' ').filter(w=>w.length>2&&!stop.has(w)))];if(words.length>=2){const hits=words.filter(w=>u.includes(w)).length;return hits/words.length>=0.65}return false}
+function normAr(v){return String(v??'')
+ .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+ .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+ .replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim().toLowerCase()}
+function markOk(given,accepted){const u=normAr(given);if(!u)return false;
+ const list=(accepted||[]).map(normAr).filter(Boolean);
+ if(list.some(x=>x===u))return true;
+ const ut=u.split(' ');
+ return list.some(x=>{const xt=x.split(' ');return xt.length>ut.length&&ut.length>=1&&xt.slice(xt.length-ut.length).join(' ')===u&&ut.some(w=>w.length>=4)})}
+function markGrade(q,a){const given=Array.isArray(a)?a:[];
+ const rows=(q.marks||[]).map(m=>{const g=String((given.find(x=>Number(x.n)===m.n)||{}).v||'').trim();
+  return {n:m.n,ok:markOk(g,q.itemAnswers[m.n]||[]),given:g,accepted:q.itemAnswers[m.n]||[]}});
+ return {rows,correct:rows.filter(r=>r.ok).length,total:rows.length}}
+function isCorrect(q,a){
+ if(q.type==='image'){const g=markGrade(q,a);return g.total>0&&g.correct===g.total}
+ if(q.type==='mcq')return a===q.answerIndex;if(q.type==='tf')return a===q.answer;
+ if(['short','rewrite','correction'].includes(q.type)){const f=x=>norm(normEn(x));return [q.answerText,...(q.accepted||[])].flatMap(x=>splitAlternatives(x)).map(f).filter(Boolean).includes(f(a))}
+ if(q.type==='reading'||q.type==='story')return flexibleTextMatch(q.answerText,q.accepted,a);
+ if(q.type==='cloze')return a.length===q.blanks.length&&a.every((v,i)=>normEn(v)===normEn(q.blanks[i]));
+ if(q.type==='dialogue')return Array.isArray(a)&&a.length===q.gapNums.length&&a.every(x=>(q.gapAnswers[x.n]||[]).some(v=>normEn(v)===normEn(x.v)));
+ if(q.type==='writing')return Number(a?.score)>=60;
+ if(q.type==='matching'){if(!Array.isArray(a)||a.length!==q.pairs.length)return false;const expected=new Map(q.pairs.map(p=>[norm(p.left),norm(p.right)]));const submitted=new Map(a.map(x=>[norm(x.left),norm(x.right)]));const direct=expected.size===submitted.size&&[...expected].every(([k,v])=>submitted.get(k)===v);if(direct)return true;const reversed=new Map(q.pairs.map(p=>[norm(p.right),norm(p.left)]));return reversed.size===submitted.size&&[...reversed].every(([k,v])=>submitted.get(k)===v)}
+ if(q.type==='ordering')return Array.isArray(a)&&a.length===q.items.length&&a.every((n,i)=>n===i+1);return false;
+}
+function answerDisplay(q){
+ if(q.type==='image')return (q.marks||[]).map(m=>`(${m.n}) ${(q.itemAnswers[m.n]||[]).join(' / ')}`).join('   ');if(q.type==='mcq')return q.options[q.answerIndex];if(q.type==='tf')return q.answer?'صح':'خطأ';if(q.type==='cloze')return q.blanks.map((b,i)=>`(${i+1}) ${b}`).join('   ');if(['short','rewrite','correction','reading','story','writing'].includes(q.type))return q.answerText||'راجع إجابتك وفق المعايير';if(q.type==='dialogue')return q.gapNums.map(n=>`(${n}) ${(q.gapAnswers[n]||[]).join(' / ')}`).join('   ');if(q.type==='matching')return q.pairs.map(p=>p.left+' ← '+p.right).join('، ');if(q.type==='ordering')return q.items.join(' → ');return ''}
+function checkAnswer(){
+ if(quiz.locked||quiz.pending)return;const q=quiz.questions[quiz.index],a=getCurrentAnswer(q);
+ if(a===undefined||a===''||(Array.isArray(a)&&a.some(x=>x===''||!x||Number.isNaN(x)||x.v===''))){notify('أجب عن السؤال أولًا.');return}
+ if(q.type==='writing'){const scores=[...$('answerArea').querySelectorAll('[data-rubric]')].map(x=>({key:x.dataset.rubric,value:Number(x.value),max:Number(x.max)}));if(scores.length!==4||scores.some(x=>x.value<0||x.value>x.max||!Number.isFinite(x.value))){notify('أدخل درجة صحيحة لكل معيار من صفر إلى الحد الأقصى.');return}a={text:a,score:scores.reduce((t,x)=>t+x.value,0),scores};}
+ const ok=isCorrect(q,a);
+ if(['rewrite','reading','story'].includes(q.type)&&!ok){
+  quiz.pending=true;quiz.pendingAns=a;$('checkBtn').classList.add('hide');
+  const fb=$('feedback');fb.className='rounded-2xl p-4 leading-8 bg-amber-50 text-amber-900';
+  fb.innerHTML=`<b>${q.type==='rewrite'?'قارن إعادة الصياغة بالنموذج:':'قد تكون إجابتك صحيحة بصياغة أخرى. قارنها بالنموذج:'}</b><div class="mt-1"><b>النموذج:</b> <span dir="auto">${escapeHTML(answerDisplay(q))}</span></div><div><b>إجابتك:</b> <span dir="auto">${escapeHTML(a)}</span></div><div class="text-sm mt-1">قد توجد أكثر من صياغة صحيحة. هل إجابتك صحيحة بنفس المعنى والقواعد؟</div><div class="flex gap-2 mt-2"><button onclick="selfGrade(true)" class="btn bg-green-600 text-white font-bold px-4 py-2 rounded-xl">إجابتي صحيحة ✓</button><button onclick="selfGrade(false)" class="btn bg-red-600 text-white font-bold px-4 py-2 rounded-xl">غير صحيحة ✕</button></div>`;
+  $('answerArea').querySelectorAll('textarea').forEach(x=>x.disabled=true);return;
+ }
+ let note='';
+ if(q.type==='cloze'){const n=a.filter((v,i)=>normEn(v)===normEn(q.blanks[i])).length;note=` — ${n} من ${q.blanks.length} فراغات صحيحة`;
+  $('answerArea').querySelectorAll('select').forEach(s=>{const i=Number(s.dataset.blank)-1;s.style.borderColor=normEn(s.value)===normEn(q.blanks[i])?'#16a34a':'#dc2626'})}
+ if(q.type==='image'){const g=markGrade(q,a);note=` — ${g.correct} من ${g.total} عناصر صحيحة`;
+  $('answerArea').querySelectorAll('[data-mark]').forEach(x=>{const r=g.rows.find(y=>y.n===Number(x.dataset.mark));x.style.borderColor=r&&r.ok?'#16a34a':'#dc2626'})}
+ finalize(q,ok,a,note);
+}
+function selfGrade(c){if(!quiz.pending||quiz.locked)return;finalize(quiz.questions[quiz.index],c,quiz.pendingAns,' (تقييم ذاتي)')}
+function finalize(q,correct,a,note){
+ quiz.locked=true;quiz.pending=false;quiz.answers.push({id:q.id,correct,answer:a,score:q.type==='writing'?Number(a.score):q.type==='image'?Math.round(markGrade(q,a).correct/Math.max(1,(q.marks||[]).length)*100):(correct?100:0)});
+ const st=qStats[q.id]||(qStats[q.id]={seen:0,correct:0});st.seen++;if(correct)st.correct++;st.last=correct?1:0;save(KEYS.stats,qStats);
+ const part=q.type==='image'?markGrade(q,a):null,partial=!!part&&part.correct>0&&part.correct<part.total;
+ const fb=$('feedback');fb.classList.remove('hide');fb.className='rounded-2xl p-4 leading-8 '+(partial?'bg-amber-50 text-amber-900':correct?'bg-green-50 text-green-800':'bg-red-50 text-red-800');
+ fb.innerHTML=`<b>${partial?'إجابة جزئية — راجع العناصر التي لم تُصبها':correct?'أحسنت! إجابة صحيحة ✓':'ليست الإجابة الصحيحة ✕'}</b>${escapeHTML(note||'')}<div class="mt-1"><b>الإجابة النموذجية:</b> <span dir="auto">${escapeHTML(answerDisplay(q))}</span></div>${q.type==='writing'?`<div class="mt-1"><b>درجة الـRubric:</b> ${a.score}/100 — المحتوى ${a.scores[0].value}/40، التنظيم ${a.scores[1].value}/20، القواعد ${a.scores[2].value}/25، المفردات ${a.scores[3].value}/15</div><div class="mt-1 text-sm">النموذج المرجعي: ${escapeHTML(q.answerText)}</div>`:''}${q.type==='dialogue'?`<div class="mt-1"><b>إجابات الفجوات:</b> ${escapeHTML(answerDisplay(q))}</div>`:''}${q.type==='image'?(()=>{const g=markGrade(q,a);return `<div class="mt-2 space-y-1">${g.rows.map(r=>`<div class="text-sm ${r.ok?'text-green-800':'text-red-700'}"><b>(${r.n})</b> ${r.ok?'✓':'✕'} إجابتك: ${escapeHTML(r.given||'—')} • الصحيح: ${escapeHTML(r.accepted.join(' / '))}</div>`).join('')}</div>`})():''}${q.explanation?`<div class="mt-1"><b>توضيح:</b> ${escapeHTML(q.explanation)}</div>`:''}${q.review?'<div class="mt-1 text-xs">⚠ هذه الإجابة/الصياغة قيد المراجعة من المعلم.</div>':''}`;
+ $('answerArea').querySelectorAll('button,select,input,textarea').forEach(x=>x.disabled=true);
+ if(q.type==='mcq')$('answerArea').querySelectorAll('button').forEach(b=>{if(Number(b.dataset.value)===q.answerIndex)b.classList.add('correct');else if(b.classList.contains('selected')&&!correct)b.classList.add('wrong')});
+ $('checkBtn').classList.add('hide');$('nextBtn').classList.remove('hide');$('nextBtn').textContent=quiz.index===quiz.questions.length-1?'عرض النتيجة':'السؤال التالي ←';
+}
+function nextQuestion(){if(!quiz.locked)return;if(quiz.index<quiz.questions.length-1){quiz.index++;renderQuestion()}else finishQuiz()}
+function finishQuiz(){
+ const correct=quiz.answers.filter(x=>x.correct).length,total=quiz.questions.length,percent=Math.round(quiz.answers.reduce((sum,x)=>sum+(Number.isFinite(x.score)?x.score:(x.correct?100:0)),0)/total);
+ $('resultPercent').textContent=percent;$('resultCorrect').textContent=correct;$('resultWrong').textContent=total-correct;$('resultTotal').textContent=total;
+ $('resultSummary').textContent=percent>=90?'ممتاز! أداء رائع، واصل التقدم.':percent>=75?'أداء جيد جدًا. راجع الأخطاء لتثبيت المهارات.':percent>=50?'بداية جيدة، تحتاج إلى مزيد من التدريب.':'لا تقلق، استخدم مراجعة الأخطاء وأعد التدريب.';
+ const mistakes=quiz.questions.map((q,i)=>({q,a:quiz.answers[i]})).filter(x=>!x.a?.correct);lastMistakes=mistakes.map(x=>x.q.id);
+ const by={};quiz.questions.forEach((q,i)=>{const o=by[q.skill]||(by[q.skill]={c:0,t:0});o.t++;if(quiz.answers[i]?.correct)o.c++});
+ const skills=`<h3 class="font-black text-lg text-teal-dark mt-4">أداؤك حسب المهارة</h3><div class="flex flex-wrap gap-2">${Object.entries(by).map(([k,o])=>`<span class="tag">${escapeHTML(k)}: ${o.c}/${o.t}</span>`).join('')}</div>`;
+ $('resultReview').innerHTML=skills+(mistakes.length?`<h3 class="font-black text-lg text-teal-dark mt-4">الأسئلة التي تحتاج إلى مراجعة</h3>`+mistakes.map(x=>`<div class="border border-red-100 bg-red-50 rounded-xl p-3"><b dir="auto">${escapeHTML(x.q.type==='cloze'?'(إكمال) '+x.q.question.slice(0,80)+'…':x.q.question)}</b><div class="text-sm mt-1" dir="auto">الصحيح: ${escapeHTML(answerDisplay(x.q))}</div></div>`).join(''):'<p class="text-green-700 font-bold mt-4">لم تخطئ في أي سؤال. رائع!</p>');
+ history.unshift({date:new Date().toLocaleString('ar-EG'),ts:Date.now(),total,correct,percent,mode:quiz.mode});history=history.slice(0,100);save(KEYS.history,history);showView('result');
+}
+function quitQuiz(){if(confirm('هل تريد إنهاء الاختبار دون حفظ نتيجة؟')){quiz=null;showView('dashboard')}}
+function loadBankOnStartup(){loadData();bank.forEach(q=>{q.skill=q.skill||'عام'});renderDashboard()}
+$('excelFile').addEventListener('change',importExcel);
+$('questionText').setAttribute('dir','auto');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-skill]');if(b)startQuiz({mode:'adaptive',skill:b.dataset.skill})});
+</script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,createUserWithEmailAndPassword,updatePassword}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,getDoc,setDoc,updateDoc,collection,query,where,getDocs,writeBatch}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+// ——— إعداد Firebase (اختياري) ———
+// المنصة تعمل الآن محليًا بالكامل على هذا المتصفح. لو أردت حسابات معلم/طلاب على السحابة،
+// أنشئ مشروع Firebase جديدًا خاصًا بالدراسات الاجتماعية وضع قيمه الخمسة هنا.
+// لا تضع إعدادات مشروع منصة اللغة الإنجليزية: بنك أسئلة جديد ومشروع جديد يعني بيانات منفصلة تمامًا.
+const FB_CFG=null;
+const ADMIN="";
+const g=id=>document.getElementById(id),em=u=>u+"@ss.app";
+let app,auth,db,me=null,rel={},tm=null;
+window.__ready=1;
+const arErr=e=>({"auth/invalid-credential":"اسم المستخدم أو كلمة السر غير صحيحة","auth/invalid-email":"اسم المستخدم غير صالح","auth/email-already-in-use":"اسم المستخدم مستخدم بالفعل","auth/weak-password":"كلمة السر ضعيفة","auth/too-many-requests":"محاولات كثيرة، حاول لاحقًا","auth/network-request-failed":"تحقق من الاتصال بالإنترنت","auth/invalid-api-key":"مفتاح Firebase غير صحيح","permission-denied":"ليست لديك صلاحية لهذه العملية"})[e.code]||("خطأ: "+(e.code||e.message));
+window.doLogin=async()=>{const u=g("lu").value.trim().toLowerCase(),p=g("lp").value,r=g("lerr");r.textContent="";if(!u||!p){r.textContent="اكتب اسم المستخدم وكلمة السر";return}try{await signInWithEmailAndPassword(auth,em(u),p)}catch(e){r.textContent=arErr(e)}};
+window.doLogout=()=>signOut(auth);
+window.changePw=async()=>{const p=prompt("اكتب كلمة السر الجديدة (6 أحرف أو أكثر)");if(!p)return;try{await updatePassword(auth.currentUser,p);notify("تم تغيير كلمة السر")}catch(e){notify(e.code==="auth/requires-recent-login"?"سجّل الخروج ثم ادخل من جديد وحاول مرة أخرى":arErr(e))}};
+const showLogin=()=>{g("login").classList.remove("hide");g("lstatus").classList.add("hide");g("lform").classList.remove("hide")};
+function authReady(){onAuthStateChanged(auth,async u=>{
+ if(!u){me=null;window.ROLE=null;showLogin();return}
+ try{
+  let s=await getDoc(doc(db,"users",u.uid));
+  if(!s.exists()&&u.uid===ADMIN){await setDoc(doc(db,"users",u.uid),{name:"المدير",username:u.email.split("@")[0],role:"admin",active:true,createdAt:Date.now()});s=await getDoc(doc(db,"users",u.uid))}
+  if(!s.exists()||s.data().active===false){await signOut(auth);showLogin();g("lerr").textContent="هذا الحساب غير مفعّل أو غير مسجّل.";return}
+  me={uid:u.uid,...s.data()};await boot()
+ }catch(e){await signOut(auth);showLogin();g("lerr").textContent=arErr(e)}
+});}
+async function boot(){
+ const r=me.role;window.ROLE=r;document.body.classList.remove("role-admin","role-teacher","role-student");document.body.classList.add("role-"+r);
+ g("who").textContent=me.name+" • "+({admin:"مدير",teacher:"معلم",student:"طالب"})[r];g("pplLbl").textContent=r==="admin"?"المعلمون":"الطلاب";g("lp").value="";
+ document.querySelectorAll('[onclick*="excelFile"],[onclick*="downloadTemplate"],[onclick*="clearBank"]').forEach(x=>x.classList.add("teacher-only"));
+ if(r==="admin"){window.CS={};g("login").classList.add("hide");showView("people");return}
+ const p=await getDoc(doc(db,"progress",me.uid)),pd=p.exists()?p.data():{},tid=r==="teacher"?me.uid:me.teacherId;
+ const qs=await getDocs(r==="teacher"?query(collection(db,"banks"),where("teacherId","==",tid)):query(collection(db,"banks"),where("teacherId","==",tid),where("released","==",true)));
+ rel={};const b=[];qs.docs.map(d=>d.data()).sort((x,y)=>x.ord-y.ord||x.part-y.part).forEach(x=>{rel[x.unit]=!!x.released;b.push(...JSON.parse(x.data))});
+ window.CS={bank:b,history:JSON.parse(pd.history||"[]"),stats:JSON.parse(pd.stats||"{}")};
+ loadBankOnStartup();g("login").classList.add("hide");showView("dashboard")
+}
+window.cloudSave=(k,v)=>{
+ if(!me||me.role==="admin")return false;
+ if(k===KEYS.bank){saveBank(v);return true}
+ if(k===KEYS.history||k===KEYS.stats){clearTimeout(tm);tm=setTimeout(()=>setDoc(doc(db,"progress",me.uid),{name:me.name,history:JSON.stringify(history),stats:JSON.stringify(qStats),updated:Date.now()}).catch(e=>notify(arErr(e))),800);return true}
+ return false};
+async function saveBank(b){try{
+ const old=await getDocs(query(collection(db,"banks"),where("teacherId","==",me.uid))),by={},nu=new Map(),nr={};
+ b.forEach(q=>(by[q.unit]=by[q.unit]||[]).push(q));let ord=0;
+ for(const u of Object.keys(by)){for(let p=0;p*150<by[u].length;p++)nu.set(`${me.uid}_${ord}_${p}`,{teacherId:me.uid,unit:u,ord,part:p,released:!!rel[u],data:JSON.stringify(by[u].slice(p*150,p*150+150))});nr[u]=!!rel[u];ord++}
+ const bt=writeBatch(db);old.docs.forEach(d=>{if(!nu.has(d.id))bt.delete(d.ref)});nu.forEach((v,id)=>bt.set(doc(db,"banks",id),v));await bt.commit();rel=nr;
+}catch(e){notify("تعذر حفظ البنك: "+arErr(e))}}
+window.renderRelease=()=>{const c={};bank.forEach(q=>c[q.unit]=(c[q.unit]||0)+1);
+ g("relList").innerHTML=Object.keys(c).map(u=>`<label class="flex items-center justify-between bg-white rounded-xl p-3 border"><span><b>${escapeHTML(unitLong(u))}</b> <span class="tag">${c[u]} سؤال</span></span><input type="checkbox" class="w-5 h-5" ${rel[u]?"checked":""} data-u="${encodeURIComponent(u)}" onchange="setRel(this)"></label>`).join("")||'<div class="muted">ارفع بنك الأسئلة أولًا من زر «تحديث بنك Excel».</div>'};
+window.setRel=async el=>{const u=decodeURIComponent(el.dataset.u),v=el.checked;try{const qs=await getDocs(query(collection(db,"banks"),where("teacherId","==",me.uid),where("unit","==",u))),bt=writeBatch(db);qs.docs.forEach(d=>bt.update(d.ref,{released:v}));await bt.commit();rel[u]=v;notify(v?"تمت إتاحة الوحدة للطلاب":"تم إخفاء الوحدة عن الطلاب")}catch(e){el.checked=!v;notify(arErr(e))}};
+window.renderPeople=async()=>{
+ const t=me.role==="admin";g("pTitle").textContent=t?"المعلمون":"الطلاب";
+ const us=(await getDocs(t?query(collection(db,"users"),where("role","==","teacher")):query(collection(db,"users"),where("teacherId","==",me.uid)))).docs.map(d=>({id:d.id,...d.data()}));
+ const ps=await Promise.all(us.map(u=>t?null:getDoc(doc(db,"progress",u.id)).catch(()=>null)));
+ const rows=us.map((u,i)=>{let n="—",a="—";const p=ps[i];if(p&&p.exists()){const h=JSON.parse(p.data().history||"[]");n=h.length;if(n)a=Math.round(h.reduce((x,y)=>x+y.percent,0)/n)+"%"}
+  return`<tr class="border-t"><td class="py-2">${escapeHTML(u.name)}</td><td dir="ltr">${escapeHTML(u.username)}</td>${t?"":`<td>${n}</td><td>${a}</td>`}<td><button class="btn tag" onclick="toggleU('${u.id}',${u.active!==false})">${u.active!==false?"مفعّل ✓ (إيقاف)":"موقوف (تفعيل)"}</button></td></tr>`}).join("");
+ g("pTbl").innerHTML=`<tr class="muted"><th>الاسم</th><th>المستخدم</th>${t?"":"<th>الاختبارات</th><th>المتوسط</th>"}<th>الحالة</th></tr>`+(rows||'<tr><td class="py-3 muted" colspan="5">لا توجد حسابات بعد</td></tr>')};
+window.toggleU=async(id,a)=>{try{await updateDoc(doc(db,"users",id),{active:!a});renderPeople()}catch(e){notify(arErr(e))}};
+window.addPeople=async()=>{
+ const m=g("pMsg"),ls=g("pBulk").value.split("\n").map(x=>x.trim()).filter(Boolean),left=[],bad=[];let ok=0;if(!ls.length)return;m.textContent="جارٍ الإنشاء…";
+ const sa=getAuth(initializeApp(FB_CFG,"sec"+Date.now()));
+ for(const l of ls){const[name,un,pw]=l.split(/\s*[,،\t]\s*/),u=(un||"").toLowerCase();
+  if(!name||!/^[a-z0-9._-]{3,20}$/.test(u)||!pw||pw.length<6){left.push(l);bad.push(l+" ← بيانات غير صالحة");continue}
+  try{const c=await createUserWithEmailAndPassword(sa,em(u),pw);await signOut(sa);
+   const d={name,username:u,role:me.role==="admin"?"teacher":"student",active:true,createdAt:Date.now()};if(me.role==="teacher")d.teacherId=me.uid;
+   await setDoc(doc(db,"users",c.user.uid),d);ok++}catch(e){left.push(l);bad.push(u+" ← "+arErr(e))}}
+ m.innerHTML=`تم إنشاء ${ok} حساب.`+(bad.length?"<br>تعذر: "+bad.map(escapeHTML).join("<br>"):"");g("pBulk").value=left.join("\n");renderPeople()}; 
+function localMode(){
+ document.body.classList.remove("role-admin","role-teacher","role-student");document.body.classList.add("role-teacher");
+ window.ROLE="teacher";
+ g("login").classList.add("hide");
+ document.querySelectorAll("[data-cloud-only]").forEach(x=>x.classList.add("hide"));
+ if(g("who"))g("who").textContent="وضع محلي • البنك محفوظ في هذا المتصفح";
+ loadBankOnStartup();showView("dashboard");
+}
+function bootCloud(){app=initializeApp(FB_CFG);auth=getAuth(app);db=getFirestore(app);authReady()}
+if(!FB_CFG){localMode()}else{bootCloud()}
+</script>
+</body>
+</html>
