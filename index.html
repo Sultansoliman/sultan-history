@@ -272,7 +272,9 @@ function skillStats(){const o={};bank.forEach(q=>{const k=q.skill||'عام',s=qS
 function normEn(v){let s=String(v??'').toLowerCase().replace(/[’‘`]/g,"'");[["can't","cannot"],["won't","will not"],["shan't","shall not"],["n't"," not"],["'m"," am"],["'re"," are"],["'ve"," have"],["'ll"," will"],["'d"," would"],["'s"," is"]].forEach(([a,b])=>{s=s.split(a).join(b)});return s.replace(/[.,!?;:"“”()\-]/g,' ').replace(/\bcan not\b/g,'cannot').replace(/\s+/g,' ').trim()}
 function typeName(t){return ({mcq:'اختيار من متعدد',tf:'صح أو خطأ',short:'إجابة قصيرة',cloze:'إكمال بكلمات الصندوق',rewrite:'إعادة صياغة',matching:'توصيل',ordering:'ترتيب',correction:'تصحيح الكلمة',reading:'فهم مقروء',story:'أسئلة القصة',dialogue:'محادثة',writing:'تعبير وكتابة',image:'خريطة أو صورة أثر'})[t]||t}
 function diffName(d){return ({easy:'سهل',medium:'متوسط',hard:'صعب'})[d]||'متوسط'}
-function loadData(){const c=window.CS||{};bank=c.bank||[];history=c.history||[];qStats=c.stats||{}}
+function loadData(){const c=window.CS;if(c){bank=c.bank||[];history=c.history||[];qStats=c.stats||{};return}
+ const b=safeParse(localStorage.getItem(KEYS.bank),[]),h=safeParse(localStorage.getItem(KEYS.history),[]),st=safeParse(localStorage.getItem(KEYS.stats),{});
+ bank=Array.isArray(b)?b:[];history=Array.isArray(h)?h:[];qStats=st&&typeof st==='object'?st:{}}
 function renderDashboard(){
  $('statQuestions').textContent=bank.length;$('statAttempts').textContent=history.length;
  $('statAverage').textContent=history.length?Math.round(history.reduce((a,x)=>a+x.percent,0)/history.length)+'%':'—';
