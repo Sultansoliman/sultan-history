@@ -22,9 +22,52 @@ tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#
 #login input{width:100%;border:1px solid #cbd5e1;border-radius:14px;padding:12px 14px;margin-top:6px;font-size:16px}
 
 /* ===== ملخصات الدروس ===== */
-.sum-sheet{line-height:1.9}
-.sum-sec h2{margin-bottom:2px}
-.sum-lead{border-right-width:4px}
+.sum-sheet{line-height:2;font-size:1.06rem}
+.sum-sheet.sum-zoom{font-size:1.24rem}
+.sum-sec h2{margin-bottom:4px}
+.sum-lead{border-right-width:4px;font-size:1.02rem}
+.sum-sheet ul li{margin-bottom:2px}
+.sum-fig{margin:16px 0 8px;border:1px solid #d9e7e7;border-radius:14px;background:#fff;padding:10px 12px;break-inside:avoid;page-break-inside:avoid}
+.sum-fig-cap{font-weight:900;color:#043A3B;font-size:.97rem;margin-bottom:8px;display:block}
+.sum-fig-note{font-size:.8rem;color:#64748b;margin-top:6px;line-height:1.7}
+.sum-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sum-tbl{width:100%;border-collapse:collapse;font-size:.94rem;line-height:1.75;min-width:430px}
+.sum-tbl th{background:#EAF4F4;color:#043A3B;font-weight:900;padding:7px 8px;border:1px solid #cfe0e0;text-align:right;vertical-align:top}
+.sum-tbl td{padding:7px 8px;border:1px solid #e2ebeb;vertical-align:top}
+.sum-tbl tbody tr:nth-child(even){background:#FAFCFC}
+.sum-tbl td.sum-tbl-k{font-weight:800;color:#075A5C;background:#F4FAFA}
+.sum-bars-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;font-weight:800;margin-bottom:8px}
+.sum-bars-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:5px;vertical-align:-1px}
+.sum-bar-row{display:grid;grid-template-columns:minmax(88px,30%) 1fr;gap:8px;align-items:center;margin:7px 0}
+.sum-bar-label{font-size:.86rem;font-weight:800;color:#1E293B}
+.sum-bar-track{display:flex;flex-direction:column;gap:3px}
+.sum-bar-line{display:flex;align-items:center;gap:6px}
+.sum-bar{height:16px;border-radius:4px;min-width:2px}
+.sum-bar-val{font-size:.8rem;font-weight:800;color:#334155;white-space:nowrap}
+.bg-b0{background:#0E7070}.bg-b1{background:#F59E0B}
+.sum-flow{list-style:none;padding:0;margin:0}
+.sum-flow li{display:flex;gap:10px;position:relative;padding-bottom:12px}
+.sum-flow li:not(:last-child):before{content:"";position:absolute;right:13px;top:26px;bottom:0;width:2px;background:#cfe0e0}
+.sum-flow-n{flex:0 0 26px;height:26px;border-radius:50%;background:#0E7070;color:#fff;font-weight:900;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.sum-flow b{display:block;color:#043A3B;font-size:.97rem}
+.sum-flow .sum-flow-d{display:block;font-size:.92rem;line-height:1.85;color:#334155}
+.sum-tree-root{display:inline-block;background:#075A5C;color:#fff;font-weight:900;border-radius:10px;padding:6px 14px;font-size:.94rem;margin-bottom:8px}
+.sum-tree-branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.sum-tree-branch{border:1px solid #d9e7e7;border-radius:12px;padding:8px 10px;background:#F8FBFB}
+.sum-tree-branch>b{display:block;color:#075A5C;font-size:.92rem;margin-bottom:4px}
+.sum-tree-branch ul{margin:0;padding-right:16px;list-style:disc;font-size:.88rem;line-height:1.8;color:#334155}
+@media(max-width:640px){
+ .sum-tbl{min-width:0;font-size:.96rem}
+ .sum-tbl thead{display:none}
+ .sum-tbl,.sum-tbl tbody,.sum-tbl tr,.sum-tbl td{display:block;width:100%}
+ .sum-tbl tr{border:1px solid #cfe0e0;border-radius:10px;margin-bottom:8px;overflow:hidden;background:#fff}
+ .sum-tbl td{border:0;border-bottom:1px dashed #e2ebeb;padding:5px 8px;display:flex;gap:8px;align-items:baseline}
+ .sum-tbl tr td:last-child{border-bottom:0}
+ .sum-tbl td:before{content:attr(data-label);flex:0 0 38%;font-size:.74rem;font-weight:900;color:#075A5C;margin:0}
+ .sum-tbl td.sum-tbl-k{background:#F4FAFA;font-size:1.02rem;font-weight:900}
+ .sum-tbl td.sum-tbl-k:before{display:none}
+ .sum-tbl-wrap{overflow:visible}
+}
 @media print{
  @page{size:A4;margin:14mm 12mm}
  html,body{background:#fff!important}
@@ -40,10 +83,26 @@ tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#
  .sum-term,.sum-q,.sum-lead{break-inside:avoid;page-break-inside:avoid}
  .sum-sec h2{break-after:avoid;page-break-after:avoid}
  .sum-q{page-break-inside:avoid}
- body{font-size:11pt;color:#111!important}
- .sum-lead,.sum-sheet li,.sum-sheet p,.sum-sheet div{font-size:10.5pt!important;line-height:1.7!important}
- .sum-sheet h1{font-size:17pt!important}
- .sum-sheet h2{font-size:13pt!important;color:#043A3B!important}
+ body{font-size:12pt;color:#111!important}
+ .sum-sheet{font-size:11.8pt!important;line-height:1.85!important}
+ .sum-lead,.sum-sheet li,.sum-sheet p{font-size:11.5pt!important;line-height:1.85!important}
+ .sum-sheet h1{font-size:20pt!important}
+ .sum-sheet h2{font-size:15pt!important;color:#043A3B!important}
+ .sum-fig{border:1px solid #94a3b8!important;background:#fff!important;padding:8px!important;margin:10px 0!important}
+ .sum-fig-cap{font-size:11.5pt!important}
+ .sum-fig-note{font-size:9pt!important}
+ .sum-tbl-wrap{overflow:visible!important}
+ .sum-tbl{display:table!important}
+ .sum-tbl thead{display:table-header-group!important}
+ .sum-tbl tbody{display:table-row-group!important}
+ .sum-tbl tr{display:table-row!important;border:0!important;margin:0!important}
+ .sum-tbl td,.sum-tbl th{display:table-cell!important;width:auto!important}
+ .sum-tbl td:before{display:none!important}
+ .sum-tbl{font-size:9.8pt!important;min-width:0!important;line-height:1.6!important}
+ .sum-tbl th,.sum-tbl td{padding:4px 5px!important}
+ .sum-tbl th,.sum-tbl tbody tr:nth-child(even),.sum-tbl td.sum-tbl-k,.sum-tree-root,.sum-flow-n,.sum-bar,.sum-bars-legend i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sum-bar-row{margin:4px 0!important}
+ .sum-tree-branch ul{font-size:9.6pt!important}
  .sum-lead{background:#F1F7F7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .sum-q .bg-teal-bg{background:#F1F7F7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .sum-term{border:1px solid #cbd5e1!important}
@@ -106,6 +165,7 @@ tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#
     <p class="text-xs leading-6 text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3 mb-4">🖼 الصور تُخزَّن <b>مراجع</b> وليست ملفات مضمّنة: إما مسار نسبي داخل الموقع زي <span dir="ltr" class="font-bold">images/map-1.png</span> (الصور في مجلد images جنب index.html)، أو رابط https عام. الصور المضمّنة مرفوضة لأن بنك الأسئلة يُحفظ في مستند واحد بحد 1 ميجا.</p>
     <div class="flex flex-wrap gap-2"><button onclick="document.getElementById('excelFile').click()" class="btn bg-teal-primary hover:bg-teal-light text-white font-bold px-4 py-2.5 rounded-xl">رفع ملف الأسئلة</button><button onclick="downloadTemplate()" class="btn border border-teal-200 text-teal-dark hover:bg-teal-bg font-bold px-4 py-2.5 rounded-xl">تنزيل قالب Excel</button><button onclick="clearBank()" class="btn border border-red-200 text-red-700 hover:bg-red-50 font-bold px-4 py-2.5 rounded-xl">حذف البنك</button></div>
     <div id="lastImport" class="text-xs muted mt-4">لا توجد عملية استيراد مسجلة في هذا المتصفح.</div>
+    <div id="bankSrc" class="text-xs muted mt-1"></div>
    </div>
    <div class="glass rounded-2xl p-5">
     <h2 class="font-black text-xl text-teal-dark mb-3">🧭 ابدأ التدريب</h2>
@@ -281,6 +341,49 @@ let bank=[],history=[],qStats={},pendingImport=null,quiz=null,toastTimer=null;
 const $=id=>document.getElementById(id);
 function safeParse(s,fallback){try{return s?JSON.parse(s):fallback}catch{return fallback}}
 function save(key,value){if(window.cloudSave&&window.cloudSave(key,value))return true;try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){notify('تعذر الحفظ. قد تكون مساحة التخزين ممتلئة.');return false}}
+/* ================= آخر نسخة من بنك الأسئلة ================= */
+const BANK_SRC={manifest:'bank-version.json',file:'social-studies-question-bank-with-maps.xlsx'};
+const SRC_KEY='ss_bank_src_v1';
+let applyAuto=false,lastAutoCount=0;
+async function sha256Hex(buf){const d=await crypto.subtle.digest('SHA-256',buf);return Array.from(new Uint8Array(d)).map(b=>b.toString(16).padStart(2,'0')).join('')}
+function srcState(){return safeParse(localStorage.getItem(SRC_KEY),null)}
+function showBankSrc(txt,btn){const el=$('bankSrc');if(!el)return;el.innerHTML=escapeHTML(txt)+(btn?' · <button onclick="pullLatestBank(true)" class="text-teal-primary underline font-bold">تحقق من التحديث</button>':'')}
+function applyPending(autoLabel){
+ if(!pendingImport||!pendingImport.valid.length)return false;
+ bank=pendingImport.valid;
+ save(KEYS.bank,bank);
+ save(KEYS.import,{date:new Date().toLocaleString('ar-EG'),count:bank.length,sheet:autoLabel||pendingImport.sheet});
+ closePreview();
+ if(autoLabel){lastAutoCount=bank.length;renderDashboard()}
+ return true;
+}
+async function pullLatestBank(manual){
+ lastAutoCount=0;
+ if(!window.XLSX){if(manual)notify('مكتبة Excel لم تُحمَّل. تحقق من الاتصال وأعد فتح الصفحة.');return}
+ try{
+  if(manual)showBankSrc('جارٍ التحقق من آخر نسخة منشورة…',false);
+  const mr=await fetch(BANK_SRC.manifest+'?t='+Date.now(),{cache:'no-store'});
+  if(!mr.ok)throw new Error('manifest '+mr.status);
+  const man=await mr.json();
+  const cur=srcState();
+  if(cur&&cur.sha256===man.sha256&&bank.length){showBankSrc('البنك محدَّث على آخر نسخة منشورة'+(man.updated?' ('+man.updated+')':''),true);if(manual)notify('البنك محدَّث بالفعل على آخر نسخة منشورة.');return}
+  const fr=await fetch(man.file+'?v='+man.sha256,{cache:'no-store'});
+  if(!fr.ok)throw new Error('file '+fr.status);
+  const buf=await fr.arrayBuffer();
+  const sha=await sha256Hex(buf);
+  if(sha!==man.sha256){showBankSrc('النسخة الجديدة على الموقع لم تكتمل بعد، أعد المحاولة بعد قليل',true);return}
+  const own=bank.filter(q=>q.type!=='listening').length;
+  if(own&&!cur&&!manual){showBankSrc('توجد نسخة أحدث من البنك على الموقع، اضغط للتحديث',true);return}
+  applyAuto=true;
+  processWorkbook(XLSX.read(buf,{type:'array'}));
+  applyAuto=false;
+  if(lastAutoCount){
+   save(SRC_KEY,{sha256:sha,file:man.file,count:lastAutoCount,updated:man.updated||'',at:new Date().toISOString()});
+   showBankSrc('البنك مقروء من آخر نسخة منشورة على الموقع'+(man.updated?' ('+man.updated+')':''),true);
+   notify('تم تحميل آخر نسخة من بنك الأسئلة: '+lastAutoCount+' سؤالًا');
+  }
+ }catch(e){showBankSrc('تعذر التحقق من نسخة البنك المنشورة',true);if(manual)notify('تعذر التحديث: '+e.message)}
+}
 function notify(msg){const t=$('toast');t.textContent=msg;t.classList.remove('hide');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.add('hide'),3800)}
 function cellLike(row,prefix){for(const k of Object.keys(row)){if(String(k).trim().startsWith(prefix)&&String(row[k]??'').trim()!=='')return row[k]}return ''}
 function isImageRef(v){const s=String(v||'').trim();if(!s)return false;
@@ -506,14 +609,15 @@ function processWorkbook(wb){
  $('previewSummary').innerHTML=`تمت قراءة <b>${isMapSheet?0:rows.length}</b> صفًا: <b class="text-green-700">${valid.length}</b> سؤال صالح، و<b class="text-red-700">${errors.length}</b> صف غير صالح. توزيع الأنواع: ${Object.entries(typeCounts).map(([k,v])=>escapeHTML(typeName(k))+': '+v).join(' • ')}. سيتم استبدال البنك بالصفوف الصالحة فقط بعد تأكيدك.${mapSheetName?` ورقة «${escapeHTML(mapSheetName)}»: ${mapImported} سؤال خريطة/صورة مستورد${mapSkipped?` — وتم تجاهل ${mapSkipped} صفًا لعدم وجود رابط صورة عام يعمل (العمود يحتاج رابط https)`:''}.`:''}`;
  $('previewErrors').innerHTML=errors.length?`<div class="bg-red-50 text-red-700 rounded-xl p-3 max-h-32 overflow-auto"><b>الصفوف التي تحتاج مراجعة:</b><br>${errors.slice(0,15).map(e=>`الصف ${e.row}: ${escapeHTML(e.error)}`).join('<br>')}${errors.length>15?`<br>... و${errors.length-15} أخطاء أخرى`:''}</div>`:'<div class="bg-green-50 text-green-700 rounded-xl p-3">لم يتم اكتشاف أخطاء في الصفوف.</div>';
  $('previewRows').innerHTML=valid.slice(0,12).map((q,i)=>`<tr class="border-b"><td class="p-2">${i+1}</td><td class="p-2">${escapeHTML(unitName(q.unit))}</td><td class="p-2">${escapeHTML(typeName(q.type))}</td><td class="p-2">${escapeHTML(q.question.slice(0,90))}</td><td class="p-2">${escapeHTML(q.type==='mcq'?q.options[q.answerIndex]:q.type==='tf'?(q.answer?'صح':'خطأ'):q.type==='matching'?'توصيل محفوظ':q.type==='ordering'?'ترتيب محفوظ':q.type==='image'?((q.marks||[]).length+' عناصر • '+answerDisplay(q)):q.answerText)}</td></tr>`).join('');
+  if(applyAuto){applyAuto=false;applyPending('نسخة الموقع');return}
  $('confirmImport').disabled=!valid.length;$('previewModal').classList.remove('hide');
 }
 function closePreview(){$('previewModal').classList.add('hide');pendingImport=null}
 function confirmImport(){
  if(!pendingImport||!pendingImport.valid.length)return;
  if(!confirm(`سيتم استبدال بنك الأسئلة الحالي (${bank.length} سؤال) بـ ${pendingImport.valid.length} سؤال. هل تريد المتابعة؟`))return;
- bank=pendingImport.valid;save(KEYS.bank,bank);save(KEYS.import,{date:new Date().toLocaleString('ar-EG'),count:bank.length,sheet:pendingImport.sheet});
- closePreview();notify(`تم تحديث بنك الأسئلة بنجاح: ${bank.length} سؤال.`);renderDashboard();
+ applyPending();
+ notify(`تم تحديث بنك الأسئلة بنجاح: ${bank.length} سؤال.`);renderDashboard();
 }
 function clearBank(){if(!bank.length){notify('لا يوجد بنك لحذفه.');return}if(confirm('هل أنت متأكد من حذف بنك الأسئلة المحفوظ؟ لن يتم حذف سجل المحاولات.')){bank=[];save(KEYS.bank,bank);renderDashboard();notify('تم حذف بنك الأسئلة.')}}
 function downloadTemplate(){
@@ -718,7 +822,7 @@ function finishQuiz(){
  history.unshift({date:new Date().toLocaleString('ar-EG'),ts:Date.now(),total,correct,percent,mode:quiz.mode});history=history.slice(0,100);save(KEYS.history,history);showView('result');
 }
 function quitQuiz(){if(confirm('هل تريد إنهاء الاختبار دون حفظ نتيجة؟')){quiz=null;showView('dashboard')}}
-function loadBankOnStartup(){loadData();bank.forEach(q=>{q.skill=q.skill||'عام'});restoreExamState();renderDashboard()}
+function loadBankOnStartup(){loadData();bank.forEach(q=>{q.skill=q.skill||'عام'});restoreExamState();renderDashboard();setTimeout(function(){pullLatestBank(false)},400)}
 $('excelFile').addEventListener('change',importExcel);
 $('questionText').setAttribute('dir','auto');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-skill]');if(b)startQuiz({mode:'adaptive',skill:b.dataset.skill})});
@@ -1121,29 +1225,66 @@ function renderSumLessons(){
  h+='</div>';
  el.innerHTML=h;
 }
+function sumZoom(){try{return localStorage.getItem('ss_sum_zoom')==='1'}catch(e){return false}}
+function sumToggleZoom(){try{localStorage.setItem('ss_sum_zoom',sumZoom()?'0':'1')}catch(e){}renderSumLesson()}
+function sumExtras(l,idx){const out=[];['tables','figs'].forEach(k=>(l[k]||[]).forEach(x=>{const af=(x.after===undefined||x.after===null)?null:x.after;if(af===idx)out.push([k,x])}));return out}
+function sumFigHTML(kind,x){
+ const cap='<figcaption class="sum-fig-cap">'+escapeHTML(x.title||'')+'</figcaption>';
+ const note=x.note?'<div class="sum-fig-note">'+escapeHTML(x.note)+'</div>':'';
+ if(kind==='tables'){
+  const head='<thead><tr>'+(x.head||[]).map(c=>'<th>'+escapeHTML(c)+'</th>').join('')+'</tr></thead>';
+  const body='<tbody>'+(x.rows||[]).map(r=>'<tr>'+r.map((c,i)=>'<td data-label="'+escapeHTML((x.head||[])[i]||'')+'"'+(i===0?' class="sum-tbl-k"':'')+'>'+escapeHTML(c)+'</td>').join('')+'</tr>').join('')+'</tbody>';
+  return '<figure class="sum-fig sum-tbl-fig">'+cap+'<div class="sum-tbl-wrap"><table class="sum-tbl">'+head+body+'</table></div>'+note+'</figure>';
+ }
+ if(x.kind==='bars'){
+  const series=x.series||[{name:''}];
+  let max=x.max||1;(x.rows||[]).forEach(r=>(r.vals||[]).forEach(v=>{if((v.v||0)>max)max=v.v}));
+  const legend=series.length>1?'<div class="sum-bars-legend">'+series.map((sr,i)=>'<span><i class="bg-b'+(i%2)+'"></i>'+escapeHTML(sr.name)+'</span>').join('')+'</div>':'';
+  const rows=(x.rows||[]).map(r=>{
+   const lines=(r.vals||[]).map((v,i)=>{
+    const w=Math.max(1,Math.round((v.v||0)/max*100));
+    const pre=series.length>1&&series[i%2]?escapeHTML(series[i%2].name)+': ':'';
+    return '<div class="sum-bar-line"><div class="sum-bar bg-b'+(i%2)+'" style="width:'+w+'%"></div><span class="sum-bar-val">'+pre+escapeHTML(v.text||'')+'</span></div>';
+   }).join('');
+   return '<div class="sum-bar-row"><span class="sum-bar-label">'+escapeHTML(r.label||'')+'</span><div class="sum-bar-track">'+lines+'</div></div>';
+  }).join('');
+  return '<figure class="sum-fig sum-bars-fig">'+cap+legend+'<div class="sum-bars">'+rows+'</div>'+note+'</figure>';
+ }
+ if(x.kind==='flow'){
+  const steps=(x.steps||[]).map((st,i)=>'<li><span class="sum-flow-n">'+(i+1)+'</span><div><b>'+escapeHTML(st.t||'')+'</b>'+(st.d?'<span class="sum-flow-d">'+escapeHTML(st.d)+'</span>':'')+'</div></li>').join('');
+  return '<figure class="sum-fig sum-flow-fig">'+cap+'<ol class="sum-flow">'+steps+'</ol>'+note+'</figure>';
+ }
+ const br=(x.branches||[]).map(b=>'<div class="sum-tree-branch"><b>'+escapeHTML(b.t||'')+'</b><ul>'+(b.items||[]).map(i=>'<li>'+escapeHTML(i)+'</li>').join('')+'</ul></div>').join('');
+ return '<figure class="sum-fig sum-tree-fig">'+cap+(x.root?'<div class="sum-tree-root">'+escapeHTML(x.root)+'</div>':'')+'<div class="sum-tree-branches">'+br+'</div>'+note+'</figure>';
+}
+function sumFigBlock(l,idx){const ex=sumExtras(l,idx);return ex.length?ex.map(([k,x])=>sumFigHTML(k,x)).join(''):''}
 function renderSumLesson(){
  const el=$('sumPage'),l=(window.SUMMARIES||[]).find(x=>x.id===sumState.id);
  if(!l){sumState.view='units';renderSummaries();return}
- const u=UNITS[l.unit-1];
+ const u=UNITS[l.unit-1],zoom=sumZoom();
  let h='<div class="flex flex-wrap items-center gap-2 noprint">'+
   '<button onclick="sumOpenUnit('+l.unit+')" class="btn border border-teal-200 text-teal-dark hover:bg-teal-bg font-bold px-3 py-2 rounded-xl text-sm">→ '+escapeHTML(u.key)+'</button>'+
   '<button onclick="sumBackToUnits()" class="btn border border-teal-200 text-teal-dark hover:bg-teal-bg font-bold px-3 py-2 rounded-xl text-sm">كل الوحدات</button>'+
+  '<button onclick="sumToggleZoom()" class="btn border border-teal-200 text-teal-dark hover:bg-teal-bg font-bold px-3 py-2 rounded-xl text-sm" title="تكبير أو تصغير خط الملخص">🔠 '+(zoom?'خط عادي':'خط أكبر')+'</button>'+
   '<button onclick="window.print()" class="btn bg-teal-primary hover:bg-teal-light text-white font-black px-4 py-2 rounded-xl text-sm mr-auto">🖨 طباعة الملخص</button></div>';
- h+='<div class="glass rounded-3xl p-5 sm:p-7 mt-3 sum-sheet">';
+ h+='<div class="glass rounded-3xl p-5 sm:p-7 mt-3 sum-sheet'+(zoom?' sum-zoom':'')+'">';
  h+='<div class="sum-print-head border-b-2 border-teal-200 pb-3 mb-4">'+
   '<div class="text-xs font-bold text-teal-primary">'+escapeHTML(u.key)+' — '+escapeHTML(u.title)+'</div>'+
   '<h1 class="text-2xl sm:text-3xl font-black text-teal-dark mt-1 leading-tight">'+escapeHTML(l.fullTitle)+'</h1>'+
   '<div class="flex flex-wrap items-center gap-2 mt-2"><span class="tag" style="background:#FEF3C7;color:#92400E">📄 صفحات الكتاب: '+escapeHTML(l.pages)+'</span>'+
   '<span class="text-xs muted">ملخص من كتاب الدراسات الاجتماعية — الصف الثاني الإعدادي — الترم الأول ٢٠٢٦/٢٠٢٧</span></div></div>';
- h+='<p class="sum-lead text-sm sm:text-base leading-8 bg-teal-bg border-r-4 border-teal-primary rounded-xl p-3 mb-4">'+escapeHTML(l.lead)+'</p>';
- l.sections.forEach(sec=>{
-  h+='<div class="sum-sec mt-4"><h2 class="font-black text-lg text-teal-dark">'+escapeHTML(sec.h)+'</h2><ul class="mt-2 space-y-2 text-sm sm:text-base leading-8 list-disc pr-5">'+
+ h+='<p class="sum-lead text-base sm:text-lg leading-8 bg-teal-bg border-r-4 border-teal-primary rounded-xl p-3 mb-4">'+escapeHTML(l.lead)+'</p>';
+ h+=sumFigBlock(l,'lead');
+ l.sections.forEach((sec,si)=>{
+  h+='<div class="sum-sec mt-4"><h2 class="font-black text-xl text-teal-dark">'+escapeHTML(sec.h)+'</h2><ul class="mt-2 space-y-2 text-base sm:text-lg leading-8 list-disc pr-5">'+
    sec.items.map(it=>'<li>'+escapeHTML(it)+'</li>').join('')+'</ul></div>';
+  h+=sumFigBlock(l,si);
  });
- h+='<div class="sum-sec mt-6"><h2 class="font-black text-lg text-teal-dark">🔑 المصطلحات والمفاهيم</h2><div class="grid sm:grid-cols-2 gap-2 mt-2">'+
-  l.terms.map(t=>'<div class="sum-term border border-teal-200 rounded-xl p-3"><div class="font-black text-teal-primary text-sm">'+escapeHTML(t.t)+'</div><div class="text-sm leading-7 mt-1">'+escapeHTML(t.d)+'</div></div>').join('')+'</div></div>';
- h+='<div class="sum-sec mt-6"><h2 class="font-black text-lg text-teal-dark">❓ أسئلة متوقعة وإجاباتها</h2><div class="space-y-3 mt-2">'+
-  l.questions.map((q,i)=>'<div class="sum-q border border-slate-200 rounded-xl p-3"><div class="font-black text-teal-dark text-sm sm:text-base leading-7">'+(i+1)+'. '+escapeHTML(q.q)+'</div><div class="text-sm leading-7 mt-1 bg-teal-bg rounded-lg p-2"><span class="font-bold text-teal-primary">الإجابة: </span>'+escapeHTML(q.a)+'</div></div>').join('')+'</div></div>';
+ h+=sumFigBlock(l,null);
+ h+='<div class="sum-sec mt-6"><h2 class="font-black text-xl text-teal-dark">🔑 المصطلحات والمفاهيم</h2><div class="grid sm:grid-cols-2 gap-2 mt-2">'+
+  l.terms.map(t=>'<div class="sum-term border border-teal-200 rounded-xl p-3"><div class="font-black text-teal-primary text-base">'+escapeHTML(t.t)+'</div><div class="text-base leading-7 mt-1">'+escapeHTML(t.d)+'</div></div>').join('')+'</div></div>';
+ h+='<div class="sum-sec mt-6"><h2 class="font-black text-xl text-teal-dark">❓ أسئلة متوقعة وإجاباتها</h2><div class="space-y-3 mt-2">'+
+  l.questions.map((q,i)=>'<div class="sum-q border border-slate-200 rounded-xl p-3"><div class="font-black text-teal-dark text-base sm:text-lg leading-7">'+(i+1)+'. '+escapeHTML(q.q)+'</div><div class="text-base leading-7 mt-1 bg-teal-bg rounded-lg p-2"><span class="font-bold text-teal-primary">الإجابة: </span>'+escapeHTML(q.a)+'</div></div>').join('')+'</div></div>';
  h+='<div class="text-xs muted mt-5 pt-3 border-t border-slate-200">المحتوى مأخوذ من كتاب الطالب، الدراسات الاجتماعية، الصف الثاني الإعدادي، الفصل الدراسي الأول، صفحات '+escapeHTML(l.pages)+'.</div>';
  h+='</div>';
  el.innerHTML=h;
