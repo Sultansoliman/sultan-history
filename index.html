@@ -132,7 +132,7 @@ tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#
     <label class="block"><span class="font-bold text-sm">نوع الأسئلة</span><select id="typeFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="all">كل الأنواع</option><option value="mcq">اختيار من متعدد</option><option value="tf">صح أو خطأ</option><option value="cloze">إكمال بكلمات الصندوق</option><option value="rewrite">إعادة صياغة</option><option value="correction">تصحيح الكلمة</option><option value="reading">فهم مقروء</option><option value="story">أسئلة القصة</option><option value="dialogue">محادثة</option><option value="writing">كتابة</option><option value="short">إجابة قصيرة</option><option value="matching">توصيل</option><option value="ordering">ترتيب</option><option value="image">خريطة أو صورة أثر</option></select></label>
     <label class="block"><span class="font-bold text-sm">مستوى الصعوبة</span><select id="diffFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="all">كل المستويات</option><option value="easy">سهل</option><option value="medium">متوسط</option><option value="hard">صعب</option></select></label>
     <label class="block"><span class="font-bold text-sm">المهارة</span><select id="skillFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="all">كل المهارات</option></select></label>
-    <label class="block"><span class="font-bold text-sm">عدد الأسئلة</span><select id="countFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option>10</option><option>15</option><option>20</option><option>30</option><option value="all">كل الأسئلة المتاحة</option></select></label>
+    <label class="block"><span class="font-bold text-sm">حجم الجلسة (بالدرجات)</span><select id="countFilter" class="mt-2 w-full border border-slate-300 rounded-xl p-3 bg-white"><option value="20" selected>20 درجة — 13 سؤالًا (30٪ موضوعي / 70٪ مقالي)</option><option value="40">40 درجة — 26 سؤالًا (30٪ / 70٪)</option><option value="60">60 درجة — 39 سؤالًا (30٪ / 70٪)</option><option value="all">كل الأسئلة المتاحة</option></select></label>
     <label class="sm:col-span-2 flex items-center gap-2 text-sm"><input type="checkbox" id="withText" onchange="setWT(this.checked)"> تضمين الأسئلة المرتبطة بنص (سيظهر النص داخل التطبيق متى كان موجودًا في ملف البنك)</label>
    </div>
    <div class="flex gap-3"><button onclick="startConfigured()" class="btn flex-1 bg-teal-primary hover:bg-teal-light text-white font-black py-3 rounded-xl">ابدأ الاختبار</button><button onclick="showView('dashboard')" class="btn border border-slate-300 px-5 rounded-xl">رجوع</button></div>
@@ -143,6 +143,7 @@ tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#
  <section id="quiz" class="hide max-w-3xl mx-auto space-y-4">
   <div class="glass rounded-2xl p-4">
    <div class="flex justify-between gap-3 items-center text-sm font-bold"><span id="quizUnit" class="tag">الوحدة</span><span>السؤال <b id="qNum">1</b> من <b id="qTotal">10</b></span><button onclick="quitQuiz()" class="text-red-600">إنهاء الاختبار</button></div>
+   <div id="quizMix" class="hide text-xs font-bold text-teal-dark mt-2"></div>
    <div class="progress mt-3"><span id="quizProgress" style="width:0%"></span></div>
   </div>
   <div class="glass rounded-3xl p-5 sm:p-8 space-y-5">
@@ -310,7 +311,7 @@ function prepareSetup(){
  const ul=unitList(),opt=ul.map(u=>`<option>${escapeHTML(unitName(u))}</option>`).join('');$('unitFrom').innerHTML=opt;$('unitTo').innerHTML=opt;if(ul.length)$('unitTo').selectedIndex=Math.min(2,ul.length-1);
  $('unitChecks').innerHTML=ul.map(u=>`<label class="flex items-center gap-1 border border-slate-300 rounded-lg px-3 py-1.5 bg-white text-sm"><input type="checkbox" value="${escapeHTML(u)}" checked> <span dir="auto">${escapeHTML(unitLong(u))}</span></label>`).join('');
  $('skillFilter').innerHTML='<option value="all">كل المهارات</option>'+Object.keys(skillStats()).map(k=>`<option value="${escapeHTML(k)}">${escapeHTML(k)}</option>`).join('');
- $('setupHint').textContent=`المتاح حاليًا: ${bank.length} سؤال.`;setWT(withText());prepareTermCard();
+ $('setupHint').textContent=`المتاح حاليًا: ${bank.length} سؤال. الجلسة الافتراضية 20 درجة على وزن ورقة الترم: 30٪ موضوعي (6 درجات) و70٪ مقالي (14 درجة).`;setWT(withText());prepareTermCard();
 }
 function cell(row,...names){for(const n of names){if(Object.prototype.hasOwnProperty.call(row,n)&&row[n]!==undefined&&row[n]!==null&&String(row[n]).trim()!=='')return row[n]}return ''}
 function parseUnit(v){return unitKey(v)}
@@ -496,7 +497,7 @@ function shuffle(a){const x=[...a];for(let i=x.length-1;i>0;i--){const j=Math.fl
 function openSetup(m){showView('setup');$('modeFilter').value=m}
 function setUnitChecks(v){document.querySelectorAll('#unitChecks input').forEach(x=>x.checked=v)}
 function applyUnitRange(){const u=unitList(),a=Math.min($('unitFrom').selectedIndex,$('unitTo').selectedIndex),b=Math.max($('unitFrom').selectedIndex,$('unitTo').selectedIndex);document.querySelectorAll('#unitChecks input').forEach((x,i)=>x.checked=i>=a&&i<=b)}
-function startConfigured(){const sel=[...document.querySelectorAll('#unitChecks input:checked')].map(x=>x.value);startQuiz({mode:$('modeFilter').value,unit:sel.length&&sel.length<unitList().length?sel:'all',type:$('typeFilter').value,diff:$('diffFilter').value,skill:$('skillFilter').value,count:$('countFilter').value})}
+function startConfigured(){const sel=[...document.querySelectorAll('#unitChecks input:checked')].map(x=>x.value);startQuiz({mode:$('modeFilter').value,unit:sel.length&&sel.length<unitList().length?sel:'all',type:$('typeFilter').value,diff:$('diffFilter').value,skill:$('skillFilter').value,marks:$('countFilter').value})}
 function balancedPick(list,count){
  const groups={};list.forEach(q=>{const k=SKILLS.includes(q.skill)?q.skill:'فهم واستنتاج';(groups[k]=groups[k]||[]).push(q)});
  const keys=SKILLS.filter(k=>groups[k]&&groups[k].length);
@@ -506,6 +507,29 @@ function balancedPick(list,count){
  let out=shuffle(picks);
  if(out.length<count){const used=new Set(out.map(q=>q.id));out=out.concat(shuffle(list.filter(q=>!used.has(q.id))).slice(0,count-out.length))}
  return out.slice(0,count)}
+const PAPER={objShare:30,essayShare:70,essayMarks:2,objMarks:1,defaultMarks:20};
+function isEssayType(t){return ['short','writing','reading','story','dialogue','correction','rewrite'].includes(t)}
+function qMarks(q){if(q.type==='image')return (q.marks||[]).length||5;return isEssayType(q.type)?PAPER.essayMarks:PAPER.objMarks}
+function paperMixPick(list,marksTarget){
+ const target=Number(marksTarget)||PAPER.defaultMarks;
+ const obj=list.filter(q=>q.type!=='image'&&!isEssayType(q.type));
+ const ess=list.filter(q=>isEssayType(q.type));
+ if(!obj.length||!ess.length)return {list:list.slice(0,target),mix:null};
+ const objMarks=Math.round(target*PAPER.objShare/100),essMarks=target-objMarks;
+ const wantO=Math.max(1,Math.round(objMarks/PAPER.objMarks)),wantE=Math.max(1,Math.round(essMarks/PAPER.essayMarks));
+ let oc=Math.min(obj.length,wantO),ec=Math.min(ess.length,wantE);
+ const shortO=wantO-oc,shortE=wantE-ec;
+ if(shortO>0&&ess.length>ec)ec=Math.min(ess.length,ec+Math.ceil(shortO*PAPER.objMarks/PAPER.essayMarks));
+ if(shortE>0&&obj.length>oc)oc=Math.min(obj.length,oc+Math.ceil(shortE*PAPER.essayMarks/PAPER.objMarks));
+ const picks=obj.slice(0,oc).concat(ess.slice(0,ec));
+ const om=oc*PAPER.objMarks,em=ec*PAPER.essayMarks,tm=om+em||1;
+ return {list:shuffle(picks),mix:{objCount:oc,essCount:ec,objMarks:om,essMarks:em,total:om+em,objPct:Math.round(om/tm*100),essPct:100-Math.round(om/tm*100)}};
+}
+function renderQuizMix(){
+ const el=$('quizMix');if(!el)return;
+ if(quiz&&quiz.mix){const m=quiz.mix;el.textContent='توزيع الجلسة على وزن الورقة: موضوعي '+m.objMarks+' درجة ('+m.objPct+'٪) • مقالي '+m.essMarks+' درجة ('+m.essPct+'٪) • الإجمالي '+m.total+' درجة';el.classList.remove('hide')}
+ else el.classList.add('hide');
+}
 function startQuiz(opts={}){
  if(!bank.length){noBankMsg();return}
  let list=[...bank];
@@ -527,10 +551,18 @@ function startQuiz(opts={}){
   const score=q=>{const s=qStats[q.id];return (s?.seen?(1-s.correct/s.seen)+(s.last===0?0.2:0):0.65)+0.4*sk(q)};
   list.sort((a,b)=>score(b)-score(a));
  }
- const count=opts.count==='all'?list.length:(Number(opts.count)||10);
- if(opts.mode==='balanced')list=balancedPick(list,count);else list=list.slice(0,count);
- quiz={questions:list,index:0,answers:[],locked:false,pending:false,mode:opts.mode||'custom',started:Date.now()};
- showView('quiz');renderQuestion();
+ const size=opts.marks??opts.count;
+ const mixedMode=(!opts.mode||opts.mode==='custom'||opts.mode==='adaptive');
+ let mix=null;
+ if(size==='all'||opts.mode==='all'){/* الجلسة كلها بلا خلط */}
+ else if(mixedMode&&(!opts.type||opts.type==='all')){
+  const picked=paperMixPick(list,size);list=picked.list;mix=picked.mix;
+ }else{
+  const n=Number(size)||PAPER.defaultMarks;
+  if(opts.mode==='balanced')list=balancedPick(list,n);else list=list.slice(0,n);
+ }
+ quiz={questions:list,index:0,answers:[],locked:false,pending:false,mode:opts.mode||'custom',mix,started:Date.now()};
+ showView('quiz');renderQuizMix();renderQuestion();
 }
 function renderQuestion(){
  const q=quiz.questions[quiz.index];quiz.locked=false;quiz.pending=false;
