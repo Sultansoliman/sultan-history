@@ -90,3 +90,8 @@ PY
 ## إضافة أسئلة جديدة
 
 أضف الصفوف في آخر ورقة «بنك الأسئلة» بنفس الأعمدة ولا تغيّر ترتيبها، واحتفظ بالرموز فريدة (رمز مكرر واحد يرفض الاستيراد بالكامل). أرقام «ملخص» محسوبة من الورقة نفسها، فتظهر الزيادة تلقائيًا بعد الاستيراد.
+
+## Exam shows nothing before submit (checked 2026-12-22)
+
+- Verified in the live term exam: across all 18 questions there is no model answer, no explanation, no correction, no score, no teacher-only block and no listening script — only the timer, the answered count and the paper's own marks. The result, per-section marks and model answers appear only after Submit.
+- Added `#exam .teacher-only,#exam .t-only{display:none!important}` as a guard, so a teacher-only block can never render inside a paper even for the teacher role.
