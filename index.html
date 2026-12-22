@@ -892,6 +892,7 @@ function termGradeItem(it,ans){
 function termModel(it){
  const q=it.q;
  if(q.type==='image')return (q.marks||[]).map(m=>'('+m.n+') '+((q.itemAnswers[m.n]||[]).join(' / '))).join('   ');
+ if(q.type==='mcq')return q.options&&q.options[q.answerIndex]?('('+'ABCD'[q.answerIndex]+') '+q.options[q.answerIndex]):'';
  const base=q.answerText||'';
  const acc=(q.accepted||[]).filter(Boolean);
  return base+(acc.length?'  •  بدائل مقبولة: '+acc.join(' / '):'');
