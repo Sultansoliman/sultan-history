@@ -21,6 +21,18 @@ tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#
 #login{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 20% 10%,#0E7070,#043A3B 60%);display:flex;align-items:center;justify-content:center;padding:16px}
 #login input{width:100%;border:1px solid #cbd5e1;border-radius:14px;padding:12px 14px;margin-top:6px;font-size:16px}
 
+/* ===== تكبير الخط في كل التطبيق ===== */
+body{font-size:16.5px}
+.text-xs{font-size:13px!important;line-height:1.6!important}
+.text-sm{font-size:15.5px!important;line-height:1.7!important}
+.text-base{font-size:17px!important}
+.text-lg{font-size:19px!important}
+.text-xl{font-size:21px!important}
+.text-2xl{font-size:25px!important}
+input,select,textarea{font-size:16px}
+.leading-7{line-height:2rem!important}
+.leading-8{line-height:2.15rem!important}
+@media(max-width:640px){body{font-size:17px}.text-sm{font-size:16px!important}}
 /* ===== ملخصات الدروس ===== */
 .sum-sheet{line-height:2;font-size:1.06rem}
 .sum-sheet.sum-zoom{font-size:1.24rem}
