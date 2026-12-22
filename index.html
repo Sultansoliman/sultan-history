@@ -509,6 +509,7 @@ function balancedPick(list,count){
  return out.slice(0,count)}
 const PAPER={objShare:30,essayShare:70,essayMarks:2,objMarks:1,defaultMarks:20};
 function isEssayType(t){return ['short','writing','reading','story','dialogue','correction','rewrite'].includes(t)}
+function isEssayQ(q){return !!q&&q.type==='short'&&((q.answerText||'').length>60||/^(بم تفسر|ما النتائج المترتبة|ما العلاقة|قارن بين|دلل على)/.test(q.question||''))}
 function qMarks(q){if(q.type==='image')return (q.marks||[]).length||5;return isEssayType(q.type)?PAPER.essayMarks:PAPER.objMarks}
 function paperMixPick(list,marksTarget){
  const target=Number(marksTarget)||PAPER.defaultMarks;
@@ -643,10 +644,10 @@ function checkAnswer(){
  if(a===undefined||a===''||(Array.isArray(a)&&a.some(x=>x===''||!x||Number.isNaN(x)||x.v===''))){notify('أجب عن السؤال أولًا.');return}
  if(q.type==='writing'){const scores=[...$('answerArea').querySelectorAll('[data-rubric]')].map(x=>({key:x.dataset.rubric,value:Number(x.value),max:Number(x.max)}));if(scores.length!==4||scores.some(x=>x.value<0||x.value>x.max||!Number.isFinite(x.value))){notify('أدخل درجة صحيحة لكل معيار من صفر إلى الحد الأقصى.');return}a={text:a,score:scores.reduce((t,x)=>t+x.value,0),scores};}
  const ok=isCorrect(q,a);
- if(['rewrite','reading','story'].includes(q.type)&&!ok){
+ if((['rewrite','reading','story'].includes(q.type)||isEssayQ(q))&&!ok){
   quiz.pending=true;quiz.pendingAns=a;$('checkBtn').classList.add('hide');
   const fb=$('feedback');fb.className='rounded-2xl p-4 leading-8 bg-amber-50 text-amber-900';
-  fb.innerHTML=`<b>${q.type==='rewrite'?'قارن إعادة الصياغة بالنموذج:':'قد تكون إجابتك صحيحة بصياغة أخرى. قارنها بالنموذج:'}</b><div class="mt-1"><b>النموذج:</b> <span dir="auto">${escapeHTML(answerDisplay(q))}</span></div><div><b>إجابتك:</b> <span dir="auto">${escapeHTML(a)}</span></div><div class="text-sm mt-1">قد توجد أكثر من صياغة صحيحة. هل إجابتك صحيحة بنفس المعنى والقواعد؟</div><div class="flex gap-2 mt-2"><button onclick="selfGrade(true)" class="btn bg-green-600 text-white font-bold px-4 py-2 rounded-xl">إجابتي صحيحة ✓</button><button onclick="selfGrade(false)" class="btn bg-red-600 text-white font-bold px-4 py-2 rounded-xl">غير صحيحة ✕</button></div>`;
+  fb.innerHTML=`<b>${q.type==='rewrite'?'قارن إعادة الصياغة بالنموذج:':isEssayQ(q)?'قارن إجابتك بالإجابة النموذجية، ثم قيّم نفسك:':'قد تكون إجابتك صحيحة بصياغة أخرى. قارنها بالنموذج:'}</b><div class="mt-1"><b>النموذج:</b> <span dir="auto">${escapeHTML(answerDisplay(q))}</span></div><div><b>إجابتك:</b> <span dir="auto">${escapeHTML(a)}</span></div><div class="text-sm mt-1">قد توجد أكثر من صياغة صحيحة. هل إجابتك صحيحة بنفس المعنى والقواعد؟</div><div class="flex gap-2 mt-2"><button onclick="selfGrade(true)" class="btn bg-green-600 text-white font-bold px-4 py-2 rounded-xl">إجابتي صحيحة ✓</button><button onclick="selfGrade(false)" class="btn bg-red-600 text-white font-bold px-4 py-2 rounded-xl">غير صحيحة ✕</button></div>`;
   $('answerArea').querySelectorAll('textarea').forEach(x=>x.disabled=true);return;
  }
  let note='';
@@ -972,6 +973,18 @@ function submitExam(auto,silent){
  renderExamResult(res,auto);
  if(!silent)showView('examResult');
 }
+function examSelfGrade(itemKey,ok){
+ if(!exam||!exam.result)return;
+ const row=exam.result.rows.find(r=>r.it.key===itemKey);if(!row)return;
+ row.g={...row.g,marks:ok?row.it.marks:0,total:row.it.marks,self:true};
+ const score=exam.result.rows.reduce((s,r)=>s+r.g.marks,0);
+ exam.result.score=score;
+ exam.result.bySec=exam.paper.sections.map(sec=>{const rs=exam.result.rows.filter(r=>sec.items.indexOf(r.it)>=0);return {title:sec.title,marks:sec.marks,earned:rs.reduce((s,r)=>s+r.g.marks,0),count:rs.length}});
+ exam.result.byUnit=UNIT_KEYS.map((u,i)=>{const rs=exam.result.rows.filter(r=>r.it.unit===u);return {unit:u,target:TERM.unitTargets[i],earned:rs.reduce((s,r)=>s+r.g.marks,0),total:rs.reduce((s,r)=>s+r.g.total,0)}});
+ if(history[0]&&history[0].mode==='term'){history[0].score=score;history[0].percent=Math.round(score/TERM.marks*100);save(KEYS.history,history)}
+ saveExamState();
+ renderExamResult(exam.result,false);
+}
 function renderExamResult(res,auto){
  if(!res)return;
  const pct=Math.round(res.score/TERM.marks*100);
@@ -983,9 +996,11 @@ function renderExamResult(res,auto){
  if($('termReview')){
   $('termReview').innerHTML=`<h3 class="font-black text-lg text-teal-dark mt-2">تصحيح كل سؤال</h3>`+res.rows.map((r,i)=>{
    const it=r.it,g=r.g,full=g.marks===g.total,none=g.marks===0;
-   const tone=full?'bg-green-50 border-green-200':none?'bg-red-50 border-red-200':'bg-amber-50 border-amber-200';
+   const essayItem=isEssayQ(it.q);
+   const tone=(essayItem&&!g.self)?'bg-amber-50 border-amber-200':full?'bg-green-50 border-green-200':none?'bg-red-50 border-red-200':'bg-amber-50 border-amber-200';
+   const gradeHtml=essayItem?`<div class="mt-2 flex flex-wrap gap-2 items-center"><span class="text-xs font-bold">${g.self?'قيّمت إجابتك بنفسك':'سؤال مقالي: لم يُصحَّح آليًا — قيّم إجابتك مقابل النموذج'}</span><button onclick="examSelfGrade('${it.key}',true)" class="btn bg-green-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">إجابتي صحيحة ✓</button><button onclick="examSelfGrade('${it.key}',false)" class="btn bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">غير صحيحة ✕</button></div>`:'';
    const rowsHtml=it.type==='image'&&g.rows?`<div class="mt-2 space-y-1">${g.rows.map(x=>`<div class="text-sm ${x.ok?'text-green-800':'text-red-700'}"><b>(${x.n})</b> ${x.ok?'✓':'✕'} إجابتك: ${escapeHTML(x.given||'—')} • الصحيح: ${escapeHTML((x.accepted||[]).join(' / '))}</div>`).join('')}</div>`:'';
-   return `<div class="border rounded-xl p-3 ${tone}"><div class="flex justify-between gap-2 font-bold text-sm"><span>سؤال ${i+1} • ${escapeHTML(typeName(it.type))}</span><span>${g.marks}/${g.total}</span></div><div class="mt-1 font-bold" dir="auto">${escapeHTML(it.q.question||'')}</div>${it.type==='image'?`<div class="mt-2"><img src="${escapeHTML(it.q.image)}" alt="صورة السؤال" class="w-full max-h-56 object-contain rounded-lg bg-white border border-slate-200"></div>`:''}<div class="mt-2 text-sm" dir="auto"><b>إجابتك:</b> ${escapeHTML(termYourAnswer(it,r.a))}</div><div class="text-sm" dir="auto"><b>الإجابة النموذجية:</b> ${escapeHTML(termModel(it))}</div>${rowsHtml}${it.q.explanation?`<div class="text-xs muted mt-1" dir="auto">توضيح: ${escapeHTML(it.q.explanation)}</div>`:''}</div>`;
+   return `<div class="border rounded-xl p-3 ${tone}"><div class="flex justify-between gap-2 font-bold text-sm"><span>سؤال ${i+1} • ${escapeHTML(typeName(it.type))}</span><span>${g.marks}/${g.total}</span></div><div class="mt-1 font-bold" dir="auto">${escapeHTML(it.q.question||'')}</div>${it.type==='image'?`<div class="mt-2"><img src="${escapeHTML(it.q.image)}" alt="صورة السؤال" class="w-full max-h-56 object-contain rounded-lg bg-white border border-slate-200"></div>`:''}<div class="mt-2 text-sm" dir="auto"><b>إجابتك:</b> ${escapeHTML(termYourAnswer(it,r.a))}</div><div class="text-sm" dir="auto"><b>الإجابة النموذجية:</b> ${escapeHTML(termModel(it))}</div>${gradeHtml}${rowsHtml}${it.q.explanation?`<div class="text-xs muted mt-1" dir="auto">توضيح: ${escapeHTML(it.q.explanation)}</div>`:''}</div>`;
   }).join('');
  }
 }
