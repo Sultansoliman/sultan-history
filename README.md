@@ -7,7 +7,7 @@
 - `index.html` — التطبيق نفسه (يُفتح من رابط GitHub Pages، وليس من صفحة عرض الكود).
 - `summaries-data.js` — محتوى «ملخصات الدروس»: الدروس الأحد عشر بنقاطها ومصطلحاتها وأسئلتها المتوقعة.
 - `images/` — صور الخرائط التي تشير إليها أسئلة الخريطة بمسارات نسبية.
-- `social-studies-question-bank-with-maps.xlsx` — **ملف البنك الأساسي**: استيراد واحد يعطي 813 سؤالًا (339 اختيار من متعدد، 82 صح أو خطأ، 47 إكمال بكلمات الصندوق، 336 إجابة قصيرة، 9 خرائط).
+- `social-studies-question-bank-with-maps.xlsx` — **ملف البنك الأساسي**: استيراد واحد يعطي 814 سؤالًا (339 اختيار من متعدد، 82 صح أو خطأ، 47 إكمال بكلمات الصندوق، 336 إجابة قصيرة، 10 خرائط).
 - `social-studies-question-bank-535-with-maps.xlsx` — النسخة السابقة من البنك (535 سؤالًا) محفوظة كما هي للمقارنة والرجوع.
 - `social-studies-question-bank-102-with-maps.xlsx` — نسخة أقدم (102 سؤال).
 - `social-studies-question-bank-prep2-term1-c04ee470.xlsx` — البنك النصي القديم (96 سؤالًا).
@@ -47,7 +47,7 @@ PY
 - 785 سؤالًا من كتاب الطالب (نسخة الوزارة) 2026/2027، ولكل سؤال رقم الصفحة المطبوعة، والدرس مذكور في عمود «ملاحظات المراجعة».
 - 25 سؤالًا من أوراق امتحانات ومذكرات مطابقة للمنهج الحالي: نماذج اختبارات شهر نوفمبر 2026/2027 من سلاح التلميذ، ونماذج الامتحانات الشاملة 2026/2027 من الملتقي. اسم الورقة والسنة مكتوب في عمود «المصدر» لكل سؤال، وصفحة الكتاب التي وردت فيها المعلومة.
 - أُسقطت الأسئلة التي تخص منهج «الوطن العربي» القديم أو لا ترد معلوماتها في كتاب الطالب الحالي.
-- أسئلة الخريطة التسعة تعتمد على صور مجلد `images` نفسها، وكلها من خرائط الدروس في كتاب الطالب.
+- أسئلة الخريطة العشرة تعتمد على صور مجلد `images` نفسها، وكلها من خرائط الدروس في كتاب الطالب.
 
 ## الدفعة المقالية (275 سؤالًا)
 
@@ -120,3 +120,9 @@ PY
 - `MAP-09` — the book's water ecosystems map, printed p70 (PDF 71), خريطة (٣) توزيع النظم البيئية المائية في قارتي آسيا وأوروبا. The legend carries four classes — أنهار، مسطحات مائية، أراضٍ رطبة، غابات المنجروف — and the five numbered items are بحر قزوين، البحر الأسود، الأراضي الرطبة في سيبيريا الغربية، غابات المنجروف على ساحل بحر العرب، وغابات المنجروف في جنوب شرق آسيا (إندونيسيا).
 - `images/map-water.png` keeps the book's legend inside the crop because the answers come from it. Each number sits in a thin red ring on the exact feature with a leader line to its badge, the same convention as `MAP-06` to `MAP-08`. Every point was checked against the map's own colours and the legend swatches, and the Black Sea and Caspian were confirmed by their shapes in a zoomed crop before the key was written.
 - Correction to the earlier map census: this edition has no separate deserts map. خريطة (٢) on p64 already carries the grasslands and both desert belts (`MAP-08`), and خريطة (٣) is the water map on p70. Printed p66, p67 and p68 hold text only, plus the book's own numbered activity map on p68 that asks students to write what each of its five numbers means.
+
+## Islamic state extent map added (2026-12-22)
+
+- `MAP-10` — the book's map of the Islamic state in the different eras, printed p48 (PDF 49), خريطة (٦) امتداد الدولة الإسلامية في العصور المختلفة. Five shaded areas answered from the map's own key: الحجاز (العصر النبوي)، العراق (عصر الخلفاء الراشدين)، المغرب العربي (العصر الأموي)، بلاد ما وراء النهر (العصر الأموي)، بلاد الهند (فتحت على أيدي غير العباسيين).
+- `images/map-islamic.png` keeps the book's legend box below the map because the answers come from it. Each number sits in a thin red ring inside its shaded area with a leader line to its badge.
+- The map's pink shade (العصر العباسي) is not used in the question: on this map it covers بلاد غرب إفريقيا والسودان والصومال and a band across northern Asia, which is not a fair area to ask a student about. The four shades used were matched to the legend swatches by pixel colour and agree with the history in the lesson.
