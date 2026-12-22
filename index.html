@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="summaries-data.js"></script>
 <script>
 tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#F0EAD8',300:'#E5DBC1'},teal:{dark:'#043A3B',primary:'#075A5C',light:'#0E7070',soft:'#158B8C',accent:'#1FB5B7',bg:'#EAF4F4'},purple:{accent:'#6366F1',light:'#818CF8',soft:'#EEF2FF'},gold:{primary:'#D97706',light:'#F59E0B',bg:'#FEF3C7'}},fontFamily:{tajawal:['Tajawal','sans-serif'],outfit:['Outfit','sans-serif']}}}};
 </script>
@@ -19,6 +20,35 @@ tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#
 .role-student .teacher-only,.role-student .t-only,.role-admin .nonadmin{display:none!important}
 #login{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 20% 10%,#0E7070,#043A3B 60%);display:flex;align-items:center;justify-content:center;padding:16px}
 #login input{width:100%;border:1px solid #cbd5e1;border-radius:14px;padding:12px 14px;margin-top:6px;font-size:16px}
+
+/* ===== ملخصات الدروس ===== */
+.sum-sheet{line-height:1.9}
+.sum-sec h2{margin-bottom:2px}
+.sum-lead{border-right-width:4px}
+@media print{
+ @page{size:A4;margin:14mm 12mm}
+ html,body{background:#fff!important}
+ header,#toast,#login,.noprint{display:none!important}
+ main{max-width:none!important;width:100%!important;padding:0!important;margin:0!important}
+ section:not(#summaries){display:none!important}
+ #summaries{display:block!important;max-width:none!important}
+ #sumUnits,#sumLessons{display:none!important}
+ #sumPage{display:block!important}
+ .glass{box-shadow:none!important;border:0!important;background:#fff!important}
+ .sum-sheet{padding:0!important;border-radius:0!important}
+ .sum-print-head{border-bottom:2px solid #043A3B!important;margin-bottom:10px!important}
+ .sum-term,.sum-q,.sum-lead{break-inside:avoid;page-break-inside:avoid}
+ .sum-sec h2{break-after:avoid;page-break-after:avoid}
+ .sum-q{page-break-inside:avoid}
+ body{font-size:11pt;color:#111!important}
+ .sum-lead,.sum-sheet li,.sum-sheet p,.sum-sheet div{font-size:10.5pt!important;line-height:1.7!important}
+ .sum-sheet h1{font-size:17pt!important}
+ .sum-sheet h2{font-size:13pt!important;color:#043A3B!important}
+ .sum-lead{background:#F1F7F7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sum-q .bg-teal-bg{background:#F1F7F7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .sum-term{border:1px solid #cbd5e1!important}
+ .sum-q{border:1px solid #cbd5e1!important}
+}
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -58,6 +88,7 @@ tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#
      <button onclick="openSetup('adaptive')" class="btn bg-amber-400 hover:bg-amber-300 text-teal-dark font-black px-6 py-3 rounded-2xl">🎯 اختبار تكيفي</button>
      <button onclick="showView('setup')" class="btn bg-white/10 hover:bg-white/20 border border-white/20 font-bold px-6 py-3 rounded-2xl">⚙️ تخصيص اختبار</button>
      <button onclick="openTermExam()" class="btn bg-white text-teal-dark hover:bg-teal-bg font-black px-6 py-3 rounded-2xl">📝 اختبار الترم</button>
+     <button onclick="openSummaries()" class="btn bg-white/10 hover:bg-white/20 border border-white/20 font-bold px-6 py-3 rounded-2xl">📖 ملخصات الدروس</button>
     </div>
    </div>
   </div>
@@ -80,6 +111,7 @@ tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#
     <h2 class="font-black text-xl text-teal-dark mb-3">🧭 ابدأ التدريب</h2>
     <div class="space-y-2">
      <button onclick="openTermExam()" class="w-full text-right border-2 border-amber-300 bg-amber-50 hover:bg-amber-100 rounded-xl p-3 font-black">📝 اختبار الترم (ورقة كاملة 30 درجة)</button>
+     <button onclick="openSummaries()" class="w-full text-right border-2 border-teal-300 bg-teal-bg hover:bg-teal-bg/70 rounded-xl p-3 font-black">📖 ملخصات الدروس (11 درسًا + طباعة)</button>
      <button onclick="startQuiz({mode:'all'})" class="w-full text-right border border-slate-200 hover:bg-teal-bg rounded-xl p-3 font-bold">اختبار من البنك بالكامل</button>
      <button onclick="startQuiz({mode:'balanced'})" class="w-full text-right border border-slate-200 hover:bg-teal-bg rounded-xl p-3 font-bold">اختبار متوازن حسب أوزان المهارات</button>
      <button onclick="showView('setup')" class="w-full text-right border border-slate-200 hover:bg-teal-bg rounded-xl p-3 font-bold">اختبار حسب الوحدة والنوع</button>
@@ -101,6 +133,12 @@ tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#
    <div class="flex flex-wrap justify-between gap-2 items-center mb-3"><h2 class="font-black text-xl text-teal-dark">📋 آخر المحاولات</h2><button onclick="clearHistory()" class="text-sm text-red-600 underline">مسح السجل</button></div>
    <div id="history" class="text-sm muted">لا توجد محاولات حتى الآن.</div>
   </div>
+ </section>
+
+ <section id="summaries" class="hide max-w-3xl mx-auto">
+  <div id="sumUnits"></div>
+  <div id="sumLessons" class="hide"></div>
+  <div id="sumPage" class="hide"></div>
  </section>
 
  <section id="setup" class="hide max-w-2xl mx-auto">
@@ -253,7 +291,7 @@ function isImageRef(v){const s=String(v||'').trim();if(!s)return false;
  return /\.(png|jpe?g|webp|gif|svg)(\?|#|$)/i.test(s)}
 function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function norm(v){return String(v??'').replace(/\u0640/g,'').replace(/[أإآ]/g,'ا').replace(/\s+/g,' ').trim().toLowerCase()}
-function showView(name){if(window.ROLE==='admin'&&['dashboard','setup','quiz','result'].includes(name))name='people';['dashboard','setup','quiz','result','exam','examResult','people','release'].forEach(v=>$(v).classList.toggle('hide',v!==name));if(name==='people'&&window.renderPeople)renderPeople();if(name==='release'&&window.renderRelease)renderRelease();if(name==='dashboard')renderDashboard();if(name==='setup')prepareSetup();window.scrollTo({top:0,behavior:'smooth'})}
+function showView(name){if(window.ROLE==='admin'&&['dashboard','setup','quiz','result'].includes(name))name='people';['dashboard','setup','quiz','result','exam','examResult','people','release','summaries'].forEach(v=>$(v).classList.toggle('hide',v!==name));if(name==='people'&&window.renderPeople)renderPeople();if(name==='release'&&window.renderRelease)renderRelease();if(name==='dashboard')renderDashboard();if(name==='setup')prepareSetup();if(name==='summaries'&&window.renderSummaries)renderSummaries();window.scrollTo({top:0,behavior:'smooth'})}
 const UNITS=[{key:'الوحدة الأولى',title:'الملامح الطبيعية لقارتي آسيا وأوروبا'},{key:'الوحدة الثانية',title:'الحضارات القديمة في قارة آسيا وعلاقتها بمصر'},{key:'الوحدة الثالثة',title:'النظم البيئية في قارتي آسيا وأوروبا'},{key:'الوحدة الرابعة',title:'الحضارات القديمة في قارة أوروبا وعلاقتها بمصر'}];
 const UNIT_KEYS=UNITS.map(x=>x.key);
 const SKILLS=['جغرافيا','تاريخ','خرائط ورسوم','فهم واستنتاج'];
@@ -1021,6 +1059,94 @@ function renderExamResume(){
  }else{
   el.innerHTML=`<div class="glass rounded-2xl p-4 border-2 border-amber-300 flex flex-wrap items-center justify-between gap-3"><div class="text-sm font-bold">⏳ لديك ورقة اختبار ترم لم تُسلَّم بعد — الوقت المتبقي <span class="ltr font-outfit">${fmtClock(exam.deadline-Date.now())}</span></div><button onclick="resumeExam()" class="btn bg-amber-400 hover:bg-amber-300 text-teal-dark font-black px-4 py-2 rounded-xl">استئناف الورقة</button></div>`;
  }
+}
+
+function openSumHash(){
+ const m=location.hash.match(/^#summaries(?:\/([a-z0-9]+))?/i);
+ if(!m)return false;
+ if(m[1]){const l=(window.SUMMARIES||[]).find(x=>x.id===String(m[1]).toLowerCase());
+  if(l){sumState={view:'lesson',unit:l.unit,id:l.id};showView('summaries');return true}}
+ openSummaries();return true;
+}
+window.addEventListener('hashchange',function(){openSumHash()});
+window.addEventListener('load',function(){setTimeout(function(){if(location.hash.indexOf('#summaries')===0)openSumHash()},400)});
+
+/* ================= ملخصات الدروس ================= */
+let sumState={view:'units',unit:0,id:null};
+function openSummaries(){sumState={view:'units',unit:0,id:null};showView('summaries')}
+function sumLessonsOf(u){return (window.SUMMARIES||[]).filter(x=>x.unit===u)}
+function sumBackToUnits(){sumState={view:'units',unit:0,id:null};renderSummaries()}
+function sumOpenUnit(u){sumState={view:'lessons',unit:u,id:null};renderSummaries()}
+function sumOpenLesson(id){sumState={view:'lesson',unit:sumState.unit,id:id};renderSummaries()}
+function renderSummaries(){
+ const unitsEl=$('sumUnits'),lessonsEl=$('sumLessons'),pageEl=$('sumPage');
+ if(!unitsEl||!lessonsEl||!pageEl)return;
+ const data=window.SUMMARIES||[];
+ if(!data.length){unitsEl.classList.remove('hide');lessonsEl.classList.add('hide');pageEl.classList.add('hide');
+  unitsEl.innerHTML='<div class="glass rounded-2xl p-5 muted text-sm">لم تُضَف الملخصات بعد.</div>';return}
+ const v=sumState.view;
+ unitsEl.classList.toggle('hide',v!=='units');
+ lessonsEl.classList.toggle('hide',v!=='lessons');
+ pageEl.classList.toggle('hide',v!=='lesson');
+ if(v==='units')renderSumUnits();
+ else if(v==='lessons')renderSumLessons();
+ else renderSumLesson();
+}
+function renderSumUnits(){
+ const el=$('sumUnits'),data=window.SUMMARIES||[];
+ let h='<div class="hero rounded-3xl p-6 sm:p-8 text-white"><h1 class="text-2xl sm:text-3xl font-black">📖 ملخصات الدروس</h1><p class="text-teal-50 text-sm leading-7 mt-2">ملخص لكل درس من دروس الترم الأول الأحد عشر، مكتوب من كتاب الطالب: النقاط الأساسية، والمصطلحات، وأكثر الأسئلة المتوقعة، مع نطاق صفحات الدرس في الكتاب وزر طباعة.</p></div>';
+ h+='<div class="grid sm:grid-cols-2 gap-4 mt-4">';
+ UNITS.forEach((u,i)=>{
+  const ls=sumLessonsOf(i+1);
+  h+='<button onclick="sumOpenUnit('+(i+1)+')" class="glass rounded-2xl p-5 text-right hover:bg-teal-bg transition">'+
+   '<div class="text-xs font-bold text-teal-primary">'+escapeHTML(u.key)+'</div>'+
+   '<div class="font-black text-lg text-teal-dark mt-1 leading-7">'+escapeHTML(u.title)+'</div>'+
+   '<div class="text-sm muted mt-2">'+ls.length+' دروس</div>'+
+   '<div class="text-sm font-bold text-teal-primary mt-3">اختر الدرس ←</div></button>';
+ });
+ h+='</div>';
+ el.innerHTML=h;
+}
+function renderSumLessons(){
+ const el=$('sumLessons'),u=UNITS[sumState.unit-1],ls=sumLessonsOf(sumState.unit);
+ let h='<button onclick="sumBackToUnits()" class="text-sm font-bold text-teal-primary underline">→ كل الوحدات</button>'+
+  '<h1 class="text-2xl font-black text-teal-dark mt-2">'+escapeHTML(u.key)+' — '+escapeHTML(u.title)+'</h1>'+
+  '<p class="text-sm muted mt-1">اختر الدرس لعرض ملخصه وطباعته.</p><div class="space-y-3 mt-4">';
+ ls.forEach(l=>{
+  h+='<button onclick="sumOpenLesson(\''+l.id+'\')" class="w-full text-right glass rounded-2xl p-4 hover:bg-teal-bg transition flex flex-wrap items-center justify-between gap-2">'+
+   '<span><span class="block font-black text-teal-dark">'+escapeHTML(l.fullTitle)+'</span>'+
+   '<span class="block text-xs muted mt-1">صفحات الكتاب: '+escapeHTML(l.pages)+'</span></span>'+
+   '<span class="tag">'+l.sections.length+' أقسام · '+l.questions.length+' سؤالًا متوقعًا</span></button>';
+ });
+ h+='</div>';
+ el.innerHTML=h;
+}
+function renderSumLesson(){
+ const el=$('sumPage'),l=(window.SUMMARIES||[]).find(x=>x.id===sumState.id);
+ if(!l){sumState.view='units';renderSummaries();return}
+ const u=UNITS[l.unit-1];
+ let h='<div class="flex flex-wrap items-center gap-2 noprint">'+
+  '<button onclick="sumOpenUnit('+l.unit+')" class="btn border border-teal-200 text-teal-dark hover:bg-teal-bg font-bold px-3 py-2 rounded-xl text-sm">→ '+escapeHTML(u.key)+'</button>'+
+  '<button onclick="sumBackToUnits()" class="btn border border-teal-200 text-teal-dark hover:bg-teal-bg font-bold px-3 py-2 rounded-xl text-sm">كل الوحدات</button>'+
+  '<button onclick="window.print()" class="btn bg-teal-primary hover:bg-teal-light text-white font-black px-4 py-2 rounded-xl text-sm mr-auto">🖨 طباعة الملخص</button></div>';
+ h+='<div class="glass rounded-3xl p-5 sm:p-7 mt-3 sum-sheet">';
+ h+='<div class="sum-print-head border-b-2 border-teal-200 pb-3 mb-4">'+
+  '<div class="text-xs font-bold text-teal-primary">'+escapeHTML(u.key)+' — '+escapeHTML(u.title)+'</div>'+
+  '<h1 class="text-2xl sm:text-3xl font-black text-teal-dark mt-1 leading-tight">'+escapeHTML(l.fullTitle)+'</h1>'+
+  '<div class="flex flex-wrap items-center gap-2 mt-2"><span class="tag" style="background:#FEF3C7;color:#92400E">📄 صفحات الكتاب: '+escapeHTML(l.pages)+'</span>'+
+  '<span class="text-xs muted">ملخص من كتاب الدراسات الاجتماعية — الصف الثاني الإعدادي — الترم الأول ٢٠٢٦/٢٠٢٧</span></div></div>';
+ h+='<p class="sum-lead text-sm sm:text-base leading-8 bg-teal-bg border-r-4 border-teal-primary rounded-xl p-3 mb-4">'+escapeHTML(l.lead)+'</p>';
+ l.sections.forEach(sec=>{
+  h+='<div class="sum-sec mt-4"><h2 class="font-black text-lg text-teal-dark">'+escapeHTML(sec.h)+'</h2><ul class="mt-2 space-y-2 text-sm sm:text-base leading-8 list-disc pr-5">'+
+   sec.items.map(it=>'<li>'+escapeHTML(it)+'</li>').join('')+'</ul></div>';
+ });
+ h+='<div class="sum-sec mt-6"><h2 class="font-black text-lg text-teal-dark">🔑 المصطلحات والمفاهيم</h2><div class="grid sm:grid-cols-2 gap-2 mt-2">'+
+  l.terms.map(t=>'<div class="sum-term border border-teal-200 rounded-xl p-3"><div class="font-black text-teal-primary text-sm">'+escapeHTML(t.t)+'</div><div class="text-sm leading-7 mt-1">'+escapeHTML(t.d)+'</div></div>').join('')+'</div></div>';
+ h+='<div class="sum-sec mt-6"><h2 class="font-black text-lg text-teal-dark">❓ أسئلة متوقعة وإجاباتها</h2><div class="space-y-3 mt-2">'+
+  l.questions.map((q,i)=>'<div class="sum-q border border-slate-200 rounded-xl p-3"><div class="font-black text-teal-dark text-sm sm:text-base leading-7">'+(i+1)+'. '+escapeHTML(q.q)+'</div><div class="text-sm leading-7 mt-1 bg-teal-bg rounded-lg p-2"><span class="font-bold text-teal-primary">الإجابة: </span>'+escapeHTML(q.a)+'</div></div>').join('')+'</div></div>';
+ h+='<div class="text-xs muted mt-5 pt-3 border-t border-slate-200">المحتوى مأخوذ من كتاب الطالب، الدراسات الاجتماعية، الصف الثاني الإعدادي، الفصل الدراسي الأول، صفحات '+escapeHTML(l.pages)+'.</div>';
+ h+='</div>';
+ el.innerHTML=h;
 }
 </script>
 <script type="module">
