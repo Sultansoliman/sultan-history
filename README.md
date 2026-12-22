@@ -7,11 +7,11 @@
 - `index.html` — التطبيق نفسه (يُفتح من رابط GitHub Pages، وليس من صفحة عرض الكود).
 - `summaries-data.js` — محتوى «ملخصات الدروس»: الدروس الأحد عشر بنقاطها ومصطلحاتها وأسئلتها المتوقعة.
 - `images/` — صور الخرائط التي تشير إليها أسئلة الخريطة بمسارات نسبية.
-- `social-studies-question-bank-with-maps.xlsx` — **ملف البنك الأساسي**: استيراد واحد يعطي 810 أسئلة (339 اختيار من متعدد، 82 صح أو خطأ، 47 إكمال بكلمات الصندوق، 336 إجابة قصيرة، 6 خرائط).
+- `social-studies-question-bank-with-maps.xlsx` — **ملف البنك الأساسي**: استيراد واحد يعطي 812 سؤالًا (339 اختيار من متعدد، 82 صح أو خطأ، 47 إكمال بكلمات الصندوق، 336 إجابة قصيرة، 8 خرائط).
 - `social-studies-question-bank-535-with-maps.xlsx` — النسخة السابقة من البنك (535 سؤالًا) محفوظة كما هي للمقارنة والرجوع.
 - `social-studies-question-bank-102-with-maps.xlsx` — نسخة أقدم (102 سؤال).
 - `social-studies-question-bank-prep2-term1-c04ee470.xlsx` — البنك النصي القديم (96 سؤالًا).
-- `maps-answer-sheet.xlsx` — أسئلة الخرائط وحدها (6 أسئلة).
+- `maps-answer-sheet.xlsx` — أسئلة الخرائط وحدها (8 أسئلة).
 
 - كل درس فيه الآن **جداول تلخيصية ورسوم توضيحية** إلى جانب النقاط: جداول مقارنة (مثل نسب إنتاج المعادن، ومظاهر السطح، وأنظمة الغابات)، ورسوم بالأعمدة للنسب والأرقام، ومخططات تدفق للمراحل والأسباب والنتائج، ومخططات شجرية للعوامل والأهمية.
 - الجداول والرسوم كلها من أرقام الدرس ومعلوماته نفسها، وتظهر في مكانها المناسب بين أقسام الدرس.
@@ -47,7 +47,7 @@ PY
 - 785 سؤالًا من كتاب الطالب (نسخة الوزارة) 2026/2027، ولكل سؤال رقم الصفحة المطبوعة، والدرس مذكور في عمود «ملاحظات المراجعة».
 - 25 سؤالًا من أوراق امتحانات ومذكرات مطابقة للمنهج الحالي: نماذج اختبارات شهر نوفمبر 2026/2027 من سلاح التلميذ، ونماذج الامتحانات الشاملة 2026/2027 من الملتقي. اسم الورقة والسنة مكتوب في عمود «المصدر» لكل سؤال، وصفحة الكتاب التي وردت فيها المعلومة.
 - أُسقطت الأسئلة التي تخص منهج «الوطن العربي» القديم أو لا ترد معلوماتها في كتاب الطالب الحالي.
-- أسئلة الخريطة الستة تعتمد على صور مجلد `images` نفسها، وكلها من خرائط الدروس في كتاب الطالب.
+- أسئلة الخريطة الثمانية تعتمد على صور مجلد `images` نفسها، وكلها من خرائط الدروس في كتاب الطالب.
 
 ## الدفعة المقالية (275 سؤالًا)
 
@@ -59,10 +59,10 @@ PY
 
 ## توزيع البنك
 
-- الأنواع: 339 اختيار من متعدد، 82 صح أو خطأ، 47 إكمال بكلمات الصندوق، 336 إجابة قصيرة، 6 خرائط.
-- الوحدات: الأولى 148، الثانية 305، الثالثة 209، الرابعة 148.
-- الصعوبة: 132 سهل، 532 متوسط، 146 صعب.
-- المهارات: 422 تاريخ، 310 جغرافيا، 62 فهم واستنتاج، 16 خرائط ورسوم.
+- الأنواع: 339 اختيار من متعدد، 82 صح أو خطأ، 47 إكمال بكلمات الصندوق، 336 إجابة قصيرة، 8 خرائط.
+- الوحدات: الأولى 148، الثانية 305، الثالثة 211، الرابعة 148.
+- الصعوبة: 132 سهل، 534 متوسط، 146 صعب.
+- المهارات: 422 تاريخ، 310 جغرافيا، 62 فهم واستنتاج، 18 خرائط ورسوم.
 
 ## التدريب على وزن الورقة
 
@@ -107,3 +107,10 @@ PY
 - The 2026/2027 book carries 18 study maps; the bank had questions for five of them. Added `MAP-06` for the book's own energy map, printed p19 (PDF 20), خريطة (٥) توزيع أهم مصادر الطاقة في قارتي آسيا وأوروبا: five numbered symbols, answers taken from the map's own legend — طاقة شمسية، غاز طبيعي، فحم، طاقة الرياح، طاقة كهرومائية.
 - `images/map-energy.png` is a crop of the book's map with five numbered badges. Each badge is joined by a short leader line to a thin red ring drawn around the exact symbol the number refers to, so a symbol of another type standing nearby cannot be mistaken for the answer (the energy map has coal circles, oil crosses, gas asterisks, solar dots, wind asterisks and hydro dots close together). The legend is kept in the crop because the answers come from it.
 - The map keeps the book's printed region names; only the numbered symbols are added.
+
+## Two more map questions added (2026-12-22)
+
+- `MAP-07` — the book's forests map, printed p58 (PDF 59), خريطة (١) توزيع نظم الغابات. Five numbered belts answered from the map's own legend: الصنوبرية، النفضية، غابات البحر المتوسط، الموسمية، المدارية المطيرة.
+- `MAP-08` — the book's grasslands and deserts map, printed p64 (PDF 65), خريطة (٢) توزيع نظم الحشائش ونظم الصحاري. Five belts: حشائش التندرا، الإستبس، السافانا، الصحاري المعتدلة، الصحاري الحارة.
+- Both use the same convention as `MAP-06`: the book's own map and legend, a red ring around the exact region each number refers to, and a short leader line to the numbered badge. Region colours were read from the map itself and matched to the legend swatches before the key was written.
+- The pale `نظام الصحاري الباردة` belt was left out of `MAP-08` on purpose: it is nearly white on a white page, so a student could not fairly be asked to find it.
