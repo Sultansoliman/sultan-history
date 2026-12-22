@@ -43,6 +43,7 @@ input,select,textarea{font-size:16px}
 .sum-fig{margin:16px 0 8px;border:1px solid #d9e7e7;border-radius:14px;background:#fff;padding:10px 12px;break-inside:avoid;page-break-inside:avoid}
 .sum-fig-cap{font-weight:900;color:#043A3B;font-size:.97rem;margin-bottom:8px;display:block}
 .sum-fig-note{font-size:.8rem;color:#64748b;margin-top:6px;line-height:1.7}
+.sum-fig-img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #d9e7e7;background:#fff}
 .sum-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .sum-tbl{width:100%;border-collapse:collapse;font-size:.94rem;line-height:1.75;min-width:430px}
 .sum-tbl th{background:#EAF4F4;color:#043A3B;font-weight:900;padding:7px 8px;border:1px solid #cfe0e0;text-align:right;vertical-align:top}
@@ -1248,6 +1249,11 @@ function sumFigHTML(kind,x){
   const head='<thead><tr>'+(x.head||[]).map(c=>'<th>'+escapeHTML(c)+'</th>').join('')+'</tr></thead>';
   const body='<tbody>'+(x.rows||[]).map(r=>'<tr>'+r.map((c,i)=>'<td data-label="'+escapeHTML((x.head||[])[i]||'')+'"'+(i===0?' class="sum-tbl-k"':'')+'>'+escapeHTML(c)+'</td>').join('')+'</tr>').join('')+'</tbody>';
   return '<figure class="sum-fig sum-tbl-fig">'+cap+'<div class="sum-tbl-wrap"><table class="sum-tbl">'+head+body+'</table></div>'+note+'</figure>';
+ }
+ if(x.kind==='img'){
+  const src=String(x.src||'');
+  if(!src)return '';
+  return '<figure class="sum-fig sum-img-fig">'+cap+'<img class="sum-fig-img" src="'+escapeHTML(src)+'" alt="'+escapeHTML(x.title||'')+'" loading="lazy">'+note+'</figure>';
  }
  if(x.kind==='bars'){
   const series=x.series||[{name:''}];
