@@ -7,7 +7,7 @@
 - `index.html` — التطبيق نفسه (يُفتح من رابط GitHub Pages، وليس من صفحة عرض الكود).
 - `summaries-data.js` — محتوى «ملخصات الدروس»: الدروس الأحد عشر بنقاطها ومصطلحاتها وأسئلتها المتوقعة.
 - `images/` — صور الخرائط التي تشير إليها أسئلة الخريطة بمسارات نسبية.
-- `social-studies-question-bank-with-maps.xlsx` — **ملف البنك الأساسي**: استيراد واحد يعطي 810 أسئلة (339 اختيار من متعدد، 82 صح أو خطأ، 47 إكمال بكلمات الصندوق، 336 إجابة قصيرة، 6 خرائط).
+- `social-studies-question-bank-with-maps.xlsx` — **ملف البنك الأساسي**: استيراد واحد يعطي 809 أسئلة (339 اختيار من متعدد، 82 صح أو خطأ، 47 إكمال بكلمات الصندوق، 336 إجابة قصيرة، 5 خرائط).
 - `social-studies-question-bank-535-with-maps.xlsx` — النسخة السابقة من البنك (535 سؤالًا) محفوظة كما هي للمقارنة والرجوع.
 - `social-studies-question-bank-102-with-maps.xlsx` — نسخة أقدم (102 سؤال).
 - `social-studies-question-bank-prep2-term1-c04ee470.xlsx` — البنك النصي القديم (96 سؤالًا).
@@ -47,7 +47,7 @@ PY
 - 785 سؤالًا من كتاب الطالب (نسخة الوزارة) 2026/2027، ولكل سؤال رقم الصفحة المطبوعة، والدرس مذكور في عمود «ملاحظات المراجعة».
 - 25 سؤالًا من أوراق امتحانات ومذكرات مطابقة للمنهج الحالي: نماذج اختبارات شهر نوفمبر 2026/2027 من سلاح التلميذ، ونماذج الامتحانات الشاملة 2026/2027 من الملتقي. اسم الورقة والسنة مكتوب في عمود «المصدر» لكل سؤال، وصفحة الكتاب التي وردت فيها المعلومة.
 - أُسقطت الأسئلة التي تخص منهج «الوطن العربي» القديم أو لا ترد معلوماتها في كتاب الطالب الحالي.
-- أسئلة الخريطة الستة تعتمد على صور مجلد `images` نفسها.
+- أسئلة الخريطة الخمسة تعتمد على صور مجلد `images` نفسها، وكلها من خرائط الدروس في كتاب الطالب.
 
 ## الدفعة المقالية (275 سؤالًا)
 
@@ -59,10 +59,10 @@ PY
 
 ## توزيع البنك
 
-- الأنواع: 339 اختيار من متعدد، 82 صح أو خطأ، 47 إكمال بكلمات الصندوق، 336 إجابة قصيرة، 6 خرائط.
-- الوحدات: الأولى 148، الثانية 305، الثالثة 209، الرابعة 148.
+- الأنواع: 339 اختيار من متعدد، 82 صح أو خطأ، 47 إكمال بكلمات الصندوق، 336 إجابة قصيرة، 5 خرائط.
+- الوحدات: الأولى 147، الثانية 305، الثالثة 209، الرابعة 148.
 - الصعوبة: 132 سهل، 532 متوسط، 146 صعب.
-- المهارات: 422 تاريخ، 310 جغرافيا، 62 فهم واستنتاج، 16 خرائط ورسوم.
+- المهارات: 422 تاريخ، 310 جغرافيا، 62 فهم واستنتاج، 15 خرائط ورسوم.
 
 ## التدريب على وزن الورقة
 
@@ -95,3 +95,9 @@ PY
 
 - Verified in the live term exam: across all 18 questions there is no model answer, no explanation, no correction, no score, no teacher-only block and no listening script — only the timer, the answered count and the paper's own marks. The result, per-section marks and model answers appear only after Submit.
 - Added `#exam .teacher-only,#exam .t-only{display:none!important}` as a guard, so a teacher-only block can never render inside a paper even for the teacher role.
+
+## Map question removed after curriculum check (2026-12-22)
+
+- Verified against the 2026/2027 ministry student book (`2026_2027/Prepratory/Prepratory2/Term1/StudentBook/Social_studies_prep2_t1.pdf`, 106 pages) that no lesson contains a map of Egypt and the Nile, and that the unit's own maps are of Asia, Europe, the Near East and their ecosystems.
+- Removed `MAP-06` ("خريطة مصر والنيل" — delta, Aswan, Red Sea, Mediterranean, Sinai). That is Grade 7 Africa/Egypt content, not in this book, and its stated page range 26–30 holds the end of the Unit 1 assessment and the Unit 2 opening with a map of Asia. `images/map-nile.png` and its rows in `maps-answer-sheet.xlsx` went with it.
+- The remaining five map questions were checked item by item against the maps in the book: Ural/Caspian/Tibet/Everest/Volga; Gibraltar/Bosphorus/Black Sea/Danube/Mediterranean; Nile/Tigris/Euphrates/Yemen/Red Sea; ecosystem belts; Balkans/Greece/Italy/Rhine/Aegean.

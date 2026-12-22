@@ -1,8 +1,7 @@
 {
  "app": "sultan-history",
  "file": "social-studies-question-bank-with-maps.xlsx",
- "sha256": "d2e2cef7593e1b90af4e8e19738731dcdd9603ad33d7b9883bd21b2cba90db9b",
- "bytes": 197950,
- "updated": "2026-12-22",
- "note": "Auto-generated. Update this file whenever the bank xlsx changes."
+ "sha256": "3ca4a4ea29c607181aaccca516456a3432ce9d41d41106b6e35ed70a3dcf6c49",
+ "bytes": 197785,
+ "updated": "2026-12-22"
 }
