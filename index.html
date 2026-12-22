@@ -57,9 +57,11 @@ tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#
     <div class="flex flex-wrap gap-3 pt-2">
      <button onclick="openSetup('adaptive')" class="btn bg-amber-400 hover:bg-amber-300 text-teal-dark font-black px-6 py-3 rounded-2xl">🎯 اختبار تكيفي</button>
      <button onclick="showView('setup')" class="btn bg-white/10 hover:bg-white/20 border border-white/20 font-bold px-6 py-3 rounded-2xl">⚙️ تخصيص اختبار</button>
+     <button onclick="openTermExam()" class="btn bg-white text-teal-dark hover:bg-teal-bg font-black px-6 py-3 rounded-2xl">📝 اختبار الترم</button>
     </div>
    </div>
   </div>
+  <div id="examResume" class="hide"></div>
   <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
    <div class="glass rounded-2xl p-5"><div class="text-sm muted">إجمالي الأسئلة</div><div id="statQuestions" class="text-3xl font-black text-teal-dark mt-1">0</div></div>
    <div class="glass rounded-2xl p-5"><div class="text-sm muted">الاختبارات المكتملة</div><div id="statAttempts" class="text-3xl font-black text-teal-dark mt-1">0</div></div>
@@ -77,6 +79,7 @@ tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#
    <div class="glass rounded-2xl p-5">
     <h2 class="font-black text-xl text-teal-dark mb-3">🧭 ابدأ التدريب</h2>
     <div class="space-y-2">
+     <button onclick="openTermExam()" class="w-full text-right border-2 border-amber-300 bg-amber-50 hover:bg-amber-100 rounded-xl p-3 font-black">📝 اختبار الترم (ورقة كاملة 30 درجة)</button>
      <button onclick="startQuiz({mode:'all'})" class="w-full text-right border border-slate-200 hover:bg-teal-bg rounded-xl p-3 font-bold">اختبار من البنك بالكامل</button>
      <button onclick="startQuiz({mode:'balanced'})" class="w-full text-right border border-slate-200 hover:bg-teal-bg rounded-xl p-3 font-bold">اختبار متوازن حسب أوزان المهارات</button>
      <button onclick="showView('setup')" class="w-full text-right border border-slate-200 hover:bg-teal-bg rounded-xl p-3 font-bold">اختبار حسب الوحدة والنوع</button>
@@ -101,6 +104,24 @@ tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#
  </section>
 
  <section id="setup" class="hide max-w-2xl mx-auto">
+<div id="termCard" class="glass rounded-3xl p-6 sm:p-8 space-y-4 border-2 border-amber-300 mb-5">
+ <div class="flex flex-wrap items-start justify-between gap-3">
+  <div><span class="tag" style="background:#FEF3C7;color:#92400E">ورقة امتحان كاملة</span><h2 class="text-2xl font-black text-teal-dark mt-2">📝 اختبار الترم</h2></div>
+  <div id="termSummary" class="text-xs font-bold muted"></div>
+ </div>
+ <p class="text-sm leading-7 muted">محاكاة كاملة لورقة آخر الترم على المواصفات الرسمية: 30 درجة، أربعة أسئلة، ساعتان، وبنفس ترتيب الورقة. لا تظهر أي إجابة أو تصحيح أو تلميح قبل التسليم.</p>
+ <ul class="text-sm leading-8 space-y-1">
+  <li>🗺 <b>السؤال الأول:</b> خريطة أو صورة أثرية بعناصر مرقّمة — 4 إلى 5 درجات.</li>
+  <li>🔤 <b>السؤال الثاني:</b> اختيار من متعدد — 30% من الدرجة (9 درجات في الورقة الكاملة).</li>
+  <li>✍ <b>السؤال الثالث والرابع:</b> إجابات قصيرة — بقية الدرجة (70% مع سؤال الخريطة).</li>
+  <li>⚖️ <b>أوزان الوحدات:</b> 6 / 11 / 8 / 5 درجات.</li>
+  <li>⏱ <b>الزمن:</b> ساعتان بمؤقّت ظاهر، والتسليم المبكر مسموح.</li>
+  <li>🔀 <b>التنقل:</b> حر بين كل الأسئلة، ويمكنك تغيير أي إجابة قبل التسليم.</li>
+ </ul>
+ <div id="termReady"></div>
+ <div class="flex flex-wrap gap-3"><button id="termStart" onclick="startTermExam()" class="btn flex-1 bg-teal-primary hover:bg-teal-light text-white font-black py-3 rounded-xl">ابدأ ورقة الترم</button></div>
+ <div id="termResume" class="hide"></div>
+</div>
   <div class="glass rounded-3xl p-6 sm:p-8 space-y-5">
    <div><span class="tag">إعداد الاختبار</span><h2 class="text-2xl font-black text-teal-dark mt-2">خصص تدريبك</h2></div>
    <div class="grid sm:grid-cols-2 gap-4">
@@ -148,6 +169,46 @@ tailwind.config={theme:{extend:{colors:{cream:{50:'#FCFBF7',100:'#F8F5EC',200:'#
    <div class="flex flex-wrap gap-3"><button onclick="showView('dashboard')" class="btn flex-1 bg-teal-primary text-white font-bold p-3 rounded-xl">العودة للرئيسية</button><button onclick="startQuiz({mode:'mistakes'})" class="btn flex-1 border border-teal-300 text-teal-dark font-bold p-3 rounded-xl">تدرب على أخطاء هذا الاختبار</button></div>
   </div>
  </section>
+<section id="exam" class="hide max-w-3xl mx-auto space-y-4">
+ <div class="glass rounded-2xl p-4 sticky top-24 z-30">
+  <div class="flex flex-wrap justify-between gap-3 items-center">
+   <div class="flex items-center gap-2">
+    <span class="text-2xl">⏱</span>
+    <div><div id="examClock" class="font-outfit font-black text-xl text-teal-dark ltr">02:00:00</div><div class="text-xs muted">الوقت المتبقي من ساعتين</div></div>
+   </div>
+   <div class="text-sm font-bold text-teal-dark"><span id="examAnswered">0</span> / <span id="examCount">0</span> تمت الإجابة</div>
+   <button onclick="submitExam(false)" class="btn bg-amber-400 hover:bg-amber-300 text-teal-dark font-black px-4 py-2.5 rounded-xl">تسليم الورقة</button>
+  </div>
+  <div class="progress mt-3"><span id="examClockBar" style="width:100%"></span></div>
+ </div>
+ <div class="glass rounded-2xl p-4">
+  <div class="flex justify-between items-center gap-2 mb-2"><span id="examSection" class="tag"></span><button onclick="leaveExam()" class="text-red-600 text-xs font-bold">إنهاء والخروج</button></div>
+  <div id="examNav" class="space-y-2"></div>
+ </div>
+ <div class="glass rounded-3xl p-5 sm:p-8 space-y-5">
+  <div class="flex flex-wrap gap-2 items-center"><span id="examItemNo" class="tag"></span><span id="examItemMarks" class="tag" style="background:#FEF3C7;color:#92400E"></span></div>
+  <h2 id="examText" dir="auto" class="text-xl sm:text-2xl font-extrabold leading-10"></h2>
+  <div id="examArea" class="space-y-3"></div>
+  <div class="flex flex-wrap gap-3 pt-2"><button id="examPrev" class="btn border border-slate-300 px-5 py-3 rounded-xl">→ السابق</button><button id="examNext" class="btn flex-1 bg-teal-primary hover:bg-teal-light text-white font-black py-3 rounded-xl">السؤال التالي ←</button></div>
+ </div>
+</section>
+
+<section id="examResult" class="hide max-w-3xl mx-auto">
+ <div class="glass rounded-3xl p-6 sm:p-8 space-y-5">
+  <div class="text-center space-y-2">
+   <div class="text-4xl">📄</div>
+   <h2 class="text-2xl font-black text-teal-dark">نتيجة اختبار الترم</h2>
+   <div class="text-5xl font-black text-teal-primary"><span id="termScore">0</span><span class="text-2xl">/30</span></div>
+   <div id="termPercent" class="text-lg font-bold text-teal-primary"></div>
+   <p id="termResultSummary" class="muted text-sm leading-7"></p>
+  </div>
+  <div id="termSections" class="grid sm:grid-cols-2 gap-3"></div>
+  <div><h3 class="font-black text-lg text-teal-dark mb-2">توزيع الدرجات على الوحدات</h3><div id="termUnits"></div></div>
+  <div id="termReview" class="space-y-2"></div>
+  <div class="flex flex-wrap gap-3"><button onclick="openTermExam()" class="btn flex-1 bg-teal-primary text-white font-bold p-3 rounded-xl">اختبار ترم جديد</button><button onclick="showView('dashboard')" class="btn flex-1 border border-teal-300 text-teal-dark font-bold p-3 rounded-xl">العودة للرئيسية</button></div>
+ </div>
+</section>
+
 <section id="people" class="hide space-y-5">
  <div class="glass rounded-2xl p-5"><h2 id="pTitle" class="font-black text-xl text-teal-dark mb-2">الطلاب</h2>
   <p class="text-sm muted mb-3">أضف الحسابات، كل سطر: <b>الاسم , اسم المستخدم , كلمة السر</b> (اسم المستخدم حروف إنجليزية وأرقام من 3 إلى 20، وكلمة السر 6 أحرف أو أكثر).</p>
@@ -191,7 +252,7 @@ function isImageRef(v){const s=String(v||'').trim();if(!s)return false;
  return /\.(png|jpe?g|webp|gif|svg)(\?|#|$)/i.test(s)}
 function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function norm(v){return String(v??'').replace(/\u0640/g,'').replace(/[أإآ]/g,'ا').replace(/\s+/g,' ').trim().toLowerCase()}
-function showView(name){if(window.ROLE==='admin'&&['dashboard','setup','quiz','result'].includes(name))name='people';['dashboard','setup','quiz','result','people','release'].forEach(v=>$(v).classList.toggle('hide',v!==name));if(name==='people'&&window.renderPeople)renderPeople();if(name==='release'&&window.renderRelease)renderRelease();if(name==='dashboard')renderDashboard();if(name==='setup')prepareSetup();window.scrollTo({top:0,behavior:'smooth'})}
+function showView(name){if(window.ROLE==='admin'&&['dashboard','setup','quiz','result'].includes(name))name='people';['dashboard','setup','quiz','result','exam','examResult','people','release'].forEach(v=>$(v).classList.toggle('hide',v!==name));if(name==='people'&&window.renderPeople)renderPeople();if(name==='release'&&window.renderRelease)renderRelease();if(name==='dashboard')renderDashboard();if(name==='setup')prepareSetup();window.scrollTo({top:0,behavior:'smooth'})}
 const UNITS=[{key:'الوحدة الأولى',title:'الملامح الطبيعية لقارتي آسيا وأوروبا'},{key:'الوحدة الثانية',title:'الحضارات القديمة في قارة آسيا وعلاقتها بمصر'},{key:'الوحدة الثالثة',title:'النظم البيئية في قارتي آسيا وأوروبا'},{key:'الوحدة الرابعة',title:'الحضارات القديمة في قارة أوروبا وعلاقتها بمصر'}];
 const UNIT_KEYS=UNITS.map(x=>x.key);
 const SKILLS=['جغرافيا','تاريخ','خرائط ورسوم','فهم واستنتاج'];
@@ -223,7 +284,7 @@ function renderDashboard(){
  setWT(withText());
  const units=unitList();
  $('unitProgress').innerHTML=units.length?units.map(u=>{const qs=bank.filter(q=>q.unit===u);let seen=0,correct=0;qs.forEach(q=>{let s=qStats[q.id];if(s){seen+=s.seen||0;correct+=s.correct||0}});let p=seen?Math.round(correct/seen*100):0;return `<div class="border border-slate-200 rounded-xl p-3"><div class="flex justify-between font-bold text-sm"><span dir="auto">${escapeHTML(unitLong(u))}</span><span>${seen?p+'%':'لم يُختبر بعد'}</span></div><div class="progress mt-2"><span style="width:${p}%"></span></div><div class="text-xs muted mt-2">${qs.length} سؤال • ${seen} إجابة مسجلة</div></div>`}).join(''):'<p class="muted text-sm">ستظهر إحصاءات الوحدات بعد تحميل البنك وحل بعض الاختبارات.</p>';
- $('history').innerHTML=history.length?`<div class="space-y-2">${history.slice(0,8).map(h=>`<div class="flex justify-between gap-3 border-b border-slate-100 py-2"><span>${escapeHTML(h.date)} • ${h.total} سؤال</span><b class="${h.percent>=50?'text-teal-primary':'text-red-600'}">${h.percent}%</b></div>`).join('')}</div>`:'لا توجد محاولات حتى الآن.';
+ $('history').innerHTML=history.length?`<div class="space-y-2">${history.slice(0,8).map(h=>`<div class="flex justify-between gap-3 border-b border-slate-100 py-2"><span>${escapeHTML(h.date)} • ${h.mode==='term'?('اختبار الترم • '+h.score+'/'+h.outOf):h.total+' سؤال'}</span><b class="${h.percent>=50?'text-teal-primary':'text-red-600'}">${h.percent}%</b></div>`).join('')}</div>`:'لا توجد محاولات حتى الآن.';
  renderProgress();
 }
 function renderProgress(){
@@ -241,12 +302,13 @@ function renderProgress(){
   if(history.length>=4){const a=history.slice(0,3),b=history.slice(3,6),av=x=>x.reduce((s,y)=>s+y.percent,0)/x.length,d=Math.round(av(a)-av(b));f+=`<div class="text-xs mt-2 ${d>=0?'text-green-700':'text-red-600'}">${d>=3?'📈 تحسّن +'+d+'% عن اختباراتك السابقة':d<=-3?'📉 تراجع '+d+'% عن اختباراتك السابقة — راجع الأخطاء':'↔ مستواك مستقر'}</div>`}
  }
  $('focusBox').innerHTML=f;
+ renderExamResume();
 }
 function prepareSetup(){
  const ul=unitList(),opt=ul.map(u=>`<option>${escapeHTML(unitName(u))}</option>`).join('');$('unitFrom').innerHTML=opt;$('unitTo').innerHTML=opt;if(ul.length)$('unitTo').selectedIndex=Math.min(2,ul.length-1);
  $('unitChecks').innerHTML=ul.map(u=>`<label class="flex items-center gap-1 border border-slate-300 rounded-lg px-3 py-1.5 bg-white text-sm"><input type="checkbox" value="${escapeHTML(u)}" checked> <span dir="auto">${escapeHTML(unitLong(u))}</span></label>`).join('');
  $('skillFilter').innerHTML='<option value="all">كل المهارات</option>'+Object.keys(skillStats()).map(k=>`<option value="${escapeHTML(k)}">${escapeHTML(k)}</option>`).join('');
- $('setupHint').textContent=`المتاح حاليًا: ${bank.length} سؤال.`;setWT(withText());
+ $('setupHint').textContent=`المتاح حاليًا: ${bank.length} سؤال.`;setWT(withText());prepareTermCard();
 }
 function cell(row,...names){for(const n of names){if(Object.prototype.hasOwnProperty.call(row,n)&&row[n]!==undefined&&row[n]!==null&&String(row[n]).trim()!=='')return row[n]}return ''}
 function parseUnit(v){return unitKey(v)}
@@ -583,10 +645,333 @@ function finishQuiz(){
  history.unshift({date:new Date().toLocaleString('ar-EG'),ts:Date.now(),total,correct,percent,mode:quiz.mode});history=history.slice(0,100);save(KEYS.history,history);showView('result');
 }
 function quitQuiz(){if(confirm('هل تريد إنهاء الاختبار دون حفظ نتيجة؟')){quiz=null;showView('dashboard')}}
-function loadBankOnStartup(){loadData();bank.forEach(q=>{q.skill=q.skill||'عام'});renderDashboard()}
+function loadBankOnStartup(){loadData();bank.forEach(q=>{q.skill=q.skill||'عام'});restoreExamState();renderDashboard()}
 $('excelFile').addEventListener('change',importExcel);
 $('questionText').setAttribute('dir','auto');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-skill]');if(b)startQuiz({mode:'adaptive',skill:b.dataset.skill})});
+/* ==================== اختبار الترم: ورقة كاملة على مواصفات آخر الترم ==================== */
+const TERM={key:'ss_exam_v1',minutes:120,marks:30,unitTargets:[6,11,8,5],shortCount:8,shortMarks:2,mapMin:4,mapMax:5};
+let exam=null,examTimer=null,termDraft=null;
+
+function termPools(){
+ const mcq={},short={},maps=[];
+ bank.forEach(q=>{
+  const u=unitKey(q.unit);
+  if(UNIT_KEYS.indexOf(u)<0)return;
+  if(q.type==='mcq'&&Array.isArray(q.options)&&q.options.filter(Boolean).length>=3)(mcq[u]=mcq[u]||[]).push(q);
+  else if(q.type==='short'&&q.answerText)(short[u]=short[u]||[]).push(q);
+  else if(q.type==='image'){const n=(q.marks||[]).length;if(n>=TERM.mapMin&&n<=TERM.mapMax)maps.push(q)}
+ });
+ return {mcq,short,maps};
+}
+function termAllocate(mapUnit,mapMarks,mcqCount,shortAvail,mcqAvail){
+ const opts=UNIT_KEYS.map((u,i)=>{
+  const need=TERM.unitTargets[i]-(u===mapUnit?mapMarks:0),arr=[];
+  const maxS=Math.min(shortAvail[u]||0,TERM.shortCount),maxM=Math.min(mcqAvail[u]||0,mcqCount);
+  for(let s=0;s<=maxS;s++)for(let m=0;m<=maxM;m++)arr.push({u,s,m,cost:Math.abs(2*s+m-need)});
+  return arr;
+ });
+ let states=new Map([['0|0',{cost:0,allocs:[[]]}]]);
+ for(const list of opts){
+  const next=new Map();
+  for(const [k,st] of states){
+   const parts=k.split('|'),s0=Number(parts[0]),m0=Number(parts[1]);
+   for(const o of list){
+    const s=s0+o.s,m=m0+o.m;
+    if(s>TERM.shortCount||m>mcqCount)continue;
+    const key=s+'|'+m,cost=st.cost+o.cost,add=st.allocs.map(a=>a.concat([o]));
+    let cur=next.get(key);
+    if(!cur)next.set(key,{cost,allocs:add});
+    else if(cost<cur.cost){cur.cost=cost;cur.allocs=add}
+    else if(cost===cur.cost&&cur.allocs.length<24)cur.allocs=cur.allocs.concat(add);
+   }
+  }
+  states=next;
+ }
+ return states.get(TERM.shortCount+'|'+mcqCount)||{cost:Infinity,allocs:[]};
+}
+function buildTermPaper(){
+ const pools=termPools(),issues=[];
+ const mcqTotal=UNIT_KEYS.reduce((a,u)=>a+((pools.mcq[u]||[]).length),0);
+ const shortTotal=UNIT_KEYS.reduce((a,u)=>a+((pools.short[u]||[]).length),0);
+ if(!pools.maps.length)issues.push('البنك لا يحتوي سؤال خريطة أو صورة أثرية بعناصر مرقّمة من 4 إلى 5 عناصر، وهو أول سؤال في الورقة.');
+ if(shortTotal<TERM.shortCount)issues.push('البنك به '+shortTotal+' سؤال إجابة قصيرة، والورقة تحتاج '+TERM.shortCount+' أسئلة.');
+ const mapQ=pools.maps.length?shuffle(pools.maps)[0]:null;
+ const mapMarks=mapQ?(mapQ.marks||[]).length:0;
+ const mcqCount=mapQ?TERM.marks-mapMarks-TERM.shortCount*TERM.shortMarks:0;
+ if(mapQ&&mcqTotal<mcqCount)issues.push('البنك به '+mcqTotal+' سؤال اختيار من متعدد، والورقة تحتاج '+mcqCount+' أسئلة.');
+ if(!mapQ||issues.length)return {ok:false,issues,mapMarks,mcqCount};
+ const shortAvail={},mcqAvail={};
+ UNIT_KEYS.forEach(u=>{shortAvail[u]=(pools.short[u]||[]).length;mcqAvail[u]=(pools.mcq[u]||[]).length});
+ const alloc=termAllocate(unitKey(mapQ.unit),mapMarks,mcqCount,shortAvail,mcqAvail);
+ if(!alloc.allocs.length)return {ok:false,issues:issues.concat(['لا يمكن توزيع درجات الوحدات على البنك الحالي دون إنقاص الورقة.']),mapMarks,mcqCount};
+ const pick=alloc.allocs[Math.floor(Math.random()*alloc.allocs.length)];
+ let n=0;
+ const mk=(q,marks)=>({key:'it'+(++n),qid:q.id,type:q.type,marks,unit:unitKey(q.unit),q});
+ const sections=[{key:'q1',title:'السؤال الأول: اقرأ الخريطة أو الصورة وأجب',marks:mapMarks,items:[mk(mapQ,mapMarks)]}];
+ const mcqItems=[],shortItems=[];
+ pick.forEach(a=>{
+  shuffle(pools.mcq[a.u]||[]).slice(0,a.m).forEach(q=>mcqItems.push(mk(q,1)));
+  shuffle(pools.short[a.u]||[]).slice(0,a.s).forEach(q=>shortItems.push(mk(q,TERM.shortMarks)));
+ });
+ sections.push({key:'q2',title:'السؤال الثاني: اختر الإجابة الصحيحة',marks:mcqItems.reduce((a,i)=>a+i.marks,0),items:shuffle(mcqItems)});
+ const sh=shuffle(shortItems),half=Math.ceil(sh.length/2);
+ sections.push({key:'q3',title:'السؤال الثالث: أجب عن الأسئلة القصيرة',marks:sh.slice(0,half).reduce((a,i)=>a+i.marks,0),items:sh.slice(0,half)});
+ sections.push({key:'q4',title:'السؤال الرابع: أجب عن الأسئلة القصيرة',marks:sh.slice(half).reduce((a,i)=>a+i.marks,0),items:sh.slice(half)});
+ n=0;sections.forEach(s=>s.items.forEach(it=>{it.key='it'+(++n)}));
+ return {ok:true,issues:[],paper:{sections,mapMarks,mcqCount,deviation:alloc.cost,allocation:pick,createdAt:Date.now()}};
+}
+function termUnitTotals(paper){
+ const o={};UNIT_KEYS.forEach(u=>o[u]=0);
+ paper.sections.forEach(s=>s.items.forEach(it=>{o[it.unit]=(o[it.unit]||0)+it.marks}));
+ return o;
+}
+function prepareTermCard(){
+ const box=$('termReady'),btn=$('termStart'),res=$('termResume'),sum=$('termSummary');
+ if(!box||!btn)return;
+ const r=buildTermPaper();termDraft=r.ok?r.paper:null;
+ if(r.ok){
+  const dist=termUnitTotals(r.paper);
+  const lines=UNIT_KEYS.map((u,i)=>`${unitLong(u)}: <b>${dist[u]}</b> من ${TERM.unitTargets[i]}`).join(' • ');
+  const dev=r.paper.deviation?`<div class="text-xs mt-1 text-amber-800">أقرب توزيع ممكن لبنكك يختلف عن الأوزان الرسمية بفارق ${r.paper.deviation} درجة.</div>`:'';
+  box.innerHTML=`<div class="rounded-xl bg-green-50 border border-green-200 p-3 text-sm leading-7"><b>البنك جاهز لبناء ورقة كاملة.</b><div class="mt-1">الورقة: خريطة/صورة ${r.paper.mapMarks} درجة • ${r.paper.mcqCount} اختيار من متعدد • ${TERM.shortCount} إجابة قصيرة × ${TERM.shortMarks} = <b>${TERM.marks}</b> درجة.</div><div class="mt-1">توزيع الوحدات: ${lines}</div>${dev}</div>`;
+  btn.disabled=false;btn.classList.remove('opacity-50');
+  if(sum)sum.textContent='جاهز: '+TERM.marks+' درجة • '+TERM.minutes/60+' ساعة';
+ }else{
+  box.innerHTML=`<div class="rounded-xl bg-red-50 border border-red-200 p-3 text-sm leading-7"><b>البنك الحالي لا يكفي لبناء ورقة الترم.</b><ul class="list-disc pr-5 mt-1">${r.issues.map(i=>'<li>'+escapeHTML(i)+'</li>').join('')}</ul><p class="mt-1">لن يُنشئ التطبيق ورقة ناقصة. حدّث البنك من زر «تحديث بنك Excel» ثم أعد المحاولة.</p></div>`;
+  btn.disabled=true;btn.classList.add('opacity-50');
+  if(sum)sum.textContent='البنك غير مكتمل';
+ }
+ if(res){
+  if(exam&&!exam.submitted){res.classList.remove('hide');res.innerHTML=`<button onclick="resumeExam()" class="btn w-full bg-amber-400 hover:bg-amber-300 text-teal-dark font-black py-3 rounded-xl">⏳ استئناف الورقة الجارية</button>`}
+  else if(exam&&exam.submitted&&exam.result){res.classList.remove('hide');res.innerHTML=`<button onclick="showView('examResult')" class="btn w-full border border-teal-300 text-teal-dark font-black py-3 rounded-xl">عرض نتيجة آخر اختبار ترم</button>`}
+  else{res.classList.add('hide');res.innerHTML=''}
+ }
+}
+function openTermExam(){showView('setup');prepareTermCard();setTimeout(()=>{const c=$('termCard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})},80)}
+function startTermExam(){
+ if(!termDraft){prepareTermCard()}
+ if(!termDraft){notify('البنك الحالي لا يكفي لبناء ورقة الترم.');return}
+ if(exam&&!exam.submitted&&!confirm('لديك ورقة جارية. هل تريد إلغاءها وبدء ورقة جديدة؟'))return;
+ exam={paper:termDraft,index:0,answers:{},startedAt:Date.now(),deadline:Date.now()+TERM.minutes*60000,submitted:false,result:null};
+ saveExamState();showView('exam');renderExam();startExamTimer();
+}
+function resumeExam(){if(!exam)return;if(exam.submitted){showView('examResult');if(exam.result)renderExamResult(exam.result,false);return}showView('exam');renderExam();startExamTimer()}
+function examItems(){const out=[];if(!exam)return out;(exam.paper.sections||[]).forEach(s=>s.items.forEach(it=>out.push(it)));return out}
+function examCurrent(){const a=examItems();return a[exam.index]||a[0]}
+function isAnswered(it){
+ const a=exam&&exam.answers?exam.answers[it.key]:undefined;
+ if(a===undefined||a===null)return false;
+ if(it.type==='image')return Array.isArray(a)&&(it.q?.marks||[]).length>0&&(it.q.marks||[]).every(m=>String((a.find(x=>Number(x.n)===m.n)||{}).v||'').trim()!=='');
+ if(it.type==='mcq')return Number.isFinite(Number(a))&&a!=='';
+ return String(a||'').trim()!=='';
+}
+function answeredCount(){return examItems().filter(isAnswered).length}
+function saveExamState(){
+ try{
+  if(!exam){localStorage.removeItem(TERM.key);return}
+  const copy=JSON.parse(JSON.stringify(exam));
+  copy.paper.sections.forEach(s=>s.items.forEach(it=>{delete it.q}));
+  if(copy.result)copy.result=null;
+  localStorage.setItem(TERM.key,JSON.stringify(copy));
+ }catch(e){}
+}
+function restoreExamState(){
+ try{
+  const raw=localStorage.getItem(TERM.key);
+  if(!raw||exam)return;
+  const st=JSON.parse(raw);
+  if(!st||!st.paper||!st.paper.sections)return;
+  const byId=new Map(bank.map(q=>[String(q.id),q]));
+  let ok=true;
+  st.paper.sections.forEach(s=>s.items.forEach(it=>{const q=byId.get(String(it.qid));if(!q){ok=false}else it.q=q}));
+  if(!ok){localStorage.removeItem(TERM.key);return}
+  exam=st;
+  if(!exam.submitted&&Date.now()>=exam.deadline){submitExam(true,true)}
+ }catch(e){}
+}
+function fmtClock(ms){const t=Math.max(0,Math.floor(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function startExamTimer(){
+ clearInterval(examTimer);
+ const tick=()=>{
+  if(!exam||exam.submitted){clearInterval(examTimer);examTimer=null;return}
+  const left=Math.max(0,exam.deadline-Date.now());
+  const c=$('examClock');
+  if(c){c.textContent=fmtClock(left);c.style.color=left<10*60000?'#dc2626':'#043A3B'}
+  const bar=$('examClockBar');
+  if(bar)bar.style.width=(left/(TERM.minutes*60000)*100)+'%';
+  if(left<=0){submitExam(true)}
+ };
+ tick();examTimer=setInterval(tick,1000);
+}
+function examChanged(){saveExamState();renderExamNav();renderExamAnswered()}
+function renderExamAnswered(){
+ const n=answeredCount(),t=examItems().length;
+ if($('examAnswered'))$('examAnswered').textContent=n;
+ if($('examCount'))$('examCount').textContent=t;
+}
+function renderExamNav(){
+ const el=$('examNav');if(!el||!exam)return;
+ const all=examItems(),parts=[];
+ exam.paper.sections.forEach(sec=>{
+  const chips=sec.items.map(it=>{const i=all.indexOf(it),done=isAnswered(it);
+   const cls=i===exam.index?'bg-amber-300 border-amber-500 text-teal-dark':(done?'bg-teal-primary border-teal-primary text-white':'bg-white border-slate-300 text-slate-500');
+   return `<button type="button" data-i="${i}" title="${escapeHTML(sec.title)}" class="w-9 h-9 rounded-lg text-sm font-bold border ${cls}">${i+1}</button>`}).join('');
+  parts.push(`<div class="w-full"><div class="text-xs font-bold muted mb-1">${escapeHTML(sec.title.split(':')[0])} • ${sec.marks} درجات</div><div class="flex flex-wrap gap-1.5">${chips}</div></div>`);
+ });
+ el.innerHTML=parts.join('');
+ el.querySelectorAll('[data-i]').forEach(b=>b.addEventListener('click',()=>gotoExamItem(Number(b.dataset.i))));
+}
+function gotoExamItem(i){
+ const n=examItems().length;
+ if(i<0||i>=n)return;
+ exam.index=i;saveExamState();renderExam();
+}
+function renderExam(){
+ const it=examCurrent();if(!it||!it.q)return;
+ const sec=exam.paper.sections.find(s=>s.items.indexOf(it)>=0)||{title:'',marks:0};
+ const all=examItems(),q=it.q;
+ if($('examSection'))$('examSection').textContent=sec.title+' • '+sec.marks+' درجات';
+ if($('examItemNo'))$('examItemNo').textContent='السؤال '+(exam.index+1)+' من '+all.length;
+ if($('examItemMarks'))$('examItemMarks').textContent=it.marks+' درجة';
+ if($('examText'))$('examText').textContent=q.question||'';
+ const area=$('examArea');
+ if(q.type==='image'){
+  const saved=Array.isArray(exam.answers[it.key])?exam.answers[it.key]:[];
+  const rows=(q.marks||[]).map(m=>{const v=String((saved.find(x=>Number(x.n)===m.n)||{}).v||'');
+   return `<div class="grid grid-cols-[46px_1fr] gap-3 items-start"><span class="w-11 h-11 shrink-0 rounded-xl bg-teal-dark text-white font-black flex items-center justify-center">${m.n}</span><div><div class="font-bold text-sm leading-6">${escapeHTML(m.prompt||('العنصر رقم '+m.n))}</div><input data-mark="${m.n}" value="${escapeHTML(v)}" dir="auto" class="mt-1 w-full border border-slate-300 rounded-xl p-3 text-lg" placeholder="اكتب اسم العنصر ${m.n}"></div></div>`}).join('');
+  area.innerHTML=`<figure class="bg-slate-50 border border-slate-200 rounded-2xl p-2"><img src="${escapeHTML(q.image)}" alt="صورة السؤال" class="w-full max-h-[560px] object-contain rounded-xl bg-white"><figcaption class="text-xs muted p-2 text-center">صورة السؤال • ${(q.marks||[]).length} عناصر مرقّمة</figcaption></figure><div class="space-y-3">${rows}</div>`;
+  area.querySelectorAll('[data-mark]').forEach(inp=>inp.addEventListener('input',()=>{
+   const cur=(Array.isArray(exam.answers[it.key])?exam.answers[it.key]:[]).filter(x=>Number(x.n)!==Number(inp.dataset.mark));
+   cur.push({n:Number(inp.dataset.mark),v:inp.value});exam.answers[it.key]=cur;examChanged();
+  }));
+ }else if(q.type==='mcq'){
+  const opts=q.options.map((v,i)=>({v,idx:i})).filter(x=>x.v),saved=exam.answers[it.key];
+  area.innerHTML=opts.map(o=>`<button type="button" data-value="${o.idx}" class="choice w-full text-right rounded-xl p-4 flex gap-3 items-center ${Number(saved)===o.idx?'selected':''}"><span class="w-8 h-8 shrink-0 rounded-lg bg-teal-bg text-teal-dark font-bold flex items-center justify-center">${'ABCD'[o.idx]}</span><span dir="auto">${escapeHTML(o.v)}</span></button>`).join('');
+  area.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+   area.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');
+   exam.answers[it.key]=Number(b.dataset.value);examChanged();
+  }));
+ }else{
+  const saved=String(exam.answers[it.key]||'');
+  area.innerHTML=`<label class="block font-bold text-sm mb-2">اكتب إجابتك</label><textarea id="examShort" dir="auto" rows="2" class="w-full border border-slate-300 rounded-xl p-4 text-lg" placeholder="اكتب الإجابة هنا...">${escapeHTML(saved)}</textarea>`;
+  $('examShort').addEventListener('input',e=>{exam.answers[it.key]=e.target.value;examChanged()});
+ }
+ if($('examPrev'))$('examPrev').disabled=exam.index===0;
+ if($('examNext')){
+  $('examNext').textContent=exam.index===all.length-1?'تسليم الورقة ←':'السؤال التالي ←';
+  $('examNext').onclick=()=>{if(exam.index===all.length-1)submitExam(false);else gotoExamItem(exam.index+1)};
+ }
+ renderExamNav();renderExamAnswered();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function stripAl(s){return normAr(s).replace(/(^|\s)ال(?=\S)/g,'$1')}
+function shortMarks(q,given){
+ const g=stripAl(given||'');if(!g)return 0;
+ const cands=[q.answerText].concat(q.accepted||[]).flatMap(x=>splitAlternatives(x)).map(stripAl).filter(Boolean);
+ if(cands.some(c=>c===g))return 2;
+ const gw=g.split(' ').filter(Boolean);
+ const close=cands.some(c=>{
+  if(c.length>=3&&g.length>=3&&(c.indexOf(g)>=0||g.indexOf(c)>=0))return true;
+  const cw=c.split(' ').filter(w=>w.length>=3);
+  if(!cw.length)return false;
+  const hits=cw.filter(w=>gw.indexOf(w)>=0).length;
+  return hits/cw.length>=0.6;
+ });
+ return close?1:0;
+}
+function termGradeItem(it,ans){
+ const q=it.q;
+ if(q.type==='image'){
+  const g=markGrade(q,Array.isArray(ans)?ans:[]);
+  return {marks:g.rows.filter(r=>r.ok).length,total:it.marks,rows:g.rows};
+ }
+ if(q.type==='mcq'){const ok=Number(ans)===q.answerIndex;return {marks:ok?1:0,total:it.marks,ok}}
+ const m=shortMarks(q,ans);return {marks:m,total:it.marks};
+}
+function termModel(it){
+ const q=it.q;
+ if(q.type==='image')return (q.marks||[]).map(m=>'('+m.n+') '+((q.itemAnswers[m.n]||[]).join(' / '))).join('   ');
+ const base=q.answerText||'';
+ const acc=(q.accepted||[]).filter(Boolean);
+ return base+(acc.length?'  •  بدائل مقبولة: '+acc.join(' / '):'');
+}
+function termYourAnswer(it,ans){
+ if(it.type==='image')return (it.q.marks||[]).map(m=>'('+m.n+') '+String(((Array.isArray(ans)?ans:[]).find(x=>Number(x.n)===m.n)||{}).v||'—')).join('   ');
+ if(it.type==='mcq')return Number.isFinite(Number(ans))&&ans!==undefined&&ans!==''?(it.q.options[Number(ans)]||'—'):'—';
+ return String(ans||'').trim()||'—';
+}
+function gradeTermExam(){
+ const rows=examItems().map(it=>{const a=exam.answers[it.key];return {it,a,g:termGradeItem(it,a)}});
+ const score=rows.reduce((s,r)=>s+r.g.marks,0);
+ const bySec=exam.paper.sections.map(sec=>{
+  const rs=rows.filter(r=>sec.items.indexOf(r.it)>=0);
+  return {title:sec.title,marks:sec.marks,earned:rs.reduce((s,r)=>s+r.g.marks,0),count:rs.length};
+ });
+ const byUnit=UNIT_KEYS.map((u,i)=>{
+  const rs=rows.filter(r=>r.it.unit===u);
+  return {unit:u,target:TERM.unitTargets[i],earned:rs.reduce((s,r)=>s+r.g.marks,0),total:rs.reduce((s,r)=>s+r.g.total,0)};
+ });
+ return {rows,score,bySec,byUnit,when:new Date().toLocaleString('ar-EG'),auto:false};
+}
+function submitExam(auto,silent){
+ if(!exam||exam.submitted)return;
+ const left=Math.max(0,exam.deadline-Date.now());
+ const missing=examItems().filter(it=>!isAnswered(it)).length;
+ if(!auto){
+  const msg=missing?('لديك '+missing+' سؤالًا بلا إجابة كاملة. هل تريد تسليم الورقة الآن؟ لن تظهر أي إجابة إلا بعد التسليم.'):'هل تريد تسليم ورقة اختبار الترم الآن؟';
+  if(!confirm(msg))return;
+ }
+ clearInterval(examTimer);examTimer=null;
+ exam.submitted=true;exam.submittedAt=Date.now();
+ const res=gradeTermExam();
+ res.auto=!!auto;res.missing=missing;res.leftMs=left;
+ exam.result=res;
+ try{localStorage.removeItem(TERM.key)}catch(e){}
+ // تسجيل المحاولة في السجل والإحصاءات
+ history.unshift({date:new Date().toLocaleString('ar-EG'),ts:Date.now(),total:examItems().length,correct:res.rows.filter(r=>r.g.marks===r.g.total).length,percent:Math.round(res.score/TERM.marks*100),mode:'term',score:res.score,outOf:TERM.marks});
+ history=history.slice(0,100);save(KEYS.history,history);
+ res.rows.forEach(r=>{const st=qStats[r.it.qid]||(qStats[r.it.qid]={seen:0,correct:0});st.seen++;if(r.g.marks===r.g.total)st.correct++;st.last=r.g.marks===r.g.total?1:0});
+ save(KEYS.stats,qStats);
+ if(auto&&!silent)notify('انتهى وقت الورقة وتم تسليمها تلقائيًا.');
+ renderExamResult(res,auto);
+ if(!silent)showView('examResult');
+}
+function renderExamResult(res,auto){
+ if(!res)return;
+ const pct=Math.round(res.score/TERM.marks*100);
+ if($('termScore'))$('termScore').textContent=res.score;
+ if($('termPercent'))$('termPercent').textContent=pct+'%';
+ if($('termResultSummary'))$('termResultSummary').textContent=(auto?'انتهى وقت الساعتين وتم تسليم الورقة تلقائيًا. ':'')+(pct>=90?'ممتاز! أداء على مستوى الورقة الرسمية.':pct>=75?'جيد جدًا. راجع الأسئلة التي فقدت فيها درجات.':pct>=50?'بداية مقبولة، تحتاج مراجعة الوحدات الأضعف.':'راجع النموذج أدناه ثم أعد المحاولة.');
+ if($('termSections'))$('termSections').innerHTML=res.bySec.map(s=>`<div class="border border-slate-200 rounded-xl p-3"><div class="flex justify-between font-bold text-sm gap-2"><span dir="auto">${escapeHTML(s.title)}</span><span>${s.earned}/${s.marks}</span></div><div class="progress mt-2"><span style="width:${s.marks?Math.round(s.earned/s.marks*100):0}%"></span></div><div class="text-xs muted mt-1">${s.count} سؤال</div></div>`).join('');
+ if($('termUnits'))$('termUnits').innerHTML=`<div class="grid sm:grid-cols-2 gap-3">${res.byUnit.map(u=>`<div class="border border-slate-200 rounded-xl p-3"><div class="flex justify-between font-bold text-sm gap-2"><span dir="auto">${escapeHTML(unitLong(u.unit))}</span><span>${u.earned}/${u.total}</span></div><div class="text-xs muted mt-1">الوزن الرسمي ${u.target} درجة</div></div>`).join('')}</div>`;
+ if($('termReview')){
+  $('termReview').innerHTML=`<h3 class="font-black text-lg text-teal-dark mt-2">تصحيح كل سؤال</h3>`+res.rows.map((r,i)=>{
+   const it=r.it,g=r.g,full=g.marks===g.total,none=g.marks===0;
+   const tone=full?'bg-green-50 border-green-200':none?'bg-red-50 border-red-200':'bg-amber-50 border-amber-200';
+   const rowsHtml=it.type==='image'&&g.rows?`<div class="mt-2 space-y-1">${g.rows.map(x=>`<div class="text-sm ${x.ok?'text-green-800':'text-red-700'}"><b>(${x.n})</b> ${x.ok?'✓':'✕'} إجابتك: ${escapeHTML(x.given||'—')} • الصحيح: ${escapeHTML((x.accepted||[]).join(' / '))}</div>`).join('')}</div>`:'';
+   return `<div class="border rounded-xl p-3 ${tone}"><div class="flex justify-between gap-2 font-bold text-sm"><span>سؤال ${i+1} • ${escapeHTML(typeName(it.type))}</span><span>${g.marks}/${g.total}</span></div><div class="mt-1 font-bold" dir="auto">${escapeHTML(it.q.question||'')}</div>${it.type==='image'?`<div class="mt-2"><img src="${escapeHTML(it.q.image)}" alt="صورة السؤال" class="w-full max-h-56 object-contain rounded-lg bg-white border border-slate-200"></div>`:''}<div class="mt-2 text-sm" dir="auto"><b>إجابتك:</b> ${escapeHTML(termYourAnswer(it,r.a))}</div><div class="text-sm" dir="auto"><b>الإجابة النموذجية:</b> ${escapeHTML(termModel(it))}</div>${rowsHtml}${it.q.explanation?`<div class="text-xs muted mt-1" dir="auto">توضيح: ${escapeHTML(it.q.explanation)}</div>`:''}</div>`;
+  }).join('');
+ }
+}
+function leaveExam(){
+ if(!exam)return;
+ if(!confirm('هل تريد الخروج من ورقة اختبار الترم بدون تسليم؟ سيتم إلغاء إجاباتك في هذه الورقة.'))return;
+ clearInterval(examTimer);examTimer=null;exam=null;
+ try{localStorage.removeItem(TERM.key)}catch(e){}
+ showView('dashboard');
+}
+function renderExamResume(){
+ const el=$('examResume');if(!el)return;
+ if(!exam){el.classList.add('hide');el.innerHTML='';return}
+ el.classList.remove('hide');
+ if(exam.submitted&&exam.result){
+  const pct=Math.round(exam.result.score/TERM.marks*100);
+  el.innerHTML=`<div class="glass rounded-2xl p-4 border-2 border-teal-300 flex flex-wrap items-center justify-between gap-3"><div class="text-sm font-bold">📄 آخر اختبار ترم: <b>${exam.result.score}/${TERM.marks}</b> (${pct}%)</div><button onclick="showView('examResult')" class="btn bg-teal-primary text-white font-black px-4 py-2 rounded-xl">عرض النتيجة</button></div>`;
+ }else{
+  el.innerHTML=`<div class="glass rounded-2xl p-4 border-2 border-amber-300 flex flex-wrap items-center justify-between gap-3"><div class="text-sm font-bold">⏳ لديك ورقة اختبار ترم لم تُسلَّم بعد — الوقت المتبقي <span class="ltr font-outfit">${fmtClock(exam.deadline-Date.now())}</span></div><button onclick="resumeExam()" class="btn bg-amber-400 hover:bg-amber-300 text-teal-dark font-black px-4 py-2 rounded-xl">استئناف الورقة</button></div>`;
+ }
+}
 </script>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
