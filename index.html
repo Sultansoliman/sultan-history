@@ -1220,7 +1220,7 @@ function renderSumLessons(){
   h+='<button onclick="sumOpenLesson(\''+l.id+'\')" class="w-full text-right glass rounded-2xl p-4 hover:bg-teal-bg transition flex flex-wrap items-center justify-between gap-2">'+
    '<span><span class="block font-black text-teal-dark">'+escapeHTML(l.fullTitle)+'</span>'+
    '<span class="block text-xs muted mt-1">صفحات الكتاب: '+escapeHTML(l.pages)+'</span></span>'+
-   '<span class="tag">'+l.sections.length+' أقسام · '+l.questions.length+' سؤالًا متوقعًا</span></button>';
+   '<span class="tag">'+l.sections.length+' أقسام · '+l.questions.length+' سؤالًا متوقعًا · 📊 '+((l.tables||[]).length)+' جدول · '+((l.figs||[]).length)+' رسم</span></button>';
  });
  h+='</div>';
  el.innerHTML=h;
