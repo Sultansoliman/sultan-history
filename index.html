@@ -434,7 +434,7 @@ function loadData(){const c=window.CS;if(c){bank=c.bank||[];history=c.history||[
 
 /* ============ مؤشرات التقدم: تغطية، إتقان، حالة كل سؤال ============ */
 const PROG={MIN_Q:3,MASTERED_MIN:3,STRONG:0.8,KEEP:6,MIN_TOTAL:12};
-const STATE_LABEL={solid:'متقن',shaky:'متذبذب',weak:'ضعيف',new:'لم يُجرَّب'};
+const STATE_LABEL={solid:'راسخ',shaky:'متذبذب',weak:'ضعيف',new:'لم يُجرَّب'};
 function recordAttempt(qid,score){
  const s=Math.max(0,Math.min(1,Number(score)||0));
  const st=qStats[qid]||(qStats[qid]={seen:0,correct:0});
@@ -518,9 +518,9 @@ function renderDashboard(){
  const all=progStats(bank);
  $('statCoverage').textContent=all.total?(all.attempted+' من '+all.total+' ('+pctv(all.coverage)+'%)'):'—';
  $('statCoverageBar').style.width=pctv(all.coverage)+'%';
- $('statMastery').textContent=all.attempted?(all.solid+' من '+all.attempted+' جرّبتها ('+pctv(all.mastery)+'%)'):'—';
+ $('statMastery').textContent=all.attempted?(all.solved+' من '+all.attempted+' جرّبتها ('+pctv(all.solved/all.attempted)+'%)'):'—';
  $('statMasteryBar').style.width=pctv(all.mastery)+'%';
- $('statStates').textContent=all.attempted?('حالة كل سؤال على حدة: متقن '+all.solid+' • متذبذب '+all.shaky+' • ضعيف '+all.weak):'لم تُجب عن أي سؤال بعد.';
+ $('statStates').textContent=all.attempted?('حالة كل سؤال على حدة: راسخ '+all.solid+' • متذبذب '+all.shaky+' • ضعيف '+all.weak):'لم تُجب عن أي سؤال بعد.';
  const nt=bank.filter(q=>q.needsText).length;
  $('bankStatus').textContent=bank.length?`${bank.length} سؤال محفوظ${nt?' • '+nt+' مبنية على نص':''}`:'لم يتم تحميل بنك بعد';
  const imp=safeParse(localStorage.getItem(KEYS.import),null);$('lastImport').textContent=imp?`آخر تحديث: ${imp.date} • ${imp.count} سؤال • الورقة: ${imp.sheet}`:'لا توجد عملية استيراد مسجلة في هذا المتصفح.';
