@@ -106,7 +106,7 @@ PY
 
 ## Map question added for the energy map (2026-12-22)
 
-- The 2026/2027 book carries 18 study maps; the bank had questions for five of them. Added `MAP-06` for the book's own energy map, printed p19 (PDF 20), خريطة (٥) توزيع أهم مصادر الطاقة في قارتي آسيا وأوروبا: five numbered symbols, answers taken from the map's own legend — طاقة شمسية، غاز طبيعي، فحم، طاقة الرياح، طاقة كهرومائية.
+- The 2026/2027 book carries 18 study maps; the bank had questions for five of them. Added `MAP-06` for the book's own energy map, printed p19 (PDF 20), خريطة (٤) توزيع بعض مصادر الطاقة في قارتي آسيا وأوروبا: five numbered symbols, answers taken from the map's own legend — طاقة شمسية، غاز طبيعي، فحم، طاقة الرياح، طاقة كهرومائية.
 - `images/map-energy.png` is a crop of the book's map with five numbered badges. Each badge is joined by a short leader line to a thin red ring drawn around the exact symbol the number refers to, so a symbol of another type standing nearby cannot be mistaken for the answer (the energy map has coal circles, oil crosses, gas asterisks, solar dots, wind asterisks and hydro dots close together). The legend is kept in the crop because the answers come from it.
 - The map keeps the book's printed region names; only the numbered symbols are added.
 
