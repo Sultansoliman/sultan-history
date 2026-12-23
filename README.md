@@ -128,3 +128,27 @@ PY
 - `MAP-10` — the book's map of the Islamic state in the different eras, printed p48 (PDF 49), خريطة (٦) امتداد الدولة الإسلامية في العصور المختلفة. Five shaded areas answered from the map's own key: الحجاز (العصر النبوي)، العراق (عصر الخلفاء الراشدين)، المغرب العربي (العصر الأموي)، بلاد ما وراء النهر (العصر الأموي)، بلاد الهند (فتحت على أيدي غير العباسيين).
 - `images/map-islamic.png` keeps the book's legend box below the map because the answers come from it. Each number sits in a thin red ring inside its shaded area with a leader line to its badge.
 - The map's pink shade (العصر العباسي) is not used in the question: on this map it covers بلاد غرب إفريقيا والسودان والصومال and a band across northern Asia, which is not a fair area to ask a student about. The four shades used were matched to the legend swatches by pixel colour and agree with the history in the lesson.
+
+## الحسابات (وضع السحابة)
+
+التطبيق بيتبعت بـ `FB_CFG=null`، وده بيخليه في الوضع المحلي: مفيش دخول، وكل حاجة محفوظة في المتصفح.
+لتشغيل الحسابات، حط الخمس قيم بتوع مشروع Firebase في `FB_CFG` في سكربت الموديول في آخر `index.html`:
+
+```js
+const FB_CFG={apiKey:"…",authDomain:"….firebaseapp.com",projectId:"…",storageBucket:"….appspot.com",messagingSenderId:"…",appId:"…"};
+```
+
+المشروع محتاج، مرة واحدة:
+
+1. Authentication ← Sign-in method ← Email/Password ← Enable.
+2. Firestore Database ← إنشاء قاعدة البيانات.
+3. Firestore Database ← Rules ← الصق `firestore.rules` من الريبو ← Publish.
+4. افتح الموقع. مفيش حد داخل والمشروع لسه مفيهوش حسابات، فأول شاشة بتكون «أول تشغيل: أنشئ حساب المعلم».
+   الحساب ده بيبقى المعلم وبيتسجل في `meta/setup`. بعد كده نفس الشاشة بتبقى دخول عادي.
+
+مشروع واحد بيخدم تطبيق الإنجليزي وتطبيق الدراسات. `APP_NS` هنا `ss` وهناك `en`، فالبنوك والتقدم بيتحفظوا في
+`banks_ss`/`progress_ss` و`banks_en`/`progress_en`. مجموعة `users` مشتركة، وإيميل الدخول `username@sultan.app`
+في التطبيقين — لازم `MAIL_DOMAIN` يبقى نفسه في الاتنين، وإلا نفس اسم المستخدم يبقى حسابين مختلفين.
+
+شاشة «الطلاب» عند المعلم بتنشئ حسابات الطلاب (كل سطر: `الاسم , اسم المستخدم , كلمة السر`) وبتوضح لكل طالب
+عدد اختباراته ومتوسطه. وشاشة «إتاحة الأسئلة» بتحدد الطالب يشوف أنهي وحدات.
